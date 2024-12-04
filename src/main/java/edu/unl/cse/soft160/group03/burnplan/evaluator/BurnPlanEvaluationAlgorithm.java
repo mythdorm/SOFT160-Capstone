@@ -1,11 +1,8 @@
-package edu.unl.cse.soft160.burnplan;
+package edu.unl.cse.soft160.group03.burnplan.evaluator;
 
 import java.util.*;
 
-//Jayden Nunes
 public class BurnPlanEvaluationAlgorithm {
-
-
     public static Desirability checkCondition(double current, double desiredLow, double desiredHigh,
                                               double acceptableLow, double acceptableHigh) {
         Desirability desirability = Desirability.UNACCEPTABLE;
