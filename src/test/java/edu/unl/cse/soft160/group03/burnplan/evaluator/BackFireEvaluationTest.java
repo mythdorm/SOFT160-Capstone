@@ -30,12 +30,12 @@ public class BackFireEvaluationTest {
         Double widthOfBlackline = null;
         boolean redFlagWarning = false;
         double burnArea = 80.0;
-        Supply pumpers = new Supply("pumper", 1, null, null);
-        Supply fuel = new Supply("fuel", 8, null, "gallons");
-        Supply torches = new Supply("drip torch", 1, null, null);
-        Supply rakes = new Supply("rake/fire swatter", 8, null, null);
-        Supply backpackPumps = new Supply("backpack pump", 1, null, null);
-        Supply dozers = new Supply("dozer", 1, 1, null);
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
         List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
         Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
                 windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
@@ -65,12 +65,12 @@ public class BackFireEvaluationTest {
         Double widthOfBlackline = null;
         boolean redFlagWarning = false;
         double burnArea = 80.0;
-        Supply pumpers = new Supply("pumper", 1, null, null);
-        Supply fuel = new Supply("fuel", 8, null, "gallons");
-        Supply torches = new Supply("drip torch", 1, null, null);
-        Supply rakes = new Supply("rake/fire swatter", 8, null, null);
-        Supply backpackPumps = new Supply("backpack pump", 1, null, null);
-        Supply dozers = new Supply("dozer", 1, 1, null);
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
         List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
         Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
                 windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
@@ -99,12 +99,12 @@ public class BackFireEvaluationTest {
         Double widthOfBlackline = null;
         boolean redFlagWarning = false;
         double burnArea = 80.0;
-        Supply pumpers = new Supply("pumper", 1, null, null);
-        Supply fuel = new Supply("fuel", 8, null, "gallons");
-        Supply torches = new Supply("drip torch", 1, null, null);
-        Supply rakes = new Supply("rake/fire swatter", 8, null, null);
-        Supply backpackPumps = new Supply("backpack pump", 1, null, null);
-        Supply dozers = new Supply("dozer", 1, 1, null);
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
         List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
         Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
                 windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
@@ -133,12 +133,12 @@ public class BackFireEvaluationTest {
         Double widthOfBlackline = null;
         boolean redFlagWarning = false;
         double burnArea = 80.0;
-        Supply pumpers = new Supply("pumper", 1, null, null);
-        Supply fuel = new Supply("fuel", 8, null, "gallons");
-        Supply torches = new Supply("drip torch", 1, null, null);
-        Supply rakes = new Supply("rake/fire swatter", 8, null, null);
-        Supply backpackPumps = new Supply("backpack pump", 1, null, null);
-        Supply dozers = new Supply("dozer", 1, 1, null);
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
         List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
         Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
                 windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
@@ -167,12 +167,12 @@ public class BackFireEvaluationTest {
         Double widthOfBlackline = null;
         boolean redFlagWarning = false;
         double burnArea = 80.0;
-        Supply pumpers = new Supply("pumper", 1, null, null);
-        Supply fuel = new Supply("fuel", 8, null, "gallons");
-        Supply torches = new Supply("drip torch", 1, null, null);
-        Supply rakes = new Supply("rake/fire swatter", 8, null, null);
-        Supply backpackPumps = new Supply("backpack pump", 1, null, null);
-        Supply dozers = new Supply("dozer", 1, 1, null);
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
         List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
         Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
                 windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
@@ -201,12 +201,12 @@ public class BackFireEvaluationTest {
         Double widthOfBlackline = null;
         boolean redFlagWarning = false;
         double burnArea = 80.0;
-        Supply pumpers = new Supply("pumper", 1, null, null);
-        Supply fuel = new Supply("fuel", 8, null, "gallons");
-        Supply torches = new Supply("drip torch", 1, null, null);
-        Supply rakes = new Supply("rake/fire swatter", 8, null, null);
-        Supply backpackPumps = new Supply("backpack pump", 1, null, null);
-        Supply dozers = new Supply("dozer", 1, 1, null);
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
         List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
         Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
                 windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
@@ -235,12 +235,12 @@ public class BackFireEvaluationTest {
         Double widthOfBlackline = null;
         boolean redFlagWarning = false;
         double burnArea = 80.0;
-        Supply pumpers = new Supply("pumper", 1, null, null);
-        Supply fuel = new Supply("fuel", 8, null, "gallons");
-        Supply torches = new Supply("drip torch", 1, null, null);
-        Supply rakes = new Supply("rake/fire swatter", 8, null, null);
-        Supply backpackPumps = new Supply("backpack pump", 1, null, null);
-        Supply dozers = new Supply("dozer", 1, 1, null);
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
         List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
         Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
                 windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
@@ -269,12 +269,12 @@ public class BackFireEvaluationTest {
         Double widthOfBlackline = null;
         boolean redFlagWarning = false;
         double burnArea = 80.0;
-        Supply pumpers = new Supply("pumper", 1, null, null);
-        Supply fuel = new Supply("fuel", 8, null, "gallons");
-        Supply torches = new Supply("drip torch", 1, null, null);
-        Supply rakes = new Supply("rake/fire swatter", 8, null, null);
-        Supply backpackPumps = new Supply("backpack pump", 1, null, null);
-        Supply dozers = new Supply("dozer", 1, 1, null);
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
         List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
         Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
                 windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
@@ -303,12 +303,12 @@ public class BackFireEvaluationTest {
         Double widthOfBlackline = null;
         boolean redFlagWarning = false;
         double burnArea = 80.0;
-        Supply pumpers = new Supply("pumper", 1, null, null);
-        Supply fuel = new Supply("fuel", 8, null, "gallons");
-        Supply torches = new Supply("drip torch", 1, null, null);
-        Supply rakes = new Supply("rake/fire swatter", 8, null, null);
-        Supply backpackPumps = new Supply("backpack pump", 1, null, null);
-        Supply dozers = new Supply("dozer", 1, 1, null);
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
         List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
         Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
                 windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
@@ -337,12 +337,12 @@ public class BackFireEvaluationTest {
         Double widthOfBlackline = null;
         boolean redFlagWarning = false;
         double burnArea = 80.0;
-        Supply pumpers = new Supply("pumper", 1, null, null);
-        Supply fuel = new Supply("fuel", 8, null, "gallons");
-        Supply torches = new Supply("drip torch", 1, null, null);
-        Supply rakes = new Supply("rake/fire swatter", 8, null, null);
-        Supply backpackPumps = new Supply("backpack pump", 1, null, null);
-        Supply dozers = new Supply("dozer", 1, 1, null);
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
         List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
         Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
                 windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
@@ -371,12 +371,12 @@ public class BackFireEvaluationTest {
         Double widthOfBlackline = null;
         boolean redFlagWarning = false;
         double burnArea = 80.0;
-        Supply pumpers = new Supply("pumper", 1, null, null);
-        Supply fuel = new Supply("fuel", 8, null, "gallons");
-        Supply torches = new Supply("drip torch", 1, null, null);
-        Supply rakes = new Supply("rake/fire swatter", 8, null, null);
-        Supply backpackPumps = new Supply("backpack pump", 1, null, null);
-        Supply dozers = new Supply("dozer", 1, 1, null);
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
         List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
         Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
                 windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
@@ -405,12 +405,12 @@ public class BackFireEvaluationTest {
         Double widthOfBlackline = null;
         boolean redFlagWarning = false;
         double burnArea = 80.0;
-        Supply pumpers = new Supply("pumper", 1, null, null);
-        Supply fuel = new Supply("fuel", 8, null, "gallons");
-        Supply torches = new Supply("drip torch", 1, null, null);
-        Supply rakes = new Supply("rake/fire swatter", 8, null, null);
-        Supply backpackPumps = new Supply("backpack pump", 1, null, null);
-        Supply dozers = new Supply("dozer", 1, 1, null);
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
         List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
         Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
                 windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
@@ -439,12 +439,12 @@ public class BackFireEvaluationTest {
         Double widthOfBlackline = null;
         boolean redFlagWarning = false;
         double burnArea = 80.0;
-        Supply pumpers = new Supply("pumper", 1, null, null);
-        Supply fuel = new Supply("fuel", 8, null, "gallons");
-        Supply torches = new Supply("drip torch", 1, null, null);
-        Supply rakes = new Supply("rake/fire swatter", 8, null, null);
-        Supply backpackPumps = new Supply("backpack pump", 1, null, null);
-        Supply dozers = new Supply("dozer", 1, 1, null);
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
         List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
         Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
                 windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
@@ -473,12 +473,12 @@ public class BackFireEvaluationTest {
         Double widthOfBlackline = null;
         boolean redFlagWarning = false;
         double burnArea = 80.0;
-        Supply pumpers = new Supply("pumper", 1, null, null);
-        Supply fuel = new Supply("fuel", 8, null, "gallons");
-        Supply torches = new Supply("drip torch", 1, null, null);
-        Supply rakes = new Supply("rake/fire swatter", 8, null, null);
-        Supply backpackPumps = new Supply("backpack pump", 1, null, null);
-        Supply dozers = new Supply("dozer", 1, 1, null);
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
         List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
         Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
                 windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
@@ -507,12 +507,12 @@ public class BackFireEvaluationTest {
         Double widthOfBlackline = null;
         boolean redFlagWarning = false;
         double burnArea = 80.0;
-        Supply pumpers = new Supply("pumper", 1, null, null);
-        Supply fuel = new Supply("fuel", 8, null, "gallons");
-        Supply torches = new Supply("drip torch", 1, null, null);
-        Supply rakes = new Supply("rake/fire swatter", 8, null, null);
-        Supply backpackPumps = new Supply("backpack pump", 1, null, null);
-        Supply dozers = new Supply("dozer", 1, 1, null);
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
         List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
         Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
                 windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
@@ -541,12 +541,12 @@ public class BackFireEvaluationTest {
         Double widthOfBlackline = null;
         boolean redFlagWarning = false;
         double burnArea = 80.0;
-        Supply pumpers = new Supply("pumper", 1, null, null);
-        Supply fuel = new Supply("fuel", 8, null, "gallons");
-        Supply torches = new Supply("drip torch", 1, null, null);
-        Supply rakes = new Supply("rake/fire swatter", 8, null, null);
-        Supply backpackPumps = new Supply("backpack pump", 1, null, null);
-        Supply dozers = new Supply("dozer", 1, 1, null);
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
         List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
         Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
                 windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
@@ -575,12 +575,12 @@ public class BackFireEvaluationTest {
         Double widthOfBlackline = null;
         boolean redFlagWarning = false;
         double burnArea = 80.0;
-        Supply pumpers = new Supply("pumper", 1, null, null);
-        Supply fuel = new Supply("fuel", 8, null, "gallons");
-        Supply torches = new Supply("drip torch", 1, null, null);
-        Supply rakes = new Supply("rake/fire swatter", 8, null, null);
-        Supply backpackPumps = new Supply("backpack pump", 1, null, null);
-        Supply dozers = new Supply("dozer", 1, 1, null);
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
         List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
         Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
                 windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
@@ -609,12 +609,12 @@ public class BackFireEvaluationTest {
         Double widthOfBlackline = null;
         boolean redFlagWarning = true;
         double burnArea = 80.0;
-        Supply pumpers = new Supply("pumper", 1, null, null);
-        Supply fuel = new Supply("fuel", 8, null, "gallons");
-        Supply torches = new Supply("drip torch", 1, null, null);
-        Supply rakes = new Supply("rake/fire swatter", 8, null, null);
-        Supply backpackPumps = new Supply("backpack pump", 1, null, null);
-        Supply dozers = new Supply("dozer", 1, 1, null);
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
         List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
         Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
                 windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
@@ -643,12 +643,12 @@ public class BackFireEvaluationTest {
         Double widthOfBlackline = null;
         boolean redFlagWarning = false;
         double burnArea = 80.0;
-        Supply pumpers = new Supply("pumper", 1, null, null);
-        Supply fuel = new Supply("fuel", 8, null, "gallons");
-        Supply torches = new Supply("drip torch", 1, null, null);
-        Supply rakes = new Supply("rake/fire swatter", 8, null, null);
-        Supply backpackPumps = new Supply("backpack pump", 1, null, null);
-        Supply dozers = new Supply("dozer", 1, 1, null);
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
         List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
         Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
                 windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
@@ -677,12 +677,12 @@ public class BackFireEvaluationTest {
         Double widthOfBlackline = null;
         boolean redFlagWarning = false;
         double burnArea = 80.0;
-        Supply pumpers = new Supply("pumper", 1, null, null);
-        Supply fuel = new Supply("fuel", 8, null, "gallons");
-        Supply torches = new Supply("drip torch", 1, null, null);
-        Supply rakes = new Supply("rake/fire swatter", 8, null, null);
-        Supply backpackPumps = new Supply("backpack pump", 1, null, null);
-        Supply dozers = new Supply("dozer", 1, 1, null);
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
         List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
         Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
                 windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
@@ -711,12 +711,12 @@ public class BackFireEvaluationTest {
         Double widthOfBlackline = null;
         boolean redFlagWarning = false;
         double burnArea = 80.0;
-        Supply pumpers = new Supply("pumper", 0, null, null);
-        Supply fuel = new Supply("fuel", 7, null, "gallons");
-        Supply torches = new Supply("drip torch", 0, null, null);
-        Supply rakes = new Supply("rake/fire swatter", 7, null, null);
-        Supply backpackPumps = new Supply("backpack pump", 0, null, null);
-        Supply dozers = new Supply("dozer", 0, 1, null);
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 0, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 7, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 0, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 7, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 0, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 0, 1, null);
         List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
         Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
                 windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
@@ -745,12 +745,12 @@ public class BackFireEvaluationTest {
         Double widthOfBlackline = null;
         boolean redFlagWarning = false;
         double burnArea = 80.0;
-        Supply pumpers = new Supply("pumper", 0, null, null);
-        Supply fuel = new Supply("fuel", 8, null, "gallons");
-        Supply torches = new Supply("drip torch", 1, null, null);
-        Supply rakes = new Supply("rake/fire swatter", 8, null, null);
-        Supply backpackPumps = new Supply("backpack pump", 1, null, null);
-        Supply dozers = new Supply("dozer", 1, 1, null);
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 0, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
         List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
         Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
                 windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
@@ -779,12 +779,12 @@ public class BackFireEvaluationTest {
         Double widthOfBlackline = null;
         boolean redFlagWarning = false;
         double burnArea = 80.0;
-        Supply pumpers = new Supply("pumper", 1, null, null);
-        Supply fuel = new Supply("fuel", 7, null, "gallons");
-        Supply torches = new Supply("drip torch", 1, null, null);
-        Supply rakes = new Supply("rake/fire swatter", 8, null, null);
-        Supply backpackPumps = new Supply("backpack pump", 1, null, null);
-        Supply dozers = new Supply("dozer", 1, 1, null);
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 7, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
         List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
         Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
                 windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
@@ -813,12 +813,12 @@ public class BackFireEvaluationTest {
         Double widthOfBlackline = null;
         boolean redFlagWarning = false;
         double burnArea = 80.0;
-        Supply pumpers = new Supply("pumper", 1, null, null);
-        Supply fuel = new Supply("fuel", 8, null, "gallons");
-        Supply torches = new Supply("drip torch", 0, null, null);
-        Supply rakes = new Supply("rake/fire swatter", 8, null, null);
-        Supply backpackPumps = new Supply("backpack pump", 1, null, null);
-        Supply dozers = new Supply("dozer", 1, 1, null);
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 0, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
         List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
         Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
                 windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
@@ -847,12 +847,12 @@ public class BackFireEvaluationTest {
         Double widthOfBlackline = null;
         boolean redFlagWarning = false;
         double burnArea = 80.0;
-        Supply pumpers = new Supply("pumper", 1, null, null);
-        Supply fuel = new Supply("fuel", 8, null, "gallons");
-        Supply torches = new Supply("drip torch", 1, null, null);
-        Supply rakes = new Supply("rake/fire swatter", 7, null, null);
-        Supply backpackPumps = new Supply("backpack pump", 1, null, null);
-        Supply dozers = new Supply("dozer", 1, 1, null);
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 7, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
         List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
         Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
                 windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
@@ -881,12 +881,12 @@ public class BackFireEvaluationTest {
         Double widthOfBlackline = null;
         boolean redFlagWarning = false;
         double burnArea = 80.0;
-        Supply pumpers = new Supply("pumper", 1, null, null);
-        Supply fuel = new Supply("fuel", 8, null, "gallons");
-        Supply torches = new Supply("drip torch", 1, null, null);
-        Supply rakes = new Supply("rake/fire swatter", 8, null, null);
-        Supply backpackPumps = new Supply("backpack pump", 0, null, null);
-        Supply dozers = new Supply("dozer", 1, 1, null);
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 0, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
         List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
         Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
                 windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
@@ -915,12 +915,12 @@ public class BackFireEvaluationTest {
         Double widthOfBlackline = null;
         boolean redFlagWarning = false;
         double burnArea = 80.0;
-        Supply pumpers = new Supply("pumper", 1, null, null);
-        Supply fuel = new Supply("fuel", 8, null, "gallons");
-        Supply torches = new Supply("drip torch", 1, null, null);
-        Supply rakes = new Supply("rake/fire swatter", 8, null, null);
-        Supply backpackPumps = new Supply("backpack pump", 1, null, null);
-        Supply dozers = new Supply("dozer", 0, 1, null);
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 0, 1, null);
         List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
         Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
                 windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
@@ -949,12 +949,12 @@ public class BackFireEvaluationTest {
         Double widthOfBlackline = null;
         boolean redFlagWarning = false;
         double burnArea = 80.0;
-        Supply pumpers = new Supply("pumper", 1, null, null);
-        Supply fuel = new Supply("fuel", 8, null, "gallons");
-        Supply torches = new Supply("drip torch", 1, null, null);
-        Supply rakes = new Supply("rake/fire swatter", 8, null, null);
-        Supply backpackPumps = new Supply("backpack pump", 1, null, null);
-        Supply dozers = new Supply("dozer", 1, 1, null);
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
         List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
         Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
                 windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);

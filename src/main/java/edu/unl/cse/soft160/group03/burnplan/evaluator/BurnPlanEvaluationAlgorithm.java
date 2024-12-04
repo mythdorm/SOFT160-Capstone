@@ -126,17 +126,17 @@ public class BurnPlanEvaluationAlgorithm {
         Supply backPackPumps = null;
         Supply dozers = null;
         for (Supply supply : supplies) {
-            if (supply.getItemName().toLowerCase().contains("pumper")) {
+            if (supply.getItemName().equals(EquipmentName.PUMPER)) {
                 pumpers = supply;
-            } else if (supply.getItemName().toLowerCase().contains("fuel")) {
+            } else if (supply.getItemName().equals(EquipmentName.FUEL)) {
                 fuel = supply;
-            } else if (supply.getItemName().toLowerCase().contains("torch")) {
+            } else if (supply.getItemName().equals(EquipmentName.DRIP_TORCH)) {
                 torches = supply;
-            } else if (supply.getItemName().toLowerCase().contains("rake") || supply.getItemName().toLowerCase().contains("swatter")) {
+            } else if (supply.getItemName().equals(EquipmentName.RAKE) || supply.getItemName().equals(EquipmentName.SWATTER)) {
                 rakesOrFireSwatters = supply;
-            } else if (supply.getItemName().toLowerCase().contains("backpack") || supply.getItemName().toLowerCase().contains("pump")) {
+            } else if (supply.getItemName().equals(EquipmentName.BACKPACK_PUMP)) {
                 backPackPumps = supply;
-            } else if (supply.getItemName().toLowerCase().contains("dozer")) {
+            } else if (supply.getItemName().equals(EquipmentName.DOZER)) {
                 dozers = supply;
             }
             if (supply.getCapacityOfItem() != null && supply.getCapacityOfItem() < supply.getQuantityOfItem()) {
