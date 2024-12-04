@@ -1,32 +1,37 @@
-package edu.unl.cse.soft160.group03.burnplan.evaluator;
+package edu.unl.cse.soft160.burnplan;
 
 public class Weather {
-    private double windGustSpeed;
-    private double windSpeed;
-    private double humidityPercent;
-    private double airTemperature;
     private double probabilityOfRain;
-    private boolean isColdFrontExpected;
-    private double amountOfRain;
-    private String windDirection;
+    private double totalRainfall;
+    private double humidity;
+    private double temperature;
+    private double windSpeed;
+    private WindDirection windDirection;
+    private boolean isColdFrontPassing;
+    private double probabilityOfRainDayBefore;
 
-    public Weather(double windGustSpeed, double windSpeed, double humidityPercent, double airTemperature, double probabilityOfRain, boolean isColdFrontExpected, double amountOfRain, String windDirection) {
-        this.windGustSpeed = windGustSpeed;
-        this.windSpeed = windSpeed;
-        this.humidityPercent = humidityPercent;
-        this.airTemperature = airTemperature;
-        this.probabilityOfRain = probabilityOfRain;
-        this.isColdFrontExpected = isColdFrontExpected;
-        this.amountOfRain = amountOfRain;
+    public void setProbabilityOFRainDayBefore(double probability) {
+        this.probabilityOfRainDayBefore = probability;
+    }
+
+    public double getProbabilityOfRainDayBefore() {
+        return probabilityOfRainDayBefore;
+    }
+
+    public boolean isIsColdFrontPassing() {
+        return isColdFrontPassing;
+    }
+
+    public void setIsColdFrontPassing(boolean isColdFrontPassing) {
+        this.isColdFrontPassing = isColdFrontPassing;
+    }
+
+    public WindDirection getWindDirection() {
+        return windDirection;
+    }
+
+    public void setWindDirection(WindDirection windDirection) {
         this.windDirection = windDirection;
-    }
-
-    public double getWindGustSpeed() {
-        return windGustSpeed;
-    }
-
-    public void setWindGustSpeed(double windGustSpeed) {
-        this.windGustSpeed = windGustSpeed;
     }
 
     public double getWindSpeed() {
@@ -37,20 +42,28 @@ public class Weather {
         this.windSpeed = windSpeed;
     }
 
-    public double getHumidityPercent() {
-        return humidityPercent;
+    public double getTemperature() {
+        return temperature;
     }
 
-    public void setHumidityPercent(double humidityPercent) {
-        this.humidityPercent = humidityPercent;
+    public void setTemperature(double temperature) {
+        this.temperature = temperature;
     }
 
-    public double getAirTemperature() {
-        return airTemperature;
+    public double getHumidity() {
+        return humidity;
     }
 
-    public void setAirTemperature(double airTemperature) {
-        this.airTemperature = airTemperature;
+    public void setHumidity(double humidity) {
+        this.humidity = humidity;
+    }
+
+    public double getTotalRainfall() {
+        return totalRainfall;
+    }
+
+    public void setTotalRainfall(double totalRainfall) {
+        this.totalRainfall = totalRainfall;
     }
 
     public double getProbabilityOfRain() {
@@ -61,27 +74,15 @@ public class Weather {
         this.probabilityOfRain = probabilityOfRain;
     }
 
-    public boolean isColdFrontExpected() {
-        return isColdFrontExpected;
-    }
-
-    public void setColdFrontExpected(boolean coldFrontExpected) {
-        isColdFrontExpected = coldFrontExpected;
-    }
-
-    public double getAmountOfRain() {
-        return amountOfRain;
-    }
-
-    public void setAmountOfRain(double amountOfRain) {
-        this.amountOfRain = amountOfRain;
-    }
-
-    public String getWindDirection() {
-        return windDirection;
-    }
-
-    public void setWindDirection(String windDirection) {
+    public Weather(double probabilityOfRain, double totalRainfall, double temperature, double humidity,
+                   double windSpeed, WindDirection windDirection, boolean isColdFrontPassing, double probabilityOfRainDayBefore) {
+        this.probabilityOfRain = probabilityOfRain;
+        this.totalRainfall = totalRainfall;
+        this.temperature = temperature;
+        this.humidity = humidity;
+        this.windSpeed = windSpeed;
         this.windDirection = windDirection;
+        this.isColdFrontPassing = isColdFrontPassing;
+        this.probabilityOfRainDayBefore = probabilityOfRainDayBefore;
     }
 }

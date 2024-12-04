@@ -1,17 +1,10 @@
-package edu.unl.cse.soft160.group03.burnplan.evaluator;
+package edu.unl.cse.soft160.burnplan;
 
 public class Supply {
     private String itemName;
-    private int quantityOfItem;
+    private double quantityOfItem;
     private Integer capacityOfItem;
     private String unitOfMeasurement;
-
-    public Supply(String itemName, int quantityOfItem, Integer capacityOfItem, String unitOfMeasurement) {
-        this.itemName = itemName;
-        this.quantityOfItem = quantityOfItem;
-        this.capacityOfItem = capacityOfItem;
-        this.unitOfMeasurement = unitOfMeasurement;
-    }
 
     public String getItemName() {
         return itemName;
@@ -21,7 +14,7 @@ public class Supply {
         this.itemName = itemName;
     }
 
-    public int getQuantityOfItem() {
+    public double getQuantityOfItem() {
         return quantityOfItem;
     }
 
@@ -42,6 +35,13 @@ public class Supply {
     }
 
     public void setUnitOfMeasurement(String unitOfMeasurement) {
+        this.unitOfMeasurement = unitOfMeasurement;
+    }
+
+    public Supply(String itemName, int quantityOfItem, Integer capacityOfItem, String unitOfMeasurement) {
+        this.itemName = itemName;
+        this.quantityOfItem = quantityOfItem;
+        this.capacityOfItem = capacityOfItem;
         this.unitOfMeasurement = unitOfMeasurement;
     }
 }
