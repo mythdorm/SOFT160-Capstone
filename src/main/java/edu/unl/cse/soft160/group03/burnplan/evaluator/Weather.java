@@ -74,8 +74,8 @@ public class Weather {
         this.probabilityOfRain = probabilityOfRain;
     }
 
-    public Weather(double probabilityOfRain, double totalRainfall, double temperature, double humidity,
-                   double windSpeed, WindDirection windDirection, boolean isColdFrontPassing, double probabilityOfRainDayBefore) {
+    public Weather(Double probabilityOfRain, Double totalRainfall, Double temperature, Double humidity,
+                   Double windSpeed, WindDirection windDirection, boolean isColdFrontPassing, Double probabilityOfRainDayBefore) {
         this.probabilityOfRain = probabilityOfRain;
         this.totalRainfall = totalRainfall;
         this.temperature = temperature;

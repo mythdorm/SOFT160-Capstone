@@ -169,13 +169,17 @@ public class BurnPlanEvaluationAlgorithm {
             result = true;
         } else if (weather.getTemperature() == null) {
             result = true;
-        } else if (weather.getWindDirection() == null) {
+        } else if (weather.getWindDirection() == null && burnPlan.getBurnType() == BurnType.HEADFIRE) {
             result = true;
         } else if (weather.getTotalRainfall() == null) {
             result = true;
         } else if (weather.getProbabilityOfRain() == null) {
             result = true;
         } else if (weather.getProbabilityOfRainDayBefore() == null) {
+            result = true;
+        } else if (burnPlan.getBurnArea() == null) {
+            result = true;
+        } else if (burnPlan.getWidthOfBlackline() == null && burnPlan.getBurnType() == BurnType.BLACKLINE) {
             result = true;
         }
         return result;

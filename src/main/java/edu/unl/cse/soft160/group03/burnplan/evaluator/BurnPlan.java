@@ -19,13 +19,13 @@ public class BurnPlan {
     private Double widthOfBlackline;
     private boolean redFlagWarningPresent;
     private List<Supply> supplies;
-    private double burnArea;
+    private Double burnArea;
 
-    public double getBurnArea() {
+    public Double getBurnArea() {
         return burnArea;
     }
 
-    public void setBurnArea(double burnArea) {
+    public void setBurnArea(Double burnArea) {
         this.burnArea = burnArea;
     }
 
@@ -199,7 +199,7 @@ public class BurnPlan {
     }
 
     public BurnPlan(double latitude, double longitude, Date burnDate, LandType landType,
-                    BurnType burnType, Date todayDate, Double widthOfBlackline, boolean redFlagWarningPresent, List<Supply> supplies, double burnArea) {
+                    BurnType burnType, Date todayDate, Double widthOfBlackline, boolean redFlagWarningPresent, List<Supply> supplies, Double burnArea) {
         this.latitude = latitude;
         this.longitude = longitude;
         this.burnDate = burnDate;

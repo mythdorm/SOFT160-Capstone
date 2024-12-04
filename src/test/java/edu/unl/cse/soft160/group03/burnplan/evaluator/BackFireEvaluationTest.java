@@ -963,4 +963,310 @@ public class BackFireEvaluationTest {
         BurnDetermination actualResult = evaluate(burnPlan, weather);
         assertEquals(expectedResult, actualResult);
     }
+
+    @Test
+    public void testBackfireProbabilityMissing() {
+        Double probabilityOfRain = null;
+        double totalRainfall = 0.0;
+        double temperature = 75.0;
+        double humidity = 30.0;
+        double windSpeed = 10.0;
+        WindDirection windDirection = WindDirection.SOUTHWEST;
+        boolean isColdFrontPassing = false;
+        double probabilityOfRainDayBefore = 0.0;
+        double latitude = 40.821462297000004;
+        double longitude = -96.70127667400597;
+        Date burnDate = new Date(2024, 12, 25);
+        Date todayDate = new Date(2024, 12, 23);
+        LandType landType = LandType.LIGHT;
+        BurnType burnType = BurnType.BACKFIRE;
+        Double widthOfBlackline = null;
+        boolean redFlagWarning = false;
+        double burnArea = 80.0;
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
+        List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
+        Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
+                windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
+        BurnPlan burnPlan = new BurnPlan(latitude, longitude, burnDate, landType, burnType, todayDate, widthOfBlackline, redFlagWarning, supplies, burnArea);
+        BurnDetermination expectedResult = BurnDetermination.INDETERMINATE;
+        BurnDetermination actualResult = evaluate(burnPlan, weather);
+        assertEquals(expectedResult, actualResult);
+    }
+
+    @Test
+    public void testBackfireTotalRainfallMissing() {
+        double probabilityOfRain = 0.0;
+        Double totalRainfall = null;
+        double temperature = 75.0;
+        double humidity = 30.0;
+        double windSpeed = 10.0;
+        WindDirection windDirection = WindDirection.SOUTHWEST;
+        boolean isColdFrontPassing = false;
+        double probabilityOfRainDayBefore = 0.0;
+        double latitude = 40.821462297000004;
+        double longitude = -96.70127667400597;
+        Date burnDate = new Date(2024, 12, 25);
+        Date todayDate = new Date(2024, 12, 23);
+        LandType landType = LandType.LIGHT;
+        BurnType burnType = BurnType.BACKFIRE;
+        Double widthOfBlackline = null;
+        boolean redFlagWarning = false;
+        double burnArea = 80.0;
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
+        List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
+        Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
+                windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
+        BurnPlan burnPlan = new BurnPlan(latitude, longitude, burnDate, landType, burnType, todayDate, widthOfBlackline, redFlagWarning, supplies, burnArea);
+        BurnDetermination expectedResult = BurnDetermination.INDETERMINATE;
+        BurnDetermination actualResult = evaluate(burnPlan, weather);
+        assertEquals(expectedResult, actualResult);
+    }
+
+    @Test
+    public void testBackfireTemperatureMissing() {
+        double probabilityOfRain = 0.0;
+        double totalRainfall = 0.0;
+        Double temperature = null;
+        double humidity = 30.0;
+        double windSpeed = 10.0;
+        WindDirection windDirection = WindDirection.SOUTHWEST;
+        boolean isColdFrontPassing = false;
+        double probabilityOfRainDayBefore = 0.0;
+        double latitude = 40.821462297000004;
+        double longitude = -96.70127667400597;
+        Date burnDate = new Date(2024, 12, 25);
+        Date todayDate = new Date(2024, 12, 23);
+        LandType landType = LandType.LIGHT;
+        BurnType burnType = BurnType.BACKFIRE;
+        Double widthOfBlackline = null;
+        boolean redFlagWarning = false;
+        double burnArea = 80.0;
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
+        List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
+        Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
+                windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
+        BurnPlan burnPlan = new BurnPlan(latitude, longitude, burnDate, landType, burnType, todayDate, widthOfBlackline, redFlagWarning, supplies, burnArea);
+        BurnDetermination expectedResult = BurnDetermination.INDETERMINATE;
+        BurnDetermination actualResult = evaluate(burnPlan, weather);
+        assertEquals(expectedResult, actualResult);
+    }
+
+    @Test
+    public void testBackfireHumidityMissing() {
+        double probabilityOfRain = 0.0;
+        double totalRainfall = 0.0;
+        double temperature = 75.0;
+        Double humidity = null;
+        double windSpeed = 10.0;
+        WindDirection windDirection = WindDirection.SOUTHWEST;
+        boolean isColdFrontPassing = false;
+        double probabilityOfRainDayBefore = 0.0;
+        double latitude = 40.821462297000004;
+        double longitude = -96.70127667400597;
+        Date burnDate = new Date(2024, 12, 25);
+        Date todayDate = new Date(2024, 12, 23);
+        LandType landType = LandType.LIGHT;
+        BurnType burnType = BurnType.BACKFIRE;
+        Double widthOfBlackline = null;
+        boolean redFlagWarning = false;
+        double burnArea = 80.0;
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
+        List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
+        Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
+                windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
+        BurnPlan burnPlan = new BurnPlan(latitude, longitude, burnDate, landType, burnType, todayDate, widthOfBlackline, redFlagWarning, supplies, burnArea);
+        BurnDetermination expectedResult = BurnDetermination.INDETERMINATE;
+        BurnDetermination actualResult = evaluate(burnPlan, weather);
+        assertEquals(expectedResult, actualResult);
+    }
+
+    @Test
+    public void testBackfireWindSpeedMissing() {
+        double probabilityOfRain = 0.0;
+        double totalRainfall = 0.0;
+        double temperature = 75.0;
+        double humidity = 30.0;
+        Double windSpeed = null;
+        WindDirection windDirection = WindDirection.SOUTHWEST;
+        boolean isColdFrontPassing = false;
+        double probabilityOfRainDayBefore = 0.0;
+        double latitude = 40.821462297000004;
+        double longitude = -96.70127667400597;
+        Date burnDate = new Date(2024, 12, 25);
+        Date todayDate = new Date(2024, 12, 23);
+        LandType landType = LandType.LIGHT;
+        BurnType burnType = BurnType.BACKFIRE;
+        Double widthOfBlackline = null;
+        boolean redFlagWarning = false;
+        double burnArea = 80.0;
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
+        List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
+        Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
+                windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
+        BurnPlan burnPlan = new BurnPlan(latitude, longitude, burnDate, landType, burnType, todayDate, widthOfBlackline, redFlagWarning, supplies, burnArea);
+        BurnDetermination expectedResult = BurnDetermination.INDETERMINATE;
+        BurnDetermination actualResult = evaluate(burnPlan, weather);
+        assertEquals(expectedResult, actualResult);
+    }
+
+    @Test
+    public void testBackfireWindDirectionMissing() {
+        double probabilityOfRain = 0.0;
+        double totalRainfall = 0.0;
+        double temperature = 75.0;
+        double humidity = 30.0;
+        double windSpeed = 10.0;
+        WindDirection windDirection = null;
+        boolean isColdFrontPassing = false;
+        double probabilityOfRainDayBefore = 0.0;
+        double latitude = 40.821462297000004;
+        double longitude = -96.70127667400597;
+        Date burnDate = new Date(2024, 12, 25);
+        Date todayDate = new Date(2024, 12, 23);
+        LandType landType = LandType.LIGHT;
+        BurnType burnType = BurnType.BACKFIRE;
+        Double widthOfBlackline = null;
+        boolean redFlagWarning = false;
+        double burnArea = 80.0;
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
+        List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
+        Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
+                windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
+        BurnPlan burnPlan = new BurnPlan(latitude, longitude, burnDate, landType, burnType, todayDate, widthOfBlackline, redFlagWarning, supplies, burnArea);
+        BurnDetermination expectedResult = BurnDetermination.DESIRED;
+        BurnDetermination actualResult = evaluate(burnPlan, weather);
+        assertEquals(expectedResult, actualResult);
+    }
+
+    @Test
+    public void testBackfireDayBeforeRainProbabilityMissing() {
+        double probabilityOfRain = 0.0;
+        double totalRainfall = 0.0;
+        double temperature = 75.0;
+        double humidity = 30.0;
+        double windSpeed = 10.0;
+        WindDirection windDirection = WindDirection.SOUTHWEST;
+        boolean isColdFrontPassing = false;
+        Double probabilityOfRainDayBefore = null;
+        double latitude = 40.821462297000004;
+        double longitude = -96.70127667400597;
+        Date burnDate = new Date(2024, 12, 25);
+        Date todayDate = new Date(2024, 12, 23);
+        LandType landType = LandType.LIGHT;
+        BurnType burnType = BurnType.BACKFIRE;
+        Double widthOfBlackline = null;
+        boolean redFlagWarning = false;
+        double burnArea = 80.0;
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
+        List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
+        Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
+                windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
+        BurnPlan burnPlan = new BurnPlan(latitude, longitude, burnDate, landType, burnType, todayDate, widthOfBlackline, redFlagWarning, supplies, burnArea);
+        BurnDetermination expectedResult = BurnDetermination.INDETERMINATE;
+        BurnDetermination actualResult = evaluate(burnPlan, weather);
+        assertEquals(expectedResult, actualResult);
+    }
+
+    @Test
+    public void testBackfireBurnAreaMissing() {
+        double probabilityOfRain = 0.0;
+        double totalRainfall = 0.0;
+        double temperature = 75.0;
+        double humidity = 30.0;
+        double windSpeed = 10.0;
+        WindDirection windDirection = WindDirection.SOUTHWEST;
+        boolean isColdFrontPassing = false;
+        Double probabilityOfRainDayBefore = 0.0;
+        double latitude = 40.821462297000004;
+        double longitude = -96.70127667400597;
+        Date burnDate = new Date(2024, 12, 25);
+        Date todayDate = new Date(2024, 12, 23);
+        LandType landType = LandType.LIGHT;
+        BurnType burnType = BurnType.BACKFIRE;
+        Double widthOfBlackline = null;
+        boolean redFlagWarning = false;
+        Double burnArea = null;
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
+        List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
+        Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
+                windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
+        BurnPlan burnPlan = new BurnPlan(latitude, longitude, burnDate, landType, burnType, todayDate, widthOfBlackline, redFlagWarning, supplies, burnArea);
+        BurnDetermination expectedResult = BurnDetermination.INDETERMINATE;
+        BurnDetermination actualResult = evaluate(burnPlan, weather);
+        assertEquals(expectedResult, actualResult);
+    }
+
+    @Test
+    public void testBackfireAllValuesMissing() {
+        Double probabilityOfRain = null;
+        Double totalRainfall = null;
+        Double temperature = null;
+        Double humidity = null;
+        Double windSpeed = null;
+        WindDirection windDirection = null;
+        boolean isColdFrontPassing = false;
+        Double probabilityOfRainDayBefore = null;
+        double latitude = 40.821462297000004;
+        double longitude = -96.70127667400597;
+        Date burnDate = new Date(2024, 12, 25);
+        Date todayDate = new Date(2024, 12, 23);
+        LandType landType = LandType.LIGHT;
+        BurnType burnType = BurnType.BACKFIRE;
+        Double widthOfBlackline = null;
+        boolean redFlagWarning = false;
+        Double burnArea = null;
+        Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
+        Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
+        Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
+        Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
+        Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
+        List<Supply> supplies = new ArrayList<>(Arrays.asList(pumpers, fuel, torches, rakes, backpackPumps, dozers));
+        Weather weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity,
+                windSpeed, windDirection, isColdFrontPassing, probabilityOfRainDayBefore);
+        BurnPlan burnPlan = new BurnPlan(latitude, longitude, burnDate, landType, burnType, todayDate, widthOfBlackline, redFlagWarning, supplies, burnArea);
+        BurnDetermination expectedResult = BurnDetermination.INDETERMINATE;
+        BurnDetermination actualResult = evaluate(burnPlan, weather);
+        assertEquals(expectedResult, actualResult);
+    }
 }
