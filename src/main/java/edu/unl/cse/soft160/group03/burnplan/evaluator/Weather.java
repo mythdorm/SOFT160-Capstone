@@ -1,20 +1,20 @@
 package edu.unl.cse.soft160.group03.burnplan.evaluator;
 
 public class Weather {
-    private double probabilityOfRain;
-    private double totalRainfall;
-    private double humidity;
-    private double temperature;
-    private double windSpeed;
+    private Double probabilityOfRain;
+    private Double totalRainfall;
+    private Double humidity;
+    private Double temperature;
+    private Double windSpeed;
     private WindDirection windDirection;
     private boolean isColdFrontPassing;
-    private double probabilityOfRainDayBefore;
+    private Double probabilityOfRainDayBefore;
 
     public void setProbabilityOFRainDayBefore(double probability) {
         this.probabilityOfRainDayBefore = probability;
     }
 
-    public double getProbabilityOfRainDayBefore() {
+    public Double getProbabilityOfRainDayBefore() {
         return probabilityOfRainDayBefore;
     }
 
@@ -34,7 +34,7 @@ public class Weather {
         this.windDirection = windDirection;
     }
 
-    public double getWindSpeed() {
+    public Double getWindSpeed() {
         return windSpeed;
     }
 
@@ -42,7 +42,7 @@ public class Weather {
         this.windSpeed = windSpeed;
     }
 
-    public double getTemperature() {
+    public Double getTemperature() {
         return temperature;
     }
 
@@ -50,7 +50,7 @@ public class Weather {
         this.temperature = temperature;
     }
 
-    public double getHumidity() {
+    public Double getHumidity() {
         return humidity;
     }
 
@@ -58,7 +58,7 @@ public class Weather {
         this.humidity = humidity;
     }
 
-    public double getTotalRainfall() {
+    public Double getTotalRainfall() {
         return totalRainfall;
     }
 
@@ -66,7 +66,7 @@ public class Weather {
         this.totalRainfall = totalRainfall;
     }
 
-    public double getProbabilityOfRain() {
+    public Double getProbabilityOfRain() {
         return probabilityOfRain;
     }
 

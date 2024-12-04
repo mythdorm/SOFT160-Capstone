@@ -5,7 +5,6 @@ import java.util.*;
 //Jayden Nunes
 public class BurnPlanEvaluationAlgorithm {
 
-
     public static Desirability checkCondition(double current, double desiredLow, double desiredHigh,
                                               double acceptableLow, double acceptableHigh) {
         Desirability desirability = Desirability.UNACCEPTABLE;
@@ -162,8 +161,31 @@ public class BurnPlanEvaluationAlgorithm {
         return determination;
     }
 
+    public static boolean isMissingData(BurnPlan burnPlan, Weather weather) {
+        boolean result = false;
+        if (weather.getHumidity() == null) {
+            result = true;
+        } else if (weather.getWindSpeed() == null) {
+            result = true;
+        } else if (weather.getTemperature() == null) {
+            result = true;
+        } else if (weather.getWindDirection() == null) {
+            result = true;
+        } else if (weather.getTotalRainfall() == null) {
+            result = true;
+        } else if (weather.getProbabilityOfRain() == null) {
+            result = true;
+        } else if (weather.getProbabilityOfRainDayBefore() == null) {
+            result = true;
+        }
+        return result;
+    }
+
     public static BurnDetermination evaluate(BurnPlan burnPlan, Weather weather) {
         BurnDetermination determination;
+        if (isMissingData(burnPlan, weather)) {
+            return BurnDetermination.INDETERMINATE;
+        }
         if (isRainFavorable(weather.getTotalRainfall(), weather.getProbabilityOfRain())) {
             determination = checkBurnTypeRequirements(burnPlan, weather, BurnDetermination.ACCEPTABLE);
         } else {
@@ -182,6 +204,7 @@ public class BurnPlanEvaluationAlgorithm {
             determination = checkSupplies(burnPlan, determination);
         }
         determination = checkRedFlagStatus(burnPlan, weather, determination);
+
         return determination;
     }
 }
