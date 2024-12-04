@@ -1,4 +1,4 @@
-package edu.unl.cse.soft160.burnplan;
+package edu.unl.cse.soft160.group03.burnplan.evaluator;
 
 public enum BurnDetermination {
     ACCEPTABLE,  //conditions are somewhat favorable and supplies meet minimum requirements
