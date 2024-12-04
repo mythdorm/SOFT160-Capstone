@@ -32,7 +32,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -66,7 +66,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -100,7 +100,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -134,7 +134,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -168,7 +168,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -202,7 +202,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -236,7 +236,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -270,7 +270,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -304,7 +304,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -338,7 +338,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -372,7 +372,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -406,7 +406,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -440,7 +440,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -474,7 +474,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -508,7 +508,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -542,7 +542,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -576,7 +576,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -610,7 +610,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -644,7 +644,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -678,7 +678,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -712,7 +712,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -746,7 +746,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -780,7 +780,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -814,7 +814,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -848,7 +848,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -882,7 +882,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -916,7 +916,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -950,7 +950,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 0, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 7, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 0, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 0, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 7, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 0, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 0, 1, null);
@@ -984,7 +984,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 0, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -1018,7 +1018,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 7, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -1052,7 +1052,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 0, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 0, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -1086,7 +1086,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 7, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -1120,7 +1120,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 0, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);
@@ -1154,7 +1154,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 0, 1, null);
@@ -1188,7 +1188,7 @@ public class BlacklineEvaluationTest {
         double burnArea = 80.0;
         Supply pumpers = new Supply(EquipmentName.PUMPER, 1, null, null);
         Supply fuel = new Supply(EquipmentName.FUEL, 8, null, "gallons");
-        Supply torches = new Supply(EquipmentName.TORCH, 1, null, null);
+        Supply torches = new Supply(EquipmentName.DRIP_TORCH, 1, null, null);
         Supply rakes = new Supply(EquipmentName.RAKE, 8, null, null);
         Supply backpackPumps = new Supply(EquipmentName.BACKPACK_PUMP, 1, null, null);
         Supply dozers = new Supply(EquipmentName.DOZER, 1, 1, null);

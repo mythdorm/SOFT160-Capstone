@@ -128,7 +128,7 @@ public class BurnPlanEvaluationAlgorithm {
                 pumpers = supply;
             } else if (supply.getItemName().equals(EquipmentName.FUEL)) {
                 fuel = supply;
-            } else if (supply.getItemName().equals(EquipmentName.TORCH)) {
+            } else if (supply.getItemName().equals(EquipmentName.DRIP_TORCH)) {
                 torches = supply;
             } else if (supply.getItemName().equals(EquipmentName.RAKE) || supply.getItemName().equals(EquipmentName.SWATTER)) {
                 rakesOrFireSwatters = supply;
