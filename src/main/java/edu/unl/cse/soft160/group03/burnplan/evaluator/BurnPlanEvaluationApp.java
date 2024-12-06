@@ -14,6 +14,6 @@ public class BurnPlanEvaluationApp {
             System.exit(1);
         }
 
-        
+
     }
 }
