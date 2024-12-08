@@ -41,7 +41,7 @@ public class BurnPlanEvaluationApp {
                 System.out.println("Invalid input. Please enter a valid number.");
                 return null;
             } finally {
-                scanner.close();
+//                scanner.close();
             }
         }
     }
@@ -52,7 +52,7 @@ public class BurnPlanEvaluationApp {
             case "month":
                 do {
                     System.out.print("Please enter the month of the burn date (1-12): ");
-                    String input = scanner.nextLine();
+                    String input = scanner.next();
                     try {
                         result = Integer.parseInt(input);
                     } catch (NumberFormatException e) {
@@ -76,14 +76,14 @@ public class BurnPlanEvaluationApp {
     }
 
 
-    public Date getUserDate(Scanner scanner) {
+    public static Date getUserDate(Scanner scanner) {
         int year = getDateInput(scanner, "year");
         int month = getDateInput(scanner, "month");
         int day = getDateInput(scanner, "day");
         Date burnDate = new Calendar.Builder().setDate(year, month - 1, day).setTimeOfDay(0, 0, 0).build().getTime();
         Date today = Calendar.getInstance().getTime();
         Calendar calendar = Calendar.getInstance();
-        calendar.add(Calendar.DATE, 2);
+        calendar.add(Calendar.DATE, 1);
         calendar.set(Calendar.HOUR, 0);
         calendar.set(Calendar.MINUTE, 0);
         calendar.set(Calendar.SECOND, 0);
@@ -125,5 +125,7 @@ public class BurnPlanEvaluationApp {
             System.out.println("Unable to get API key");
             System.exit(1);
         }
+
+        Date burnDate = getUserDate(scanner);
     }
 }
