@@ -1,8 +1,7 @@
 package edu.unl.cse.soft160.group03.burnplan.evaluator;
 
-import java.util.Calendar;
-import java.util.Date;
-import java.util.Scanner;
+import java.util.*;
+
 import edu.unl.cse.soft160.json_connections.connection.RestConnection;
 
 import java.io.IOException;
@@ -18,7 +17,7 @@ public class BurnPlanEvaluationApp {
             HEADFIRE, BACKFIRE, BLACKLINE
         }
 
-        public static FireType getUserFireType(Scanner scanner) {
+        public static BurnType getUserFireType(Scanner scanner) {
             System.out.println("Select the type of fire by entering a number:");
             System.out.println("1 - HEADFIRE");
             System.out.println("2 - BACKFIRE");
@@ -28,11 +27,11 @@ public class BurnPlanEvaluationApp {
                 int choice = scanner.nextInt();
                 switch (choice) {
                     case 1:
-                        return FireType.HEADFIRE;
+                        return BurnType.HEADFIRE;
                     case 2:
-                        return FireType.BACKFIRE;
+                        return BurnType.BACKFIRE;
                     case 3:
-                        return FireType.BLACKLINE;
+                        return BurnType.BLACKLINE;
                     default:
                         System.out.println("Invalid input. Please enter 1, 2, or 3.");
                         return null;
@@ -44,6 +43,47 @@ public class BurnPlanEvaluationApp {
 //                scanner.close();
             }
         }
+    }
+
+    public enum TimeWindow {
+        MIDMORNING_TO_LATE_AFTERNOON,
+        MIDDAY_TO_LATE_AFTERNOON
+    }
+
+    public static Date[] getTimeFrame(TimeWindow window, Date burnDate) {
+        Date[] timeFrame = new Date[2];
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(burnDate);
+        if (window == TimeWindow.MIDMORNING_TO_LATE_AFTERNOON) {
+            setTimes(calendar, 10, 0, 0);
+            timeFrame[0] = calendar.getTime();
+            setTimes(calendar, 16, 0, 0);
+            timeFrame[1] = calendar.getTime();
+        } else if (window == TimeWindow.MIDDAY_TO_LATE_AFTERNOON) {
+            setTimes(calendar, 12, 0, 0);
+            timeFrame[0] = calendar.getTime();
+            setTimes(calendar, 4, 0, 0);
+            timeFrame[1] = calendar.getTime();
+        }
+        return timeFrame;
+    }
+
+    public static void setTimes(Calendar calendar, int hour, int minute, int second) {
+        calendar.set(Calendar.HOUR, hour);
+        calendar.set(Calendar.MINUTE, minute);
+        calendar.set(Calendar.SECOND, second);
+    }
+
+    public static TimeWindow getTImeWindow(BurnType burnType) {
+        TimeWindow timeWindow = null;
+        if (burnType == BurnType.HEADFIRE) {
+            timeWindow = TimeWindow.MIDDAY_TO_LATE_AFTERNOON;
+        } else if (burnType == BurnType.BLACKLINE) {
+            timeWindow = TimeWindow.MIDMORNING_TO_LATE_AFTERNOON;
+        } else {
+            timeWindow = TimeWindow.MIDMORNING_TO_LATE_AFTERNOON;
+        }
+        return timeWindow;
     }
 
     public static int getDateInput(Scanner scanner, String parse) {
@@ -110,7 +150,7 @@ public class BurnPlanEvaluationApp {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        FireTypeSelector.FireType selectedFireType = getUserFireType(scanner);
+        BurnType selectedFireType = getUserFireType(scanner);
 
         if (selectedFireType != null) {
             System.out.println("You selected: " + selectedFireType);
@@ -127,5 +167,7 @@ public class BurnPlanEvaluationApp {
         }
 
         Date burnDate = getUserDate(scanner);
+        Date[] timeFrame = getTimeFrame(getTImeWindow(selectedFireType), burnDate);
+        System.out. println(Arrays.toString(timeFrame));
     }
 }
