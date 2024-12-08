@@ -109,7 +109,7 @@ public class BurnPlanEvaluationApp {
                 result = scanner.nextInt();
                 break;
             default:
-                System.err.println("An error occurred and a method (getDateInput) was used improperly");
+                System.out.println("An error occurred and a method (getDateInput) was used improperly");
                 System.exit(1);
         }
         return result;
@@ -146,7 +146,32 @@ public class BurnPlanEvaluationApp {
         return burnDate;
     }
 
-
+    public static double getLocation(String measurement, Scanner scanner) {
+        System.out.print("Enter the " + measurement + " of the location: ");
+        String input = scanner.next();
+        double result = 0.0;
+        try {
+            result = Double.parseDouble(input);
+        } catch (NumberFormatException e) {
+            System.out.println("The " + measurement + " must be in double format.");
+            result = getLocation(measurement, scanner);
+        }
+        switch (measurement) {
+            case "latitude" :
+                if (result < -90 || result > 90) {
+                    System.out.println(measurement + " must be within the range of -90 and 90 degrees.");
+                    result = getLocation(measurement, scanner);
+                }
+                break;
+            case "longitude" :
+                if (result < -180 || result > 180) {
+                    System.out.println(measurement + " must be within the range of -180 and 180 degrees.");
+                    result = getLocation(measurement, scanner);
+                }
+                break;
+        }
+        return result;
+    }
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -168,6 +193,7 @@ public class BurnPlanEvaluationApp {
 
         Date burnDate = getUserDate(scanner);
         Date[] timeFrame = getTimeFrame(getTImeWindow(selectedFireType), burnDate);
-        System.out. println(Arrays.toString(timeFrame));
+        double latitude = getLocation("latitude", scanner);
+        double longitude = getLocation("longitude", scanner);
     }
 }
