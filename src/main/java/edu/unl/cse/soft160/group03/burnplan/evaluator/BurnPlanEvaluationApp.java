@@ -25,9 +25,9 @@ public class BurnPlanEvaluationApp {
             System.out.println("1 - HEADFIRE");
             System.out.println("2 - BACKFIRE");
             System.out.println("3 - BLACKLINE");
-
+            String input = scanner.next();
             try {
-                int choice = scanner.nextInt();
+                int choice = Integer.parseInt(input);
                 switch (choice) {
                     case 1:
                         return BurnType.HEADFIRE;
@@ -37,11 +37,11 @@ public class BurnPlanEvaluationApp {
                         return BurnType.BLACKLINE;
                     default:
                         System.out.println("Invalid input. Please enter 1, 2, or 3.");
-                        return null;
+                        return getUserFireType(scanner);
                 }
             } catch (Exception e) {
                 System.out.println("Invalid input. Please enter a valid number.");
-                return null;
+                return getUserFireType(scanner);
             } finally {
                 /*
                 I commented out this in case it is needed,
