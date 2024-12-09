@@ -9,10 +9,30 @@ import java.io.IOException;
 import static edu.unl.cse.soft160.group03.burnplan.evaluator.BurnPlanEvaluationApp.FireTypeSelector.getUserFireType;
 
 public class BurnPlanEvaluationApp {
+    public static LandType getLandFuelType (Scanner scanner) {
+        System.out.println("Select the land fuel type: ");
+        System.out.println("LIGHT - Grasses and shrubs");
+        System.out.println("HEAVY - Limbs and tree trunks");
 
+        try {
+            String landChoice = scanner.next();
+            switch (landChoice.toUpperCase()) {
+                case "LIGHT":
+                    return LandType.LIGHT;
+                case "HEAVY":
+                    return LandType.HEAVY;
+                default:
+                    System.out.println("Invalid input. Please enter LIGHT or HEAVY.");
+                    return null;
+            }
+        } catch (Exception e) {
+            System.out.println("Invalid input. Please enter a valid input.");
+            return null;
+        }
+    }
     public static class FireTypeSelector {
         public static BurnType getUserFireType(Scanner scanner) {
-            System.out.println("Select the type of fire by entering a number:");
+            System.out.println("Select the type of fire by entering a number: ");
             System.out.println("1 - HEADFIRE");
             System.out.println("2 - BACKFIRE");
             System.out.println("3 - BLACKLINE");
@@ -122,26 +142,44 @@ public class BurnPlanEvaluationApp {
     but it should only ever result in the last, correct, response.
      */
     public static Date getUserDate(Scanner scanner) {
-        int year = getDateInput(scanner, "year");
-        int month = getDateInput(scanner, "month");
-        int day = getDateInput(scanner, "day");
-        Date burnDate = new Calendar.Builder().setDate(year, month - 1, day).setTimeOfDay(0, 0, 0).build().getTime();
-        Date today = Calendar.getInstance().getTime();
-        Calendar calendar = Calendar.getInstance();
-        calendar.add(Calendar.DATE, 1);
-        setTimes(calendar, 0, 0, 0);
-        Date startWindow = calendar.getTime();
-
-        calendar = Calendar.getInstance();
-        calendar.add(Calendar.DATE, 6);
-        setTimes(calendar, 23, 59, 59);
-        Date endWindow = calendar.getTime();
-
-        if (burnDate.before(today)) {
-            System.out.println("Burn date must be after today.");
+        Date burnDate;
+        String[] inputArray = new String[3];
+        int year;
+        int month;
+        int day;
+        System.out.print("Enter the burn date (yyyy-mm-dd): ");
+        String input = scanner.next();
+        if (input.contains("-")) {
+            inputArray = input.split("-");
+        } else {
+            System.out.println("Burn date is the wrong format.");
             burnDate = getUserDate(scanner);
-        } else if (burnDate.before(startWindow) || burnDate.after(endWindow)) {
-            System.out.println("Burn date must be between 2 and 5 days in the future.");
+        }
+        try {
+            year = Integer.parseInt(inputArray[0]);
+            month = Integer.parseInt(inputArray[1]);
+            day = Integer.parseInt(inputArray[2]);
+            burnDate = new Calendar.Builder().setDate(year, month - 1, day).setTimeOfDay(0, 0, 0).build().getTime();
+            Date today = Calendar.getInstance().getTime();
+            Calendar calendar = Calendar.getInstance();
+            calendar.add(Calendar.DATE, 1);
+            setTimes(calendar, 0, 0, 0);
+            Date startWindow = calendar.getTime();
+
+            calendar = Calendar.getInstance();
+            calendar.add(Calendar.DATE, 6);
+            setTimes(calendar, 23, 59, 59);
+            Date endWindow = calendar.getTime();
+
+            if (burnDate.before(today)) {
+                System.out.println("Burn date must be after today.");
+                burnDate = getUserDate(scanner);
+            } else if (burnDate.before(startWindow) || burnDate.after(endWindow)) {
+                System.out.println("Burn date must be between 2 and 5 days in the future.");
+                burnDate = getUserDate(scanner);
+            }
+        } catch (NumberFormatException e) {
+            System.out.println("The date must be in integer format.");
             burnDate = getUserDate(scanner);
         }
         return burnDate;
@@ -178,37 +216,40 @@ public class BurnPlanEvaluationApp {
         return result;
     }
 
+    public static double getBlacklineWidth(Scanner scanner) {
+        System.out.print("Enter the width of the blackline: ");
+        double width = 0.0;
+        String input = scanner.next();
+        try {
+            width = Double.parseDouble(input);
+        } catch (NumberFormatException e) {
+            System.out.println("Blackline width must be in integer format.");
+            width = getBlacklineWidth(scanner);
+        }
+        return width;
+    }
+
     public static boolean getIsColdFrontExpected(Scanner scanner) {
         System.out.print("Is there a cold front expected to pass in the next 12 hours? (Y/N): ");
         String input = scanner.next();
         while (!input.equalsIgnoreCase("Y") && !input.equalsIgnoreCase("N")) {
             System.out.println("Invalid Input: User input must be \"Y\" or \"N\"");
-            System.out.print("Is there a cold front expected to pass in the next 12 hours? (Y/N): ");
+            System.out.print("Is there a cold front expected to pass within 12 hours before the end of the burn? (Y/N): ");
             input = scanner.next();
         }
         return input.equalsIgnoreCase("Y");
     }
 
-    private static double getAcres(Scanner scanner) {
-        double acres = 0.0;
-        boolean isValidInput = false;
-        while (!isValidInput) {
-            System.out.print("Enter the number of acres to be burned: ");
-            String input = scanner.next();
-
-            try {
-                acres = Double.parseDouble(input);
-                if (acres > 0) {
-                    isValidInput = true;
-                } else {
-                    System.out.println("Invalid input: Acres must be an area greater than 0.");
-                }
-            } catch (NumberFormatException numberFormatException) {
-                System.out.println("Invalid input: Please enter a valid number.");
-            }
+    public static boolean getIsRedFlagWarning(Scanner scanner) {
+        System.out.print("Is there any known red flag warning present? (Y/N): ");
+        String input = scanner.next();
+        while (!input.equalsIgnoreCase("y") && !input.equalsIgnoreCase("yes") &&
+                !input.equalsIgnoreCase("n") && !input.equalsIgnoreCase("no")) {
+            System.out.println("Input must be either \"Y\" or \"N\"");
+            System.out.print("Is there any known red flag warning present? (Y/N): ");
+            input = scanner.next();
         }
-        
-        return acres;
+        return input.equalsIgnoreCase("y") || input.equalsIgnoreCase("yes");
     }
 
     public static void main(String[] args) {
@@ -229,12 +270,40 @@ public class BurnPlanEvaluationApp {
             System.exit(1);
         }
 
+
         Date burnDate = getUserDate(scanner);
         Date[] timeFrame = getTimeFrame(getTImeWindow(selectedFireType), burnDate);
         double latitude = getLocation("latitude", scanner);
         double longitude = getLocation("longitude", scanner);
+
+
+        LandType fuelType = getLandFuelType(scanner);
+        Double blacklineWidth = null;
+        if (selectedFireType == BurnType.BLACKLINE) {
+            blacklineWidth = getBlacklineWidth(scanner);
+        }
+        double required = 0.0;
+        if (fuelType == LandType.LIGHT) {
+            required = 100.0;
+        } else if (fuelType == LandType.HEAVY) {
+            required = 500.0;
+        }
+
+        if (selectedFireType == BurnType.BLACKLINE) {
+            do {
+                System.out.print("Blackline width must be at least ");
+                if (fuelType == LandType.LIGHT) {
+                    System.out.println("100 meters in width.");
+                } else {
+                    System.out.println("500 meters in width.");
+                }
+                blacklineWidth = getBlacklineWidth(scanner);
+            } while (blacklineWidth < required);
+        }
+
         boolean coldFrontExpected = getIsColdFrontExpected(scanner);
-        double acres = getAcres(scanner);
+        boolean isRedFlagWarning = getIsRedFlagWarning(scanner);
         scanner.close();
+
     }
 }
