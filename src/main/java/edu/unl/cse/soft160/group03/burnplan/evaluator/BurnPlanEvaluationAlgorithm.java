@@ -2,7 +2,6 @@ package edu.unl.cse.soft160.group03.burnplan.evaluator;
 
 import java.util.*;
 
-//Jayden Nunes
 public class BurnPlanEvaluationAlgorithm {
 
     public static Desirability checkCondition(double current, double desiredLow, double desiredHigh,
@@ -23,6 +22,7 @@ public class BurnPlanEvaluationAlgorithm {
             for (WindDirection direction : desiredDirections) {
                 if (direction == currentDirection) {
                     directionDesirability = Desirability.DESIRABLE;
+                    break;
                 }
             }
         }
@@ -30,6 +30,7 @@ public class BurnPlanEvaluationAlgorithm {
             for (WindDirection direction : acceptableDirections) {
                 if (direction == currentDirection) {
                     directionDesirability = Desirability.ACCEPTABLE;
+                    break;
                 }
             }
         }
