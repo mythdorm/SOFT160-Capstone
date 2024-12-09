@@ -212,5 +212,6 @@ public class BurnPlanEvaluationApp {
         double latitude = getLocation("latitude", scanner);
         double longitude = getLocation("longitude", scanner);
         boolean coldFrontExpected = getIsColdFrontExpected(scanner);
+        scanner.close();
     }
 }
