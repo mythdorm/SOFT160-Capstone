@@ -1,11 +1,10 @@
 package edu.unl.cse.soft160.group03.burnplan.evaluator;
 
 import edu.unl.cse.soft160.json_connections.connection.RestConnection;
+import edu.unl.cse.soft160.json_connections.connector.OpenWeatherConnector;
 
 import java.io.IOException;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.Scanner;
+import java.util.*;
 
 public class BurnPlanEvaluationApp {
     public static LandType getLandFuelType(Scanner scanner) {
@@ -59,7 +58,7 @@ public class BurnPlanEvaluationApp {
     }
 
     public static TimeWindow getTImeWindow(BurnType burnType) {
-        TimeWindow timeWindow = null;
+        TimeWindow timeWindow;
         if (burnType == BurnType.HEADFIRE) {
             timeWindow = TimeWindow.MIDDAY_TO_LATE_AFTERNOON;
         } else if (burnType == BurnType.BLACKLINE) {
@@ -155,33 +154,12 @@ public class BurnPlanEvaluationApp {
         return burnDate;
     }
 
-    /*
-    It should be noted that this, in its current state, ONLY works with latitude and longitude,
-    but there should be any need to change that
-     */
     public static double getLocation(String measurement, Scanner scanner) {
-        System.out.print("Enter the " + measurement + " of the location: ");
-        String input = scanner.next();
-        double result = 0.0;
-        try {
-            result = Double.parseDouble(input);
-        } catch (NumberFormatException e) {
-            System.out.println("The " + measurement + " must be in double format.");
-            result = getLocation(measurement, scanner);
-        }
-        switch (measurement) {
-            case "latitude":
-                if (result < -90 || result > 90) {
-                    System.out.println(measurement + " must be within the range of -90 and 90 degrees.");
-                    result = getLocation(measurement, scanner);
-                }
-                break;
-            case "longitude":
-                if (result < -180 || result > 180) {
-                    System.out.println(measurement + " must be within the range of -180 and 180 degrees.");
-                    result = getLocation(measurement, scanner);
-                }
-                break;
+        double result;
+        if (measurement.equals("Latitude")) {
+            result = Validator.validateInBetweenRange("Enter the " + measurement + " of the location: ", measurement, scanner, -90, 90);
+        } else {
+            result = Validator.validateInBetweenRange("Enter the " + measurement + " of the location: ", measurement, scanner, -180, 180);
         }
         return result;
     }
@@ -227,7 +205,105 @@ public class BurnPlanEvaluationApp {
         }
     }
 
+    public static List<Supply> getUserSupplies(Scanner scanner) {
+        ArrayList<Supply> supplies = new ArrayList<>();
+
+        System.out.println("For the following, input the number of the supply available on the day of the burn");
+
+        // Watch this type casting for potential errors, especially at boundaries
+        int pumpers = (int) Validator.validatePositiveNumber("How many pumpers do you have?: ", "Pumpers", scanner);
+        supplies.add(new Supply(EquipmentName.PUMPER, pumpers, null, "units"));
+
+        int gallonsOfFuel = (int) Validator.validatePositiveNumber("How many gallons of fire starting fuel do you have?: ", "Gallons of fuel", scanner);
+        supplies.add(new Supply(EquipmentName.FUEL, gallonsOfFuel, null, "gallons"));
+
+        int dripTorches = (int) Validator.validatePositiveNumber("How many drip torches do you have?: ", "Drip torches", scanner);
+        supplies.add(new Supply(EquipmentName.DRIP_TORCH, dripTorches, null, "units"));
+
+        int rakesOrSwatters = (int) Validator.validatePositiveNumber("How many rakes/fire swatters do you have?: ", "Rakes/fire swatters", scanner);
+        supplies.add(new Supply(EquipmentName.RAKE, rakesOrSwatters, null, "units"));
+
+        boolean hasBackpackPump = Validator.validateYesOrNo("Do you have at least one backpack pump? (Y/N): ", scanner);
+        if (hasBackpackPump) {
+            supplies.add(new Supply(EquipmentName.BACKPACK_PUMP, 1, null, "units"));
+        }
+
+        boolean hasDozer = Validator.validateYesOrNo("Do you have a dozer? (Y/N): ", scanner);
+        if (hasDozer) {
+            supplies.add(new Supply(EquipmentName.DOZER, 1, null, "units"));
+        }
+
+        return supplies;
+    }
+
+    public static Weather getWeather(Scanner scanner, String apiKey, Date date) {
+        Weather weather;
+
+        OpenWeatherConnector connector = new OpenWeatherConnector("forecast", apiKey);
+
+        try {
+            connector.retrieveData("lat=" + getLocation("Latitude", scanner)
+                    + "&lon=" + getLocation("Longitude", scanner)
+                    + "&appid=" + apiKey
+                    + "&units=imperial");
+        } catch (IOException ioException) {
+            System.out.println("Unable to retrieve data");
+            System.exit(1);
+        }
+
+        // another thing to test here: if one of these is null/the API doesn't return something then it should just be "unknown"
+        Double probabilityOfRain = connector.getProbabilityOfPrecipitation(date);
+        Double totalRainfall = connector.getDailyRainfall(date); // this should cause a problem due to the data set
+        Double humidity = (double) connector.getHumidity(date);
+        Double temperature = connector.getTemperature(date);
+        Double windSpeed = connector.getWindSpeed(date);
+        long windDirectionDegrees = connector.getWindDirection(date);
+        WindDirection windDirection = getWindCardinalDirection(windDirectionDegrees);
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(date);
+        calendar.add(Calendar.DAY_OF_YEAR, -1);
+        Date dayBeforeDate = calendar.getTime();
+        Double probabilityOfRainDayBefore = connector.getProbabilityOfPrecipitation(dayBeforeDate);
+        weather = new Weather(probabilityOfRain, totalRainfall, humidity, temperature, windSpeed, windDirection, getIsColdFrontExpected(scanner), probabilityOfRainDayBefore);
+
+        System.out.println(probabilityOfRain);
+
+        return weather;
+    }
+
+    // TODO: Get red flag conditions
+
+    private static WindDirection getWindCardinalDirection(long windDirectionDegrees) {
+        WindDirection windDirection;
+        if (windDirectionDegrees >= 337.5 || windDirectionDegrees < 22.5) {
+            windDirection = WindDirection.NORTH;
+        } else if (windDirectionDegrees >= 22.5 && windDirectionDegrees < 67.5) {
+            windDirection = WindDirection.NORTHEAST;
+        } else if (windDirectionDegrees >= 67.5 && windDirectionDegrees < 112.5) {
+            windDirection = WindDirection.EAST;
+        } else if (windDirectionDegrees >= 112.5 && windDirectionDegrees < 157.5) {
+            windDirection = WindDirection.SOUTHEAST;
+        } else if (windDirectionDegrees >= 157.5 && windDirectionDegrees < 202.5) {
+            windDirection = WindDirection.SOUTH;
+        } else if (windDirectionDegrees >= 202.5 && windDirectionDegrees < 247.5) {
+            windDirection = WindDirection.SOUTHWEST;
+        } else if (windDirectionDegrees >= 247.5 && windDirectionDegrees < 292.5) {
+            windDirection = WindDirection.WEST;
+        } else {
+            windDirection = WindDirection.NORTHWEST;
+        }
+        return windDirection;
+    }
+
     public static void main(String[] args) {
+        String apiKey = null;
+        try {
+            apiKey = RestConnection.getApiKey("openweathermap");
+        } catch (IOException ioException) {
+            System.out.println("Unable to get API key. Program will now exit.");
+            System.exit(1);
+        }
+
         Scanner scanner = new Scanner(System.in);
         BurnType selectedFireType = getUserFireType(scanner);
 
@@ -237,20 +313,11 @@ public class BurnPlanEvaluationApp {
             System.out.println("Number is invalid.");
         }
 
-        String apiKey = null;
-        try {
-            apiKey = RestConnection.getApiKey("openweathermap");
-        } catch (IOException ioException) {
-            System.out.println("Unable to get API key");
-            System.exit(1);
-        }
-
 
         Date burnDate = getUserDate(scanner);
         Date[] timeFrame = getTimeFrame(getTImeWindow(selectedFireType), burnDate);
-        double latitude = getLocation("latitude", scanner);
-        double longitude = getLocation("longitude", scanner);
-        double acres = getAcres(scanner);
+//        double latitude = getLocation("Latitude", scanner);
+//        double longitude = getLocation("Longitude", scanner);
 
 
         LandType fuelType = getLandFuelType(scanner);
@@ -277,8 +344,17 @@ public class BurnPlanEvaluationApp {
             } while (blacklineWidth < required);
         }
 
-        boolean coldFrontExpected = getIsColdFrontExpected(scanner);
+
         boolean isBanningBurned = getIsBanningBurned(scanner);
+
+        double acres = getAcres(scanner);
+        List<Supply> supplies = getUserSupplies(scanner);
+
+        // boolean isColdFrontExpected = getIsColdFrontExpected(scanner);
+        Weather weather = getWeather(scanner, apiKey, burnDate);
+
         scanner.close();
+
+        // down here we will call evaluate(), and also output everything else according to the requirements
     }
 }

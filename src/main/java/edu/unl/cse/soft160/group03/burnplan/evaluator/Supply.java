@@ -1,7 +1,7 @@
 package edu.unl.cse.soft160.group03.burnplan.evaluator;
 
 import java.util.Scanner;
-//Ana Lafrance
+
 public class Supply {
     public static void main(String[] args) {
         // Call the method to gather user input for burn supplies
