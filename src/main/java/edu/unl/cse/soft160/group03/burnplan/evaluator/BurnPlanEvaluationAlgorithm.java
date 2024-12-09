@@ -22,6 +22,7 @@ public class BurnPlanEvaluationAlgorithm {
             for (WindDirection direction : desiredDirections) {
                 if (direction == currentDirection) {
                     directionDesirability = Desirability.DESIRABLE;
+                    break;
                 }
             }
         }
@@ -29,6 +30,7 @@ public class BurnPlanEvaluationAlgorithm {
             for (WindDirection direction : acceptableDirections) {
                 if (direction == currentDirection) {
                     directionDesirability = Desirability.ACCEPTABLE;
+                    break;
                 }
             }
         }

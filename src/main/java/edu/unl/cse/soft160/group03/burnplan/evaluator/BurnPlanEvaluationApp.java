@@ -1,6 +1,7 @@
 package edu.unl.cse.soft160.group03.burnplan.evaluator;
 
 import edu.unl.cse.soft160.json_connections.connection.RestConnection;
+import edu.unl.cse.soft160.json_connections.connector.OpenWeatherConnector;
 
 import java.io.IOException;
 import java.util.*;
@@ -235,7 +236,74 @@ public class BurnPlanEvaluationApp {
         return supplies;
     }
 
+    public static Weather getWeather(Scanner scanner, String apiKey, Date date) {
+        Weather weather;
+
+        OpenWeatherConnector connector = new OpenWeatherConnector("forecast", apiKey);
+
+        try {
+            connector.retrieveData("lat=" + getLocation("Latitude", scanner)
+                    + "&lon=" + getLocation("Longitude", scanner)
+                    + "&appid=" + apiKey
+                    + "&units=imperial");
+        } catch (IOException ioException) {
+            System.out.println("Unable to retrieve data");
+            System.exit(1);
+        }
+
+        // another thing to test here: if one of these is null/the API doesn't return something then it should just be "unknown"
+        Double probabilityOfRain = connector.getProbabilityOfPrecipitation(date);
+        Double totalRainfall = connector.getDailyRainfall(date); // this should cause a problem due to the data set
+        Double humidity = (double) connector.getHumidity(date);
+        Double temperature = connector.getTemperature(date);
+        Double windSpeed = connector.getWindSpeed(date);
+        long windDirectionDegrees = connector.getWindDirection(date);
+        WindDirection windDirection = getWindCardinalDirection(windDirectionDegrees);
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(date);
+        calendar.add(Calendar.DAY_OF_YEAR, -1);
+        Date dayBeforeDate = calendar.getTime();
+        Double probabilityOfRainDayBefore = connector.getProbabilityOfPrecipitation(dayBeforeDate);
+        weather = new Weather(probabilityOfRain, totalRainfall, humidity, temperature, windSpeed, windDirection, getIsColdFrontExpected(scanner), probabilityOfRainDayBefore);
+
+        System.out.println(probabilityOfRain);
+
+        return weather;
+    }
+
+    // TODO: Get red flag conditions
+
+    private static WindDirection getWindCardinalDirection(long windDirectionDegrees) {
+        WindDirection windDirection;
+        if (windDirectionDegrees >= 337.5 || windDirectionDegrees < 22.5) {
+            windDirection = WindDirection.NORTH;
+        } else if (windDirectionDegrees >= 22.5 && windDirectionDegrees < 67.5) {
+            windDirection = WindDirection.NORTHEAST;
+        } else if (windDirectionDegrees >= 67.5 && windDirectionDegrees < 112.5) {
+            windDirection = WindDirection.EAST;
+        } else if (windDirectionDegrees >= 112.5 && windDirectionDegrees < 157.5) {
+            windDirection = WindDirection.SOUTHEAST;
+        } else if (windDirectionDegrees >= 157.5 && windDirectionDegrees < 202.5) {
+            windDirection = WindDirection.SOUTH;
+        } else if (windDirectionDegrees >= 202.5 && windDirectionDegrees < 247.5) {
+            windDirection = WindDirection.SOUTHWEST;
+        } else if (windDirectionDegrees >= 247.5 && windDirectionDegrees < 292.5) {
+            windDirection = WindDirection.WEST;
+        } else {
+            windDirection = WindDirection.NORTHWEST;
+        }
+        return windDirection;
+    }
+
     public static void main(String[] args) {
+        String apiKey = null;
+        try {
+            apiKey = RestConnection.getApiKey("openweathermap");
+        } catch (IOException ioException) {
+            System.out.println("Unable to get API key. Program will now exit.");
+            System.exit(1);
+        }
+
         Scanner scanner = new Scanner(System.in);
         BurnType selectedFireType = getUserFireType(scanner);
 
@@ -245,19 +313,11 @@ public class BurnPlanEvaluationApp {
             System.out.println("Number is invalid.");
         }
 
-        String apiKey = null;
-        try {
-            apiKey = RestConnection.getApiKey("openweathermap");
-        } catch (IOException ioException) {
-            System.out.println("Unable to get API key. Program will now exit.");
-            System.exit(1);
-        }
-
 
         Date burnDate = getUserDate(scanner);
         Date[] timeFrame = getTimeFrame(getTImeWindow(selectedFireType), burnDate);
-        double latitude = getLocation("Latitude", scanner);
-        double longitude = getLocation("Longitude", scanner);
+//        double latitude = getLocation("Latitude", scanner);
+//        double longitude = getLocation("Longitude", scanner);
 
 
         LandType fuelType = getLandFuelType(scanner);
@@ -284,11 +344,14 @@ public class BurnPlanEvaluationApp {
             } while (blacklineWidth < required);
         }
 
-        boolean isColdFrontExpected = getIsColdFrontExpected(scanner);
+
         boolean isBanningBurned = getIsBanningBurned(scanner);
 
         double acres = getAcres(scanner);
         List<Supply> supplies = getUserSupplies(scanner);
+
+        // boolean isColdFrontExpected = getIsColdFrontExpected(scanner);
+        Weather weather = getWeather(scanner, apiKey, burnDate);
 
         scanner.close();
 
