@@ -7,8 +7,6 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.Scanner;
 
-import static edu.unl.cse.soft160.group03.burnplan.evaluator.BurnPlanEvaluationApp.FireTypeSelector.getUserFireType;
-
 public class BurnPlanEvaluationApp {
     public static LandType getLandFuelType(Scanner scanner) {
         System.out.println("Select the land fuel type: ");
@@ -243,6 +241,31 @@ public class BurnPlanEvaluationApp {
         return acres;
     }
 
+    public static BurnType getUserFireType(Scanner scanner) {
+        System.out.println("Select the type of fire by entering a number: ");
+        System.out.println("1 - HEADFIRE");
+        System.out.println("2 - BACKFIRE");
+        System.out.println("3 - BLACKLINE");
+        String input = scanner.next();
+        try {
+            int choice = Integer.parseInt(input);
+            switch (choice) {
+                case 1:
+                    return BurnType.HEADFIRE;
+                case 2:
+                    return BurnType.BACKFIRE;
+                case 3:
+                    return BurnType.BLACKLINE;
+                default:
+                    System.out.println("Invalid input. Please enter 1, 2, or 3.");
+                    return getUserFireType(scanner);
+            }
+        } catch (Exception e) {
+            System.out.println("Invalid input. Please enter a valid number.");
+            return getUserFireType(scanner);
+        }
+    }
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         BurnType selectedFireType = getUserFireType(scanner);
@@ -296,33 +319,5 @@ public class BurnPlanEvaluationApp {
         boolean coldFrontExpected = getIsColdFrontExpected(scanner);
         boolean isRedFlagWarning = getIsRedFlagWarning(scanner);
         scanner.close();
-
-    }
-
-    public static class FireTypeSelector {
-        public static BurnType getUserFireType(Scanner scanner) {
-            System.out.println("Select the type of fire by entering a number: ");
-            System.out.println("1 - HEADFIRE");
-            System.out.println("2 - BACKFIRE");
-            System.out.println("3 - BLACKLINE");
-            String input = scanner.next();
-            try {
-                int choice = Integer.parseInt(input);
-                switch (choice) {
-                    case 1:
-                        return BurnType.HEADFIRE;
-                    case 2:
-                        return BurnType.BACKFIRE;
-                    case 3:
-                        return BurnType.BLACKLINE;
-                    default:
-                        System.out.println("Invalid input. Please enter 1, 2, or 3.");
-                        return getUserFireType(scanner);
-                }
-            } catch (Exception e) {
-                System.out.println("Invalid input. Please enter a valid number.");
-                return getUserFireType(scanner);
-            }
-        }
     }
 }
