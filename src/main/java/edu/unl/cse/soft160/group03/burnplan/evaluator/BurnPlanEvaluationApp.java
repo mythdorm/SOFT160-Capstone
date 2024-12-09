@@ -145,8 +145,11 @@ public class BurnPlanEvaluationApp {
                 System.out.println("Burn date must be between 2 and 5 days in the future.");
                 burnDate = getUserDate(scanner);
             }
-        } catch (NumberFormatException e) {
+        } catch (NumberFormatException numberFormatException) {
             System.out.println("The date must be in integer format.");
+            burnDate = getUserDate(scanner);
+        } catch (ArrayIndexOutOfBoundsException arrayIndexOutOfBoundsException) {
+            System.out.println("The date must be in a proper format");
             burnDate = getUserDate(scanner);
         }
         return burnDate;
@@ -184,16 +187,7 @@ public class BurnPlanEvaluationApp {
     }
 
     public static double getBlacklineWidth(Scanner scanner) {
-        System.out.print("Enter the width of the blackline: ");
-        double width = 0.0;
-        String input = scanner.next();
-        try {
-            width = Double.parseDouble(input);
-        } catch (NumberFormatException e) {
-            System.out.println("Blackline width must be in integer format.");
-            width = getBlacklineWidth(scanner);
-        }
-        return width;
+        return Validator.validatePositiveNumber("Enter the width of the blackline: ", "Blackline width", scanner);
     }
 
     public static boolean getIsColdFrontExpected(Scanner scanner) {
@@ -205,25 +199,7 @@ public class BurnPlanEvaluationApp {
     }
 
     private static double getAcres(Scanner scanner) {
-        double acres = 0.0;
-        boolean isValidInput = false;
-        while (!isValidInput) {
-            System.out.print("Enter the number of acres to be burned: ");
-            String input = scanner.next();
-
-            try {
-                acres = Double.parseDouble(input);
-                if (acres > 0) {
-                    isValidInput = true;
-                } else {
-                    System.out.println("Invalid input: Acres must be an area greater than 0.");
-                }
-            } catch (NumberFormatException numberFormatException) {
-                System.out.println("Invalid input: Please enter a valid number.");
-            }
-        }
-
-        return acres;
+        return Validator.validatePositiveNumber("Enter the number of acres to be burned: ", "Acres", scanner);
     }
 
     public static BurnType getUserFireType(Scanner scanner) {
