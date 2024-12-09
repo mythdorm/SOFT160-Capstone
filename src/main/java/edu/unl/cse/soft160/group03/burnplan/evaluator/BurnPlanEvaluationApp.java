@@ -15,7 +15,7 @@ public class BurnPlanEvaluationApp {
         System.out.println("HEAVY - Limbs and tree trunks");
 
         try {
-            String landChoice = scanner.nextLine();
+            String landChoice = scanner.next();
             switch (landChoice.toUpperCase()) {
                 case "LIGHT":
                     return LandType.LIGHT;
@@ -199,7 +199,7 @@ public class BurnPlanEvaluationApp {
     }
 
     public static double getBlacklineWidth(Scanner scanner) {
-        System.out.println("Enter the width of the blackline: ");
+        System.out.print("Enter the width of the blackline: ");
         double width = 0.0;
         String input = scanner.next();
         try {
@@ -210,12 +210,13 @@ public class BurnPlanEvaluationApp {
         }
         return width;
     }
+
     public static boolean getIsColdFrontExpected(Scanner scanner) {
         System.out.print("Is there a cold front expected to pass in the next 12 hours? (Y/N): ");
         String input = scanner.next();
         while (!input.equalsIgnoreCase("Y") && !input.equalsIgnoreCase("N")) {
             System.out.println("Invalid Input: User input must be \"Y\" or \"N\"");
-            System.out.print("Is there a cold front expected to pass in the next 12 hours? (Y/N): ");
+            System.out.print("Is there a cold front expected to pass within 12 hours before the end of the burn? (Y/N): ");
             input = scanner.next();
         }
         return input.equalsIgnoreCase("Y");
@@ -239,10 +240,7 @@ public class BurnPlanEvaluationApp {
             System.exit(1);
         }
 
-        Double blacklineWidth = null;
-        if (selectedFireType == BurnType.BLACKLINE) {
-            blacklineWidth = getBlacklineWidth(scanner);
-        }
+
         Date burnDate = getUserDate(scanner);
         Date[] timeFrame = getTimeFrame(getTImeWindow(selectedFireType), burnDate);
         double latitude = getLocation("latitude", scanner);
@@ -250,6 +248,26 @@ public class BurnPlanEvaluationApp {
 
 
         LandType fuelType = getLandFuelType(scanner);
+        Double blacklineWidth = null;
+        if (selectedFireType == BurnType.BLACKLINE) {
+            blacklineWidth = getBlacklineWidth(scanner);
+        }
+        double required = 0.0;
+        if (fuelType == LandType.LIGHT) {
+            required = 100.0;
+        } else if (fuelType == LandType.HEAVY) {
+            required = 500.0;
+        }
+
+        do {
+            System.out.print("Blackline width must be at least ");
+            if (fuelType == LandType.LIGHT) {
+                System.out.println("100 meters in width.");
+            } else {
+                System.out.println("500 meters in width.");
+            }
+            blacklineWidth = getBlacklineWidth(scanner);
+        } while (blacklineWidth < required);
 
         boolean coldFrontExpected = getIsColdFrontExpected(scanner);
         scanner.close();
