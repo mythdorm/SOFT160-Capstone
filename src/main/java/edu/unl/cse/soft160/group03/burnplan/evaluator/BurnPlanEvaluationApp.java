@@ -182,7 +182,9 @@ public class BurnPlanEvaluationApp {
         System.out.print("Is there a cold front expected to pass in the next 12 hours? (Y/N): ");
         String input = scanner.next();
         while (!input.equalsIgnoreCase("Y") && !input.equalsIgnoreCase("N")) {
-            System.out.println("User input must be \"Y\" or \"N\"");
+            System.out.println("Invalid Input: User input must be \"Y\" or \"N\"");
+            System.out.print("Is there a cold front expected to pass in the next 12 hours? (Y/N): ");
+            input = scanner.next();
         }
         return input.equalsIgnoreCase("Y");
     }
