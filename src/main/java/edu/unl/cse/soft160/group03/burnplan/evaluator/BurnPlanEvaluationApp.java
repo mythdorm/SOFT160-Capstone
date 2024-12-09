@@ -11,15 +11,6 @@ import static edu.unl.cse.soft160.group03.burnplan.evaluator.BurnPlanEvaluationA
 public class BurnPlanEvaluationApp {
 
     public static class FireTypeSelector {
-
-        // Enum for fire types
-        // Why was this added?? There is already a class for the burn types.
-        // Keeping this would only result in problems down the line...
-        // The evaluator is already written with the BurnType class already in mind...
-//        public enum FireType {
-//            HEADFIRE, BACKFIRE, BLACKLINE
-//        }
-
         public static BurnType getUserFireType(Scanner scanner) {
             System.out.println("Select the type of fire by entering a number:");
             System.out.println("1 - HEADFIRE");
@@ -42,13 +33,6 @@ public class BurnPlanEvaluationApp {
             } catch (Exception e) {
                 System.out.println("Invalid input. Please enter a valid number.");
                 return null;
-            } finally {
-                /*
-                I commented out this in case it is needed,
-                but it was closing the scanner when it is literally the FIRST thing happening in the code
-                and was messing with everything else
-                 */
-//                scanner.close();
             }
         }
     }
