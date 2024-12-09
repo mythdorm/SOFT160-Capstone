@@ -197,26 +197,11 @@ public class BurnPlanEvaluationApp {
     }
 
     public static boolean getIsColdFrontExpected(Scanner scanner) {
-        System.out.print("Is there a cold front expected to pass in the next 12 hours? (Y/N): ");
-        String input = scanner.next();
-        while (!input.equalsIgnoreCase("Y") && !input.equalsIgnoreCase("N")) {
-            System.out.println("Invalid Input: User input must be \"Y\" or \"N\"");
-            System.out.print("Is there a cold front expected to pass within 12 hours before the end of the burn? (Y/N): ");
-            input = scanner.next();
-        }
-        return input.equalsIgnoreCase("Y");
+        return Validator.validateYesOrNo("Is there a cold front expected to pass in the next 12 hours? (Y/N): ", scanner);
     }
 
-    public static boolean getIsRedFlagWarning(Scanner scanner) {
-        System.out.print("Is there any known red flag warning present? (Y/N): ");
-        String input = scanner.next();
-        while (!input.equalsIgnoreCase("y") && !input.equalsIgnoreCase("yes") &&
-                !input.equalsIgnoreCase("n") && !input.equalsIgnoreCase("no")) {
-            System.out.println("Input must be either \"Y\" or \"N\"");
-            System.out.print("Is there any known red flag warning present? (Y/N): ");
-            input = scanner.next();
-        }
-        return input.equalsIgnoreCase("y") || input.equalsIgnoreCase("yes");
+    public static boolean getIsBanningBurned(Scanner scanner) {
+        return Validator.validateYesOrNo("Is a ban on burning declared? (Y/N): ", scanner);
     }
 
     private static double getAcres(Scanner scanner) {
@@ -317,7 +302,7 @@ public class BurnPlanEvaluationApp {
         }
 
         boolean coldFrontExpected = getIsColdFrontExpected(scanner);
-        boolean isRedFlagWarning = getIsRedFlagWarning(scanner);
+        boolean isBanningBurned = getIsBanningBurned(scanner);
         scanner.close();
     }
 }
