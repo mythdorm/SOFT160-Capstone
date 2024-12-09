@@ -9,10 +9,30 @@ import java.io.IOException;
 import static edu.unl.cse.soft160.group03.burnplan.evaluator.BurnPlanEvaluationApp.FireTypeSelector.getUserFireType;
 
 public class BurnPlanEvaluationApp {
+    public static LandType getLandFuelType (Scanner scanner) {
+        System.out.println("Select the land fuel type: ");
+        System.out.println("LIGHT - Grasses and shrubs");
+        System.out.println("HEAVY - Limbs and tree trunks");
 
+        try {
+            String landChoice = scanner.nextLine();
+            switch (landChoice.toUpperCase()) {
+                case "LIGHT":
+                    return LandType.LIGHT;
+                case "HEAVY":
+                    return LandType.HEAVY;
+                default:
+                    System.out.println("Invalid input. Please enter LIGHT or HEAVY.");
+                    return null;
+            }
+        } catch (Exception e) {
+            System.out.println("Invalid input. Please enter a valid input.");
+            return null;
+        }
+    }
     public static class FireTypeSelector {
         public static BurnType getUserFireType(Scanner scanner) {
-            System.out.println("Select the type of fire by entering a number:");
+            System.out.println("Select the type of fire by entering a number: ");
             System.out.println("1 - HEADFIRE");
             System.out.println("2 - BACKFIRE");
             System.out.println("3 - BLACKLINE");
@@ -190,6 +210,16 @@ public class BurnPlanEvaluationApp {
         }
         return width;
     }
+    public static boolean getIsColdFrontExpected(Scanner scanner) {
+        System.out.print("Is there a cold front expected to pass in the next 12 hours? (Y/N): ");
+        String input = scanner.next();
+        while (!input.equalsIgnoreCase("Y") && !input.equalsIgnoreCase("N")) {
+            System.out.println("Invalid Input: User input must be \"Y\" or \"N\"");
+            System.out.print("Is there a cold front expected to pass in the next 12 hours? (Y/N): ");
+            input = scanner.next();
+        }
+        return input.equalsIgnoreCase("Y");
+    }
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -217,5 +247,12 @@ public class BurnPlanEvaluationApp {
         Date[] timeFrame = getTimeFrame(getTImeWindow(selectedFireType), burnDate);
         double latitude = getLocation("latitude", scanner);
         double longitude = getLocation("longitude", scanner);
+
+
+        LandType fuelType = getLandFuelType(scanner);
+
+        boolean coldFrontExpected = getIsColdFrontExpected(scanner);
+        scanner.close();
+
     }
 }
