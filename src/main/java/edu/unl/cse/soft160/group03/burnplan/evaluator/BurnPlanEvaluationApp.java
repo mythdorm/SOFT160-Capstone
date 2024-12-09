@@ -356,5 +356,6 @@ public class BurnPlanEvaluationApp {
         scanner.close();
 
         // down here we will call evaluate(), and also output everything else according to the requirements
+
     }
 }
