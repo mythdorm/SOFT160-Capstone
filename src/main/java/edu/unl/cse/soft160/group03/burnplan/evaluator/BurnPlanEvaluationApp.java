@@ -299,11 +299,6 @@ public class BurnPlanEvaluationApp {
 
     }
 
-    public enum TimeWindow {
-        MIDMORNING_TO_LATE_AFTERNOON,
-        MIDDAY_TO_LATE_AFTERNOON
-    }
-
     public static class FireTypeSelector {
         public static BurnType getUserFireType(Scanner scanner) {
             System.out.println("Select the type of fire by entering a number: ");
