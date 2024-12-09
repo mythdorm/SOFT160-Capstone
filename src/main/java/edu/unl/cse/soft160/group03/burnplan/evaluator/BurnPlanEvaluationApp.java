@@ -13,11 +13,12 @@ public class BurnPlanEvaluationApp {
     public static class FireTypeSelector {
 
         // Enum for fire types
-        public enum FireType {
-            HEADFIRE,
-            BACKFIRE,
-            BLACKLINE
-        }
+        // Why was this added?? There is already a class for the burn types.
+        // Keeping this would only result in problems down the line...
+        // The evaluator is already written with the BurnType class already in mind...
+//        public enum FireType {
+//            HEADFIRE, BACKFIRE, BLACKLINE
+//        }
 
         public static BurnType getUserFireType(Scanner scanner) {
             System.out.println("Select the type of fire by entering a number:");
@@ -41,6 +42,13 @@ public class BurnPlanEvaluationApp {
             } catch (Exception e) {
                 System.out.println("Invalid input. Please enter a valid number.");
                 return null;
+            } finally {
+                /*
+                I commented out this in case it is needed,
+                but it was closing the scanner when it is literally the FIRST thing happening in the code
+                and was messing with everything else
+                 */
+//                scanner.close();
             }
         }
     }
@@ -50,6 +58,10 @@ public class BurnPlanEvaluationApp {
         MIDDAY_TO_LATE_AFTERNOON
     }
 
+    /*
+    Takes whatever time frame is given and turns it into an array of 2 different times on a given date
+    The result, as said above, will be an array with only two date values; the start and end of the window.
+     */
     public static Date[] getTimeFrame(TimeWindow window, Date burnDate) {
         Date[] timeFrame = new Date[2];
         Calendar calendar = Calendar.getInstance();
@@ -86,6 +98,10 @@ public class BurnPlanEvaluationApp {
         return timeWindow;
     }
 
+    /*
+    Please be aware that this ONLY works with month, day, and year.
+    If anything else is using this without first modifying the switch statement, it will spit out an error.
+     */
     public static int getDateInput(Scanner scanner, String parse) {
         int result = 0;
         switch (parse) {
@@ -116,6 +132,11 @@ public class BurnPlanEvaluationApp {
     }
 
 
+    /*
+    Starts the process of getting the year, month, and date of when the burn will happen.
+    It has an if statement at the end that will call itself if the date doesn't meet specifications,
+    but it should only ever result in the last, correct, response.
+     */
     public static Date getUserDate(Scanner scanner) {
         int year = getDateInput(scanner, "year");
         int month = getDateInput(scanner, "month");
@@ -124,16 +145,12 @@ public class BurnPlanEvaluationApp {
         Date today = Calendar.getInstance().getTime();
         Calendar calendar = Calendar.getInstance();
         calendar.add(Calendar.DATE, 1);
-        calendar.set(Calendar.HOUR, 0);
-        calendar.set(Calendar.MINUTE, 0);
-        calendar.set(Calendar.SECOND, 0);
+        setTimes(calendar, 0, 0, 0);
         Date startWindow = calendar.getTime();
 
         calendar = Calendar.getInstance();
         calendar.add(Calendar.DATE, 6);
-        calendar.set(Calendar.HOUR, 23);
-        calendar.set(Calendar.MINUTE, 59);
-        calendar.set(Calendar.SECOND, 59);
+        setTimes(calendar, 23, 59, 59);
         Date endWindow = calendar.getTime();
 
         if (burnDate.before(today)) {
@@ -146,6 +163,10 @@ public class BurnPlanEvaluationApp {
         return burnDate;
     }
 
+    /*
+    It should be noted that this, in its current state, ONLY works with latitude and longitude,
+    but there should be any need to change that
+     */
     public static double getLocation(String measurement, Scanner scanner) {
         System.out.print("Enter the " + measurement + " of the location: ");
         String input = scanner.next();
