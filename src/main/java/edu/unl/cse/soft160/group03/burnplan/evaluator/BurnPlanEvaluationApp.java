@@ -3,9 +3,7 @@ package edu.unl.cse.soft160.group03.burnplan.evaluator;
 import edu.unl.cse.soft160.json_connections.connection.RestConnection;
 
 import java.io.IOException;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.Scanner;
+import java.util.*;
 
 public class BurnPlanEvaluationApp {
     public static LandType getLandFuelType(Scanner scanner) {
@@ -59,7 +57,7 @@ public class BurnPlanEvaluationApp {
     }
 
     public static TimeWindow getTImeWindow(BurnType burnType) {
-        TimeWindow timeWindow = null;
+        TimeWindow timeWindow;
         if (burnType == BurnType.HEADFIRE) {
             timeWindow = TimeWindow.MIDDAY_TO_LATE_AFTERNOON;
         } else if (burnType == BurnType.BLACKLINE) {
@@ -162,7 +160,7 @@ public class BurnPlanEvaluationApp {
     public static double getLocation(String measurement, Scanner scanner) {
         System.out.print("Enter the " + measurement + " of the location: ");
         String input = scanner.next();
-        double result = 0.0;
+        double result;
         try {
             result = Double.parseDouble(input);
         } catch (NumberFormatException e) {
@@ -171,6 +169,7 @@ public class BurnPlanEvaluationApp {
         }
         switch (measurement) {
             case "latitude":
+                // these should be refactored with Validator.validateInBetweenRange
                 if (result < -90 || result > 90) {
                     System.out.println(measurement + " must be within the range of -90 and 90 degrees.");
                     result = getLocation(measurement, scanner);
@@ -227,6 +226,37 @@ public class BurnPlanEvaluationApp {
         }
     }
 
+    public static List<Supply> getUserSupplies(Scanner scanner) {
+        ArrayList<Supply> supplies = new ArrayList<>();
+
+        System.out.println("For the following, input the number of the supply available on the day of the burn");
+
+        // Watch this type casting for potential errors, especially at boundaries
+        int pumpers = (int) Validator.validatePositiveNumber("How many pumpers do you have?: ", "Pumpers", scanner);
+        supplies.add(new Supply(EquipmentName.PUMPER, pumpers, null, "units"));
+
+        int gallonsOfFuel = (int) Validator.validatePositiveNumber("How many gallons of fire starting fuel do you have?: ", "Gallons of fuel", scanner);
+        supplies.add(new Supply(EquipmentName.FUEL, gallonsOfFuel, null, "gallons"));
+
+        int dripTorches = (int) Validator.validatePositiveNumber("How many drip torches do you have?: ", "Drip torches", scanner);
+        supplies.add(new Supply(EquipmentName.DRIP_TORCH, dripTorches, null, "units"));
+
+        int rakesOrSwatters = (int) Validator.validatePositiveNumber("How many rakes/fire swatters do you have?: ", "Rakes/fire swatters", scanner);
+        supplies.add(new Supply(EquipmentName.RAKE, rakesOrSwatters, null, "units"));
+
+        boolean hasBackpackPump = Validator.validateYesOrNo("Do you have at least one backpack pump? (Y/N): ", scanner);
+        if (hasBackpackPump) {
+            supplies.add(new Supply(EquipmentName.BACKPACK_PUMP, 1, null, "units"));
+        }
+
+        boolean hasDozer = Validator.validateYesOrNo("Do you have a dozer? (Y/N): ", scanner);
+        if (hasDozer) {
+            supplies.add(new Supply(EquipmentName.DOZER, 1, null, "units"));
+        }
+
+        return supplies;
+    }
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         BurnType selectedFireType = getUserFireType(scanner);
@@ -241,7 +271,7 @@ public class BurnPlanEvaluationApp {
         try {
             apiKey = RestConnection.getApiKey("openweathermap");
         } catch (IOException ioException) {
-            System.out.println("Unable to get API key");
+            System.out.println("Unable to get API key. Program will now exit.");
             System.exit(1);
         }
 
@@ -250,7 +280,6 @@ public class BurnPlanEvaluationApp {
         Date[] timeFrame = getTimeFrame(getTImeWindow(selectedFireType), burnDate);
         double latitude = getLocation("latitude", scanner);
         double longitude = getLocation("longitude", scanner);
-        double acres = getAcres(scanner);
 
 
         LandType fuelType = getLandFuelType(scanner);
@@ -277,8 +306,14 @@ public class BurnPlanEvaluationApp {
             } while (blacklineWidth < required);
         }
 
-        boolean coldFrontExpected = getIsColdFrontExpected(scanner);
+        boolean isColdFrontExpected = getIsColdFrontExpected(scanner);
         boolean isBanningBurned = getIsBanningBurned(scanner);
+
+        double acres = getAcres(scanner);
+        List<Supply> supplies = getUserSupplies(scanner);
+
         scanner.close();
+
+        // down here we will call evaluate(), and also output everything else according to the requirements
     }
 }
