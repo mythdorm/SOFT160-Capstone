@@ -15,7 +15,7 @@ public class BurnPlanEvaluationApp {
         System.out.println("HEAVY - Limbs and tree trunks");
 
         try {
-            String landChoice = scanner.nextLine();
+            String landChoice = scanner.next();
             switch (landChoice.toUpperCase()) {
                 case "LIGHT":
                     return LandType.LIGHT;
@@ -237,6 +237,5 @@ public class BurnPlanEvaluationApp {
 
         boolean coldFrontExpected = getIsColdFrontExpected(scanner);
         scanner.close();
-
     }
 }
