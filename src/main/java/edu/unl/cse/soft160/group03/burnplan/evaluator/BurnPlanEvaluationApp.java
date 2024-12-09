@@ -153,34 +153,12 @@ public class BurnPlanEvaluationApp {
         return burnDate;
     }
 
-    /*
-    It should be noted that this, in its current state, ONLY works with latitude and longitude,
-    but there should be any need to change that
-     */
     public static double getLocation(String measurement, Scanner scanner) {
-        System.out.print("Enter the " + measurement + " of the location: ");
-        String input = scanner.next();
         double result;
-        try {
-            result = Double.parseDouble(input);
-        } catch (NumberFormatException e) {
-            System.out.println("The " + measurement + " must be in double format.");
-            result = getLocation(measurement, scanner);
-        }
-        switch (measurement) {
-            case "latitude":
-                // these should be refactored with Validator.validateInBetweenRange
-                if (result < -90 || result > 90) {
-                    System.out.println(measurement + " must be within the range of -90 and 90 degrees.");
-                    result = getLocation(measurement, scanner);
-                }
-                break;
-            case "longitude":
-                if (result < -180 || result > 180) {
-                    System.out.println(measurement + " must be within the range of -180 and 180 degrees.");
-                    result = getLocation(measurement, scanner);
-                }
-                break;
+        if (measurement.equals("Latitude")) {
+            result = Validator.validateInBetweenRange("Enter the " + measurement + " of the location: ", measurement, scanner, -90, 90);
+        } else {
+            result = Validator.validateInBetweenRange("Enter the " + measurement + " of the location: ", measurement, scanner, -180, 180);
         }
         return result;
     }
@@ -278,8 +256,8 @@ public class BurnPlanEvaluationApp {
 
         Date burnDate = getUserDate(scanner);
         Date[] timeFrame = getTimeFrame(getTImeWindow(selectedFireType), burnDate);
-        double latitude = getLocation("latitude", scanner);
-        double longitude = getLocation("longitude", scanner);
+        double latitude = getLocation("Latitude", scanner);
+        double longitude = getLocation("Longitude", scanner);
 
 
         LandType fuelType = getLandFuelType(scanner);
