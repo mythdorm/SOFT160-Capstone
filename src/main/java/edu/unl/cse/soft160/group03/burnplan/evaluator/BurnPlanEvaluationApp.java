@@ -354,10 +354,8 @@ public class BurnPlanEvaluationApp {
         Weather weather = getWeather(scanner, apiKey, burnDate);
 
         scanner.close();
-<<<<<<< HEAD
-=======
 
         // down here we will call evaluate(), and also output everything else according to the requirements
->>>>>>> 69156e71e0ae7cc9efdbd8f71b40b4f4f9685222
+
     }
 }
