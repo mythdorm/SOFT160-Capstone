@@ -213,27 +213,27 @@ public class BurnPlanEvaluationApp {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-//        BurnType selectedFireType = getUserFireType(scanner);
+        BurnType selectedFireType = getUserFireType(scanner);
 
-//        if (selectedFireType != null) {
-//            System.out.println("You selected: " + selectedFireType);
-//        } else {
-//            System.out.println("Number is invalid.");
-//        }
+        if (selectedFireType != null) {
+            System.out.println("You selected: " + selectedFireType);
+        } else {
+            System.out.println("Number is invalid.");
+        }
 
-//        String apiKey = null;
-//        try {
-//            apiKey = RestConnection.getApiKey("openweathermap");
-//        } catch (IOException ioException) {
-//            System.out.println("Unable to get API key");
-//            System.exit(1);
-//        }
+        String apiKey = null;
+        try {
+            apiKey = RestConnection.getApiKey("openweathermap");
+        } catch (IOException ioException) {
+            System.out.println("Unable to get API key");
+            System.exit(1);
+        }
 
-//        Date burnDate = getUserDate(scanner);
-//        Date[] timeFrame = getTimeFrame(getTImeWindow(selectedFireType), burnDate);
-//        double latitude = getLocation("latitude", scanner);
-//        double longitude = getLocation("longitude", scanner);
-//        boolean coldFrontExpected = getIsColdFrontExpected(scanner);
+        Date burnDate = getUserDate(scanner);
+        Date[] timeFrame = getTimeFrame(getTImeWindow(selectedFireType), burnDate);
+        double latitude = getLocation("latitude", scanner);
+        double longitude = getLocation("longitude", scanner);
+        boolean coldFrontExpected = getIsColdFrontExpected(scanner);
         double acres = getAcres(scanner);
         scanner.close();
     }
