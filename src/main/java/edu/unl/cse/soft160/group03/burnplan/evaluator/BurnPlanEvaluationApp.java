@@ -222,6 +222,18 @@ public class BurnPlanEvaluationApp {
         return input.equalsIgnoreCase("Y");
     }
 
+    public static boolean getIsRedFlagWarning(Scanner scanner) {
+        System.out.print("Is there any known red flag warning present? (Y/N): ");
+        String input = scanner.next();
+        while (!input.equalsIgnoreCase("y") && !input.equalsIgnoreCase("yes") &&
+                !input.equalsIgnoreCase("n") && !input.equalsIgnoreCase("no")) {
+            System.out.println("Input must be either \"Y\" or \"N\"");
+            System.out.print("Is there any known red flag warning present? (Y/N): ");
+            input = scanner.next();
+        }
+        return input.equalsIgnoreCase("y") || input.equalsIgnoreCase("yes");
+    }
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         BurnType selectedFireType = getUserFireType(scanner);
@@ -259,17 +271,20 @@ public class BurnPlanEvaluationApp {
             required = 500.0;
         }
 
-        do {
-            System.out.print("Blackline width must be at least ");
-            if (fuelType == LandType.LIGHT) {
-                System.out.println("100 meters in width.");
-            } else {
-                System.out.println("500 meters in width.");
-            }
-            blacklineWidth = getBlacklineWidth(scanner);
-        } while (blacklineWidth < required);
+        if (selectedFireType == BurnType.BLACKLINE) {
+            do {
+                System.out.print("Blackline width must be at least ");
+                if (fuelType == LandType.LIGHT) {
+                    System.out.println("100 meters in width.");
+                } else {
+                    System.out.println("500 meters in width.");
+                }
+                blacklineWidth = getBlacklineWidth(scanner);
+            } while (blacklineWidth < required);
+        }
 
         boolean coldFrontExpected = getIsColdFrontExpected(scanner);
+        boolean isRedFlagWarning = getIsRedFlagWarning(scanner);
         scanner.close();
 
     }
