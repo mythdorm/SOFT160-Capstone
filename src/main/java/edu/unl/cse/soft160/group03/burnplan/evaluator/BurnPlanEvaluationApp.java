@@ -14,7 +14,9 @@ public class BurnPlanEvaluationApp {
 
         // Enum for fire types
         public enum FireType {
-            HEADFIRE, BACKFIRE, BLACKLINE
+            HEADFIRE,
+            BACKFIRE,
+            BLACKLINE
         }
 
         public static BurnType getUserFireType(Scanner scanner) {
@@ -39,8 +41,6 @@ public class BurnPlanEvaluationApp {
             } catch (Exception e) {
                 System.out.println("Invalid input. Please enter a valid number.");
                 return null;
-            } finally {
-//                scanner.close();
             }
         }
     }
