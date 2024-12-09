@@ -1,15 +1,14 @@
 package edu.unl.cse.soft160.group03.burnplan.evaluator;
 
-import java.util.*;
-
 import edu.unl.cse.soft160.json_connections.connection.RestConnection;
 
 import java.io.IOException;
-
-import static edu.unl.cse.soft160.group03.burnplan.evaluator.BurnPlanEvaluationApp.FireTypeSelector.getUserFireType;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.Scanner;
 
 public class BurnPlanEvaluationApp {
-    public static LandType getLandFuelType (Scanner scanner) {
+    public static LandType getLandFuelType(Scanner scanner) {
         System.out.println("Select the land fuel type: ");
         System.out.println("LIGHT - Grasses and shrubs");
         System.out.println("HEAVY - Limbs and tree trunks");
@@ -29,37 +28,6 @@ public class BurnPlanEvaluationApp {
             System.out.println("Invalid input. Please enter a valid input.");
             return null;
         }
-    }
-    public static class FireTypeSelector {
-        public static BurnType getUserFireType(Scanner scanner) {
-            System.out.println("Select the type of fire by entering a number: ");
-            System.out.println("1 - HEADFIRE");
-            System.out.println("2 - BACKFIRE");
-            System.out.println("3 - BLACKLINE");
-            String input = scanner.next();
-            try {
-                int choice = Integer.parseInt(input);
-                switch (choice) {
-                    case 1:
-                        return BurnType.HEADFIRE;
-                    case 2:
-                        return BurnType.BACKFIRE;
-                    case 3:
-                        return BurnType.BLACKLINE;
-                    default:
-                        System.out.println("Invalid input. Please enter 1, 2, or 3.");
-                        return getUserFireType(scanner);
-                }
-            } catch (Exception e) {
-                System.out.println("Invalid input. Please enter a valid number.");
-                return getUserFireType(scanner);
-            }
-        }
-    }
-
-    public enum TimeWindow {
-        MIDMORNING_TO_LATE_AFTERNOON,
-        MIDDAY_TO_LATE_AFTERNOON
     }
 
     /*
@@ -135,7 +103,6 @@ public class BurnPlanEvaluationApp {
         return result;
     }
 
-
     /*
     Starts the process of getting the year, month, and date of when the burn will happen.
     It has an if statement at the end that will call itself if the date doesn't meet specifications,
@@ -178,8 +145,11 @@ public class BurnPlanEvaluationApp {
                 System.out.println("Burn date must be between 2 and 5 days in the future.");
                 burnDate = getUserDate(scanner);
             }
-        } catch (NumberFormatException e) {
+        } catch (NumberFormatException numberFormatException) {
             System.out.println("The date must be in integer format.");
+            burnDate = getUserDate(scanner);
+        } catch (ArrayIndexOutOfBoundsException arrayIndexOutOfBoundsException) {
+            System.out.println("The date must be in a proper format");
             burnDate = getUserDate(scanner);
         }
         return burnDate;
@@ -200,13 +170,13 @@ public class BurnPlanEvaluationApp {
             result = getLocation(measurement, scanner);
         }
         switch (measurement) {
-            case "latitude" :
+            case "latitude":
                 if (result < -90 || result > 90) {
                     System.out.println(measurement + " must be within the range of -90 and 90 degrees.");
                     result = getLocation(measurement, scanner);
                 }
                 break;
-            case "longitude" :
+            case "longitude":
                 if (result < -180 || result > 180) {
                     System.out.println(measurement + " must be within the range of -180 and 180 degrees.");
                     result = getLocation(measurement, scanner);
@@ -217,39 +187,44 @@ public class BurnPlanEvaluationApp {
     }
 
     public static double getBlacklineWidth(Scanner scanner) {
-        System.out.print("Enter the width of the blackline: ");
-        double width = 0.0;
-        String input = scanner.next();
-        try {
-            width = Double.parseDouble(input);
-        } catch (NumberFormatException e) {
-            System.out.println("Blackline width must be in integer format.");
-            width = getBlacklineWidth(scanner);
-        }
-        return width;
+        return Validator.validatePositiveNumber("Enter the width of the blackline: ", "Blackline width", scanner);
     }
 
     public static boolean getIsColdFrontExpected(Scanner scanner) {
-        System.out.print("Is there a cold front expected to pass in the next 12 hours? (Y/N): ");
-        String input = scanner.next();
-        while (!input.equalsIgnoreCase("Y") && !input.equalsIgnoreCase("N")) {
-            System.out.println("Invalid Input: User input must be \"Y\" or \"N\"");
-            System.out.print("Is there a cold front expected to pass within 12 hours before the end of the burn? (Y/N): ");
-            input = scanner.next();
-        }
-        return input.equalsIgnoreCase("Y");
+        return Validator.validateYesOrNo("Is there a cold front expected to pass in the next 12 hours? (Y/N): ", scanner);
     }
 
-    public static boolean getIsRedFlagWarning(Scanner scanner) {
-        System.out.print("Is there any known red flag warning present? (Y/N): ");
+    public static boolean getIsBanningBurned(Scanner scanner) {
+        return Validator.validateYesOrNo("Is a ban on burning declared? (Y/N): ", scanner);
+    }
+
+    private static double getAcres(Scanner scanner) {
+        return Validator.validatePositiveNumber("Enter the number of acres to be burned: ", "Acres", scanner);
+    }
+
+    public static BurnType getUserFireType(Scanner scanner) {
+        System.out.println("Select the type of fire by entering a number: ");
+        System.out.println("1 - HEADFIRE");
+        System.out.println("2 - BACKFIRE");
+        System.out.println("3 - BLACKLINE");
         String input = scanner.next();
-        while (!input.equalsIgnoreCase("y") && !input.equalsIgnoreCase("yes") &&
-                !input.equalsIgnoreCase("n") && !input.equalsIgnoreCase("no")) {
-            System.out.println("Input must be either \"Y\" or \"N\"");
-            System.out.print("Is there any known red flag warning present? (Y/N): ");
-            input = scanner.next();
+        try {
+            int choice = Integer.parseInt(input);
+            switch (choice) {
+                case 1:
+                    return BurnType.HEADFIRE;
+                case 2:
+                    return BurnType.BACKFIRE;
+                case 3:
+                    return BurnType.BLACKLINE;
+                default:
+                    System.out.println("Invalid input. Please enter 1, 2, or 3.");
+                    return getUserFireType(scanner);
+            }
+        } catch (Exception e) {
+            System.out.println("Invalid input. Please enter a valid number.");
+            return getUserFireType(scanner);
         }
-        return input.equalsIgnoreCase("y") || input.equalsIgnoreCase("yes");
     }
 
     public static void main(String[] args) {
@@ -275,6 +250,7 @@ public class BurnPlanEvaluationApp {
         Date[] timeFrame = getTimeFrame(getTImeWindow(selectedFireType), burnDate);
         double latitude = getLocation("latitude", scanner);
         double longitude = getLocation("longitude", scanner);
+        double acres = getAcres(scanner);
 
 
         LandType fuelType = getLandFuelType(scanner);
@@ -302,8 +278,7 @@ public class BurnPlanEvaluationApp {
         }
 
         boolean coldFrontExpected = getIsColdFrontExpected(scanner);
-        boolean isRedFlagWarning = getIsRedFlagWarning(scanner);
+        boolean isBanningBurned = getIsBanningBurned(scanner);
         scanner.close();
-
     }
 }
