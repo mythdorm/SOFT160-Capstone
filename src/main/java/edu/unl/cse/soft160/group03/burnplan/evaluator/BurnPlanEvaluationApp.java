@@ -36,9 +36,9 @@ public class BurnPlanEvaluationApp {
             System.out.println("1 - HEADFIRE");
             System.out.println("2 - BACKFIRE");
             System.out.println("3 - BLACKLINE");
-
+            String input = scanner.next();
             try {
-                int choice = scanner.nextInt();
+                int choice = Integer.parseInt(input);
                 switch (choice) {
                     case 1:
                         return BurnType.HEADFIRE;
@@ -48,11 +48,11 @@ public class BurnPlanEvaluationApp {
                         return BurnType.BLACKLINE;
                     default:
                         System.out.println("Invalid input. Please enter 1, 2, or 3.");
-                        return null;
+                        return getUserFireType(scanner);
                 }
             } catch (Exception e) {
                 System.out.println("Invalid input. Please enter a valid number.");
-                return null;
+                return getUserFireType(scanner);
             }
         }
     }
@@ -198,6 +198,17 @@ public class BurnPlanEvaluationApp {
         return result;
     }
 
+    public static boolean getIsColdFrontExpected(Scanner scanner) {
+        System.out.print("Is there a cold front expected to pass in the next 12 hours? (Y/N): ");
+        String input = scanner.next();
+        while (!input.equalsIgnoreCase("Y") && !input.equalsIgnoreCase("N")) {
+            System.out.println("Invalid Input: User input must be \"Y\" or \"N\"");
+            System.out.print("Is there a cold front expected to pass in the next 12 hours? (Y/N): ");
+            input = scanner.next();
+        }
+        return input.equalsIgnoreCase("Y");
+    }
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         BurnType selectedFireType = getUserFireType(scanner);
@@ -221,6 +232,11 @@ public class BurnPlanEvaluationApp {
         double latitude = getLocation("latitude", scanner);
         double longitude = getLocation("longitude", scanner);
 
+
         LandType fuelType = getLandFuelType(scanner);
+
+        boolean coldFrontExpected = getIsColdFrontExpected(scanner);
+        scanner.close();
+
     }
 }
