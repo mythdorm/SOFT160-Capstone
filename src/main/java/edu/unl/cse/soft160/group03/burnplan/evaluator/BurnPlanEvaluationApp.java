@@ -178,6 +178,19 @@ public class BurnPlanEvaluationApp {
         return result;
     }
 
+    public static double getBlacklineWidth(Scanner scanner) {
+        System.out.println("Enter the width of the blackline: ");
+        double width = 0.0;
+        String input = scanner.next();
+        try {
+            width = Double.parseDouble(input);
+        } catch (NumberFormatException e) {
+            System.out.println("Blackline width must be in integer format.");
+            width = getBlacklineWidth(scanner);
+        }
+        return width;
+    }
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         BurnType selectedFireType = getUserFireType(scanner);
@@ -196,6 +209,10 @@ public class BurnPlanEvaluationApp {
             System.exit(1);
         }
 
+        Double blacklineWidth = null;
+        if (selectedFireType == BurnType.BLACKLINE) {
+            blacklineWidth = getBlacklineWidth(scanner);
+        }
         Date burnDate = getUserDate(scanner);
         Date[] timeFrame = getTimeFrame(getTImeWindow(selectedFireType), burnDate);
         double latitude = getLocation("latitude", scanner);
