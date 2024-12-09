@@ -178,6 +178,15 @@ public class BurnPlanEvaluationApp {
         return result;
     }
 
+    public static boolean getIsColdFrontExpected(Scanner scanner) {
+        System.out.print("Is there a cold front expected to pass in the next 12 hours? (Y/N): ");
+        String input = scanner.next();
+        while (!input.equalsIgnoreCase("Y") && !input.equalsIgnoreCase("N")) {
+            System.out.println("User input must be \"Y\" or \"N\"");
+        }
+        return input.equalsIgnoreCase("Y");
+    }
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         BurnType selectedFireType = getUserFireType(scanner);
@@ -200,5 +209,6 @@ public class BurnPlanEvaluationApp {
         Date[] timeFrame = getTimeFrame(getTImeWindow(selectedFireType), burnDate);
         double latitude = getLocation("latitude", scanner);
         double longitude = getLocation("longitude", scanner);
+        boolean coldFrontExpected = getIsColdFrontExpected(scanner);
     }
 }
