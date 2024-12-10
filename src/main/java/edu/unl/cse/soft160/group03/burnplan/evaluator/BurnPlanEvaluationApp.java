@@ -4,6 +4,9 @@ import edu.unl.cse.soft160.json_connections.connection.RestConnection;
 import edu.unl.cse.soft160.json_connections.connector.OpenWeatherConnector;
 
 import java.io.IOException;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.*;
 
 public class BurnPlanEvaluationApp {
@@ -153,6 +156,35 @@ public class BurnPlanEvaluationApp {
             burnDate = getUserDate(scanner);
         }
         return burnDate;
+    }
+
+    private static void getUserTimeFrame() {
+        Scanner scanner = new Scanner(System.in);
+        DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("h:mm a");
+        LocalTime burnStartTime = null;
+        LocalTime burnEndTime = null;
+
+        try {
+            System.out.println("Input the start time of your burn: ");
+            burnStartTime = LocalTime.parse(scanner.nextLine(), timeFormatter);
+
+            System.out.println("Input the end time of your burn: ");
+            burnEndTime = LocalTime.parse(scanner.nextLine(), timeFormatter);
+
+            if (burnStartTime.isBefore(LocalTime.of(10, 0))) { // Before 10:00 AM
+                System.out.println("Invalid: Burn start time cannot be before 10:00 AM.");
+            } else if (burnEndTime.isAfter(LocalTime.of(16, 0))) { // After 4:00 PM
+                System.out.println("Invalid: Burn end time cannot be after 4:00 PM.");
+            } else if (burnEndTime.isBefore(burnStartTime)) {
+                System.out.println("Invalid: Burn end time cannot be before burn start time.");
+            } else {
+                System.out.println("Burn start time: " + burnStartTime.format(timeFormatter));
+                System.out.println("Burn end time: " + burnEndTime.format(timeFormatter));
+                System.out.println("Burn time is valid.");
+            }
+        } catch (DateTimeParseException e) {
+            System.out.println("Invalid time format. Please use the format 'Hour:Minutes AM/PM'.");
+        }
     }
 
     private static double getLocation(String measurement, Scanner scanner) {
@@ -344,6 +376,8 @@ public class BurnPlanEvaluationApp {
             Date[] timeFrame = getTimeFrame(getTimeWindow(fireType), burnDate);
             double latitude = getLocation("Latitude", scanner);
             double longitude = getLocation("Longitude", scanner);
+
+            getUserTimeFrame();
 
             LandType fuelType = getLandFuelType(scanner);
             Double blacklineWidth = null;
