@@ -465,9 +465,17 @@ public class BurnPlanEvaluationApp {
                 System.out.println(": " + supply.getQuantityOfItem());
             }
             // TODO: The weather forecast for the date of the burn, showing each value used by the algorithm. For each item, also include the acceptable range for that value.
-            System.out.println();
+            System.out.println("\nWeather");
+            System.out.println("Probability of rain: " + weather.getProbabilityOfRain() + "%");
+            System.out.println("Total total rainfall: " + weather.getTotalRainfall() + " millimeters");
+            System.out.println("Humidity: " + weather.getHumidity() + "%");
+            System.out.println("Temperature: " + weather.getTemperature() + "°F");
+            System.out.println("Wind Speed: " + weather.getWindSpeed() + " m/s"); // TODO: The API gives m/s but we need mph?
+            System.out.println("Wind Direction: " + weather.getWindDirection());
+            System.out.println("Cold front expected: " + weather.isIsColdFrontPassing());
+            System.out.println("Probability of rain on day before: " + weather.getProbabilityOfRainDayBefore() + "%");
 
-            System.out.print("Evaluation: ");
+            System.out.print("\nEvaluation: ");
             System.out.println(BurnPlanEvaluationAlgorithm.evaluate(new BurnPlan(latitude, longitude, burnDate, landFuelType, fireType, todaysDate, blacklineWidth, isBanningBurned, supplies, acres), weather));
 
             System.out.println("--------------------------------------");
