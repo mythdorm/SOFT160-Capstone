@@ -46,7 +46,7 @@ public class Validator {
 
             try {
                 number = Double.parseDouble(input);
-                if (number > minimumValue && number < maximumValue) {
+                if (number >= minimumValue && number <= maximumValue) {
                     isValidInput = true;
                 } else {
                     System.out.println("Invalid input: " + inputName + " must be between " + minimumValue + " and " + maximumValue);

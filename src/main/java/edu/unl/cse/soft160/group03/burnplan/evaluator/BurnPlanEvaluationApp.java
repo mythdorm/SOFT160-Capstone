@@ -158,9 +158,9 @@ public class BurnPlanEvaluationApp {
     private static double getLocation(String measurement, Scanner scanner) {
         double result;
         if (measurement.equals("latitude")) {
-            result = Validator.validateInBetweenRange("Enter the " + measurement + " of the location: ", measurement, scanner, -90.01, 90.01);
+            result = Validator.validateInBetweenRange("Enter the " + measurement + " of the location: ", measurement, scanner, -90, 90);
         } else {
-            result = Validator.validateInBetweenRange("Enter the " + measurement + " of the location: ", measurement, scanner, -180.01, 180.01);
+            result = Validator.validateInBetweenRange("Enter the " + measurement + " of the location: ", measurement, scanner, -180, 180);
         }
         return result;
     }
