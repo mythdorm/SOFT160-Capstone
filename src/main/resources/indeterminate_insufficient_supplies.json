@@ -1,0 +1,30 @@
+{
+  "dateGenerated": "2024-12-09T10:00:00Z",
+  "proposedBurn": {
+    "date": "2024-12-13T12:00:00Z",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.0060
+    },
+    "sizeInAcres": 90,
+    "fuelType": "Light",
+    "fireType": "stripfire"
+  },
+  "supplies": [
+    { "name": "Pumper", "quantity": 0 },
+    { "name": "Fire Starting Fuel", "quantity": 5, "capacity": 5, "units": "gallons" },
+    { "name": "Drip Torches", "quantity": 0 },
+    { "name": "Rakes", "quantity": 5 },
+    { "name": "Backpack Pump", "quantity": 0 },
+    { "name": "Dozer", "quantity": 0 }
+  ],
+  "weatherForecast": {
+    "temperature": 60.0,
+    "windSpeed": 8.0,
+    "humidity": 50.0,
+    "precipitationProbability": 20.0,
+    "precipitationAmount": 0.0,
+    "coldFrontExpected": false
+  },
+  "determination": "Indeterminate"
+}
