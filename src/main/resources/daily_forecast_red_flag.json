@@ -1,0 +1,78 @@
+{
+  "cod": "200",
+  "message": 0,
+  "cnt": 7,
+  "list": [
+    {
+      "dt": 1638468000,
+      "main": {
+        "temp": {
+          "day": 305.15,
+          "min": 304.15,
+          "max": 306.15,
+          "night": 303.15,
+          "eve": 304.15,
+          "morn": 304.15
+        },
+        "pressure": 1010,
+        "humidity": 10
+      },
+      "weather": [
+        {
+          "id": 800,
+          "main": "Clear",
+          "description": "clear sky",
+          "icon": "01d"
+        }
+      ],
+      "wind": {
+        "speed": 22.0,
+        "deg": 270
+      },
+      "clouds": {
+        "all": 0
+      },
+      "pop": 0.0
+    },
+    {
+      "dt": 1638554400,
+      "main": {
+        "temp": {
+          "day": 307.15,
+          "min": 305.15,
+          "max": 308.15,
+          "night": 304.15,
+          "eve": 306.15,
+          "morn": 305.15
+        },
+        "pressure": 1010,
+        "humidity": 12
+      },
+      "weather": [
+        {
+          "id": 800,
+          "main": "Clear",
+          "description": "clear sky",
+          "icon": "01d"
+        }
+      ],
+      "wind": {
+        "speed": 26.0,
+        "deg": 280
+      },
+      "clouds": {
+        "all": 0
+      },
+      "pop": 0.0
+    }
+  ],
+  "city": {
+    "name": "Lincoln",
+    "country": "US",
+    "coord": {
+      "lon": -96.6928,
+      "lat": 40.8206
+    },
+    "timezone": -21600
+  }
+}
