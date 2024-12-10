@@ -134,7 +134,7 @@ public class BurnPlanEvaluationApp {
             Date startWindow = calendar.getTime();
 
             calendar = Calendar.getInstance();
-            calendar.add(Calendar.DATE, 6);
+            calendar.add(Calendar.DATE, 4);
             setTimes(calendar, 23, 59, 59);
             Date endWindow = calendar.getTime();
 
@@ -395,14 +395,14 @@ public class BurnPlanEvaluationApp {
             System.out.println("\nSupplies");
             // TODO: For each required supply, indicate whether or not the supply item meets the minimum requirements for the burn.
             for (Supply supply : supplies) {
-                System.out.println(supply.getItemName());
-                System.out.print(": " + supply.getQuantityOfItem());
+                System.out.print(supply.getItemName());
+                System.out.println(": " + supply.getQuantityOfItem());
             }
             // TODO: The weather forecast for the date of the burn, showing each value used by the algorithm. For each item, also include the acceptable range for that value.
             System.out.println();
 
             System.out.print("Evaluation: ");
-            System.out.println(BurnPlanEvaluationAlgorithm.evaluate(new BurnPlan(latitude, longitude, burnDate, landFuelType, fireType, todaysDate, blacklineWidth, false, supplies, acres), weather));
+            System.out.println(BurnPlanEvaluationAlgorithm.evaluate(new BurnPlan(latitude, longitude, burnDate, landFuelType, fireType, todaysDate, blacklineWidth, isBanningBurned, supplies, acres), weather));
 
             System.out.println("--------------------------------------");
 
