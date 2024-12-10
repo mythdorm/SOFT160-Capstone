@@ -15,7 +15,7 @@ public class BurnPlanEvaluationApp {
         System.out.println("LIGHT - Grasses and shrubs");
         System.out.println("HEAVY - Limbs and tree trunks");
 
-        // refactor this to use Validator.validateIsOneOf -> which is the same as validYesorNo but with different params
+        // refactor this to use Validator.validateIsOneOf -> which is the same as valid Yes or No but with different params
         try {
             String landChoice = scanner.next();
             switch (landChoice.toUpperCase()) {
@@ -162,8 +162,8 @@ public class BurnPlanEvaluationApp {
     private static TimeWindow getUserTimeFrame() {
         Scanner scanner = new Scanner(System.in);
         DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("h:mm a");
-        LocalTime burnStartTime = null;
-        LocalTime burnEndTime = null;
+        LocalTime burnStartTime;
+        LocalTime burnEndTime;
 
         boolean isValidInput = false;
         TimeWindow timeWindow = null;
@@ -406,7 +406,6 @@ public class BurnPlanEvaluationApp {
             double longitude = getLocation("Longitude", scanner);
 
             TimeWindow timeWindow = getUserTimeFrame();
-
             if (timeWindow != null) {
                 System.out.println("The burn time falls in: " + timeWindow);
             } else {
@@ -447,6 +446,7 @@ public class BurnPlanEvaluationApp {
             Weather weather = getWeather(apiKey, burnDate, latitude, longitude, isColdFrontExpected);
 
             Date todaysDate = Calendar.getInstance().getTime();
+
             System.out.println("\n--------------------------------------");
             System.out.println("Burn plan generated on: " + todaysDate);
             System.out.println("Proposed burn date: " + burnDate);
