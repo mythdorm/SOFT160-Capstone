@@ -109,7 +109,8 @@ public class BurnPlanEvaluationAlgorithm {
     }
 
     public static BurnDetermination checkRedFlagStatus(BurnPlan burnPlan, Weather weather, BurnDetermination determination) {
-        if (weather.isIsColdFrontPassing() && weather.getHumidity() < 20 && weather.getTemperature() > 80 && !isRainFavorable(weather.getProbabilityOfRain(), weather.getTotalRainfall())) {
+        if (weather.isIsColdFrontPassing() && weather.getHumidity() < 20 && weather.getTemperature() > 80 &&
+                !isRainFavorable(weather.getProbabilityOfRain(), weather.getTotalRainfall())) {
             determination = BurnDetermination.BURNING_PROHIBITED;
         } else if (burnPlan.getRedFlagWarningPresent()) {
             determination = BurnDetermination.BURNING_PROHIBITED;

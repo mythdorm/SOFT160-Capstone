@@ -218,7 +218,7 @@ public class BurnPlanEvaluationApp {
 
     public static double getBlacklineWidth(Scanner scanner) {
         System.out.print("Enter the width of the blackline: ");
-        double width = 0.0;
+        double width;
         String input = scanner.next();
         try {
             width = Double.parseDouble(input);
@@ -289,7 +289,7 @@ public class BurnPlanEvaluationApp {
             required = 500.0;
         }
 
-        if (selectedFireType == BurnType.BLACKLINE) {
+        if (selectedFireType == BurnType.BLACKLINE && blacklineWidth < required) {
             do {
                 System.out.print("Blackline width must be at least ");
                 if (fuelType == LandType.LIGHT) {
