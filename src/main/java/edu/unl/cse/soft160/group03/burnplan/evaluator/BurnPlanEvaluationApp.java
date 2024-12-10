@@ -7,7 +7,7 @@ import java.io.IOException;
 import java.util.*;
 
 public class BurnPlanEvaluationApp {
-    public static LandType getLandFuelType(Scanner scanner) {
+    private static LandType getLandFuelType(Scanner scanner) {
         System.out.println("Select the land fuel type: ");
         System.out.println("LIGHT - Grasses and shrubs");
         System.out.println("HEAVY - Limbs and tree trunks");
@@ -33,7 +33,7 @@ public class BurnPlanEvaluationApp {
     Takes whatever time frame is given and turns it into an array of 2 different times on a given date
     The result, as said above, will be an array with only two date values; the start and end of the window.
      */
-    public static Date[] getTimeFrame(TimeWindow window, Date burnDate) {
+    private static Date[] getTimeFrame(TimeWindow window, Date burnDate) {
         Date[] timeFrame = new Date[2];
         Calendar calendar = Calendar.getInstance();
         calendar.setTime(burnDate);
@@ -51,13 +51,13 @@ public class BurnPlanEvaluationApp {
         return timeFrame;
     }
 
-    public static void setTimes(Calendar calendar, int hour, int minute, int second) {
+    private static void setTimes(Calendar calendar, int hour, int minute, int second) {
         calendar.set(Calendar.HOUR, hour);
         calendar.set(Calendar.MINUTE, minute);
         calendar.set(Calendar.SECOND, second);
     }
 
-    public static TimeWindow getTImeWindow(BurnType burnType) {
+    private static TimeWindow getTImeWindow(BurnType burnType) {
         TimeWindow timeWindow;
         if (burnType == BurnType.HEADFIRE) {
             timeWindow = TimeWindow.MIDDAY_TO_LATE_AFTERNOON;
@@ -73,7 +73,7 @@ public class BurnPlanEvaluationApp {
     Please be aware that this ONLY works with month, day, and year.
     If anything else is using this without first modifying the switch statement, it will spit out an error.
      */
-    public static int getDateInput(Scanner scanner, String parse) {
+    private static int getDateInput(Scanner scanner, String parse) {
         int result = 0;
         switch (parse) {
             case "month":
@@ -107,7 +107,7 @@ public class BurnPlanEvaluationApp {
     It has an if statement at the end that will call itself if the date doesn't meet specifications,
     but it should only ever result in the last, correct, response.
      */
-    public static Date getUserDate(Scanner scanner) {
+    private static Date getUserDate(Scanner scanner) {
         Date burnDate;
         String[] inputArray = new String[3];
         int year;
@@ -154,7 +154,7 @@ public class BurnPlanEvaluationApp {
         return burnDate;
     }
 
-    public static double getLocation(String measurement, Scanner scanner) {
+    private static double getLocation(String measurement, Scanner scanner) {
         double result;
         if (measurement.equals("Latitude")) {
             result = Validator.validateInBetweenRange("Enter the " + measurement + " of the location: ", measurement, scanner, -90, 90);
@@ -164,15 +164,15 @@ public class BurnPlanEvaluationApp {
         return result;
     }
 
-    public static double getBlacklineWidth(Scanner scanner) {
+    private static double getBlacklineWidth(Scanner scanner) {
         return Validator.validatePositiveNumber("Enter the width of the blackline: ", "Blackline width", scanner);
     }
 
-    public static boolean getIsColdFrontExpected(Scanner scanner) {
+    private static boolean getIsColdFrontExpected(Scanner scanner) {
         return Validator.validateYesOrNo("Is there a cold front expected to pass within 12 hours of the end of the burn window? (Y/N): ", scanner);
     }
 
-    public static boolean getIsBanningBurned(Scanner scanner) {
+    private static boolean getIsBanningBurned(Scanner scanner) {
         return Validator.validateYesOrNo("Is a ban on burning declared? (Y/N): ", scanner);
     }
 
@@ -180,7 +180,7 @@ public class BurnPlanEvaluationApp {
         return Validator.validatePositiveNumber("Enter the number of acres to be burned: ", "Acres", scanner);
     }
 
-    public static BurnType getUserFireType(Scanner scanner) {
+    private static BurnType getUserFireType(Scanner scanner) {
         System.out.println("Select the type of fire by entering a number: ");
         System.out.println("1 - HEADFIRE");
         System.out.println("2 - BACKFIRE");
@@ -205,7 +205,7 @@ public class BurnPlanEvaluationApp {
         }
     }
 
-    public static List<Supply> getUserSupplies(Scanner scanner) {
+    private static List<Supply> getUserSupplies(Scanner scanner) {
         ArrayList<Supply> supplies = new ArrayList<>();
 
         System.out.println("For the following, input the number of the supply available on the day of the burn");
@@ -236,7 +236,7 @@ public class BurnPlanEvaluationApp {
         return supplies;
     }
 
-    public static Weather getWeather(String apiKey, Date date, double latitude, double longitude, boolean isColdFrontExpected) {
+    private static Weather getWeather(String apiKey, Date date, double latitude, double longitude, boolean isColdFrontExpected) {
         Weather weather;
 
         OpenWeatherConnector connector = new OpenWeatherConnector("forecast", apiKey);
