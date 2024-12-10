@@ -4,6 +4,9 @@ import edu.unl.cse.soft160.json_connections.connection.RestConnection;
 import edu.unl.cse.soft160.json_connections.connector.OpenWeatherConnector;
 
 import java.io.IOException;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.*;
 
 public class BurnPlanEvaluationApp {
@@ -118,41 +121,93 @@ public class BurnPlanEvaluationApp {
         String input = scanner.next();
         if (input.contains("-")) {
             inputArray = input.split("-");
+            try {
+                year = Integer.parseInt(inputArray[0]);
+                month = Integer.parseInt(inputArray[1]);
+                day = Integer.parseInt(inputArray[2]);
+                burnDate = new Calendar.Builder().setDate(year, month - 1, day).setTimeOfDay(0, 0, 0).build().getTime();
+                Date today = Calendar.getInstance().getTime();
+                Calendar calendar = Calendar.getInstance();
+                calendar.add(Calendar.DATE, 1);
+                setTimes(calendar, 0, 0, 0);
+                Date startWindow = calendar.getTime();
+
+                calendar = Calendar.getInstance();
+                calendar.add(Calendar.DATE, 4);
+                setTimes(calendar, 23, 59, 59);
+                Date endWindow = calendar.getTime();
+
+                if (burnDate.before(today)) {
+                    System.out.println("Burn date must be after today.");
+                    burnDate = getUserDate(scanner);
+                } else if (burnDate.before(startWindow) || burnDate.after(endWindow)) {
+                    System.out.println("Burn date must be between 2 and 5 days in the future.");
+                    burnDate = getUserDate(scanner);
+                }
+            } catch (NumberFormatException numberFormatException) {
+                System.out.println("The date must be in integer format.");
+                burnDate = getUserDate(scanner);
+            } catch (ArrayIndexOutOfBoundsException arrayIndexOutOfBoundsException) {
+                System.out.println("The date must be in a proper format");
+                burnDate = getUserDate(scanner);
+            }
         } else {
             System.out.println("Burn date is the wrong format.");
             burnDate = getUserDate(scanner);
         }
-        try {
-            year = Integer.parseInt(inputArray[0]);
-            month = Integer.parseInt(inputArray[1]);
-            day = Integer.parseInt(inputArray[2]);
-            burnDate = new Calendar.Builder().setDate(year, month - 1, day).setTimeOfDay(0, 0, 0).build().getTime();
-            Date today = Calendar.getInstance().getTime();
-            Calendar calendar = Calendar.getInstance();
-            calendar.add(Calendar.DATE, 1);
-            setTimes(calendar, 0, 0, 0);
-            Date startWindow = calendar.getTime();
 
-            calendar = Calendar.getInstance();
-            calendar.add(Calendar.DATE, 6);
-            setTimes(calendar, 23, 59, 59);
-            Date endWindow = calendar.getTime();
-
-            if (burnDate.before(today)) {
-                System.out.println("Burn date must be after today.");
-                burnDate = getUserDate(scanner);
-            } else if (burnDate.before(startWindow) || burnDate.after(endWindow)) {
-                System.out.println("Burn date must be between 2 and 5 days in the future.");
-                burnDate = getUserDate(scanner);
-            }
-        } catch (NumberFormatException numberFormatException) {
-            System.out.println("The date must be in integer format.");
-            burnDate = getUserDate(scanner);
-        } catch (ArrayIndexOutOfBoundsException arrayIndexOutOfBoundsException) {
-            System.out.println("The date must be in a proper format");
-            burnDate = getUserDate(scanner);
-        }
         return burnDate;
+    }
+
+    private static TimeWindow getUserTimeFrame() {
+        Scanner scanner = new Scanner(System.in);
+        DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("h:mm a");
+        LocalTime burnStartTime = null;
+        LocalTime burnEndTime = null;
+
+        boolean isValidInput = false;
+        TimeWindow timeWindow = null;
+
+        while (!isValidInput) {
+            try {
+                System.out.println("Input the start time of your burn (hh:mm AM/PM): ");
+                burnStartTime = LocalTime.parse(scanner.nextLine(), timeFormatter);
+
+                System.out.println("Input the end time of your burn (hh:mm AM/PM): ");
+                burnEndTime = LocalTime.parse(scanner.nextLine(), timeFormatter);
+
+                if (burnStartTime.isBefore(LocalTime.of(10, 0))) { // Before 10:00 AM
+                    System.out.println("Invalid: Burn start time cannot be before 10:00 AM.");
+                } else if (burnEndTime.isAfter(LocalTime.of(16, 0))) { // After 4:00 PM
+                    System.out.println("Invalid: Burn end time cannot be after 4:00 PM.");
+                } else if (burnEndTime.isBefore(burnStartTime)) {
+                    System.out.println("Invalid: Burn end time cannot be before burn start time.");
+                } else {
+                    System.out.println("Burn start time: " + burnStartTime.format(timeFormatter));
+                    System.out.println("Burn end time: " + burnEndTime.format(timeFormatter));
+                    timeWindow = determineTimeWindow(burnStartTime, burnEndTime);
+                    isValidInput = true;
+                }
+            } catch (DateTimeParseException e) {
+                System.out.println("Invalid time format. Please use the format 'Hour:Minutes AM/PM'.");
+            }
+        }
+        return timeWindow;
+    }
+
+    private static TimeWindow determineTimeWindow(LocalTime burnStartTime, LocalTime burnEndTime) {
+        LocalTime midMorningStart = LocalTime.of(10, 0); // 10:00 AM
+        LocalTime lateAfternoonEnd = LocalTime.of(16, 0); // 4:00 PM
+        LocalTime middayStart = LocalTime.of(12, 0); // 12:00 PM
+
+        if (!burnStartTime.isBefore(midMorningStart) && !burnEndTime.isAfter(lateAfternoonEnd)) {
+            if (!burnStartTime.isBefore(middayStart)) {
+                return TimeWindow.MIDDAY_TO_LATE_AFTERNOON;
+            } else {
+                return TimeWindow.MIDMORNING_TO_LATE_AFTERNOON;
+            }
+        }
+        return null;
     }
 
     private static double getLocation(String measurement, Scanner scanner) {
@@ -350,7 +405,18 @@ public class BurnPlanEvaluationApp {
             double latitude = getLocation("Latitude", scanner);
             double longitude = getLocation("Longitude", scanner);
 
+            TimeWindow timeWindow = getUserTimeFrame();
+
+            if (timeWindow != null) {
+                System.out.println("The burn time falls in: " + timeWindow);
+            } else {
+                System.out.println("The burn time is invalid.");
+            }
+
+            LandType fuelType = getLandFuelType(scanner);
+
             LandType landFuelType = getLandFuelType(scanner);
+
             Double blacklineWidth = null;
             if (fireType == BurnType.BLACKLINE) {
                 blacklineWidth = getBlacklineWidth(scanner);
@@ -395,14 +461,14 @@ public class BurnPlanEvaluationApp {
             System.out.println("\nSupplies");
             // TODO: For each required supply, indicate whether or not the supply item meets the minimum requirements for the burn.
             for (Supply supply : supplies) {
-                System.out.println(supply.getItemName());
-                System.out.print(": " + supply.getQuantityOfItem());
+                System.out.print(supply.getItemName());
+                System.out.println(": " + supply.getQuantityOfItem());
             }
             // TODO: The weather forecast for the date of the burn, showing each value used by the algorithm. For each item, also include the acceptable range for that value.
             System.out.println();
 
             System.out.print("Evaluation: ");
-            System.out.println(BurnPlanEvaluationAlgorithm.evaluate(new BurnPlan(latitude, longitude, burnDate, landFuelType, fireType, todaysDate, blacklineWidth, false, supplies, acres), weather));
+            System.out.println(BurnPlanEvaluationAlgorithm.evaluate(new BurnPlan(latitude, longitude, burnDate, landFuelType, fireType, todaysDate, blacklineWidth, isBanningBurned, supplies, acres), weather));
 
             System.out.println("--------------------------------------");
 
