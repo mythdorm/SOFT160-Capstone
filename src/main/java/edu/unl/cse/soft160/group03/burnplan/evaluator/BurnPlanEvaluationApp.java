@@ -234,6 +234,11 @@ public class BurnPlanEvaluationApp {
             supplies.add(new Supply(EquipmentName.DOZER, 1, null, "units"));
         }
 
+        boolean hasOtherSupplies = Validator.validateYesOrNo("Do you have any other supplies available? (Y/N): ", scanner);
+        if (hasOtherSupplies) {
+            supplies.add(new Supply(EquipmentName.OTHER, 1, null, "units"));
+        }
+
         return supplies;
     }
 
@@ -345,22 +350,22 @@ public class BurnPlanEvaluationApp {
             double latitude = getLocation("Latitude", scanner);
             double longitude = getLocation("Longitude", scanner);
 
-            LandType fuelType = getLandFuelType(scanner);
+            LandType landFuelType = getLandFuelType(scanner);
             Double blacklineWidth = null;
             if (fireType == BurnType.BLACKLINE) {
                 blacklineWidth = getBlacklineWidth(scanner);
             }
             double required = 0.0;
-            if (fuelType == LandType.LIGHT) {
+            if (landFuelType == LandType.LIGHT) {
                 required = 100.0;
-            } else if (fuelType == LandType.HEAVY) {
+            } else if (landFuelType == LandType.HEAVY) {
                 required = 500.0;
             }
 
             if (fireType == BurnType.BLACKLINE && blacklineWidth < required) {
                 do {
                     System.out.print("Blackline width must be at least ");
-                    if (fuelType == LandType.LIGHT) {
+                    if (landFuelType == LandType.LIGHT) {
                         System.out.println("100 meters in width.");
                     } else {
                         System.out.println("500 meters in width.");
@@ -377,15 +382,29 @@ public class BurnPlanEvaluationApp {
             boolean isColdFrontExpected = getIsColdFrontExpected(scanner);
             Weather weather = getWeather(apiKey, burnDate, latitude, longitude, isColdFrontExpected);
 
-            // TODO: here here we will call evaluate(), and also output everything else according to the requirements
-            System.out.println("\nBurn plan generated on: " + Calendar.getInstance().getTime());
+            Date todaysDate = Calendar.getInstance().getTime();
+            System.out.println("\n--------------------------------------");
+            System.out.println("Burn plan generated on: " + todaysDate);
             System.out.println("Proposed burn date: " + burnDate);
             System.out.println("\nBurn Location");
             System.out.println("Latitude: " + latitude);
             System.out.println("Longitude: " + longitude);
             System.out.println("Size of area: " + acres + " acres");
-            System.out.println("\nLand fuel type: " + fuelType);
+            System.out.println("\nLand fuel type: " + landFuelType);
             System.out.println("Type of fire: " + fireType);
+            System.out.println("\nSupplies");
+            // TODO: For each required supply, indicate whether or not the supply item meets the minimum requirements for the burn.
+            for (Supply supply : supplies) {
+                System.out.println(supply.getItemName());
+                System.out.print(": " + supply.getQuantityOfItem());
+            }
+            // TODO: The weather forecast for the date of the burn, showing each value used by the algorithm. For each item, also include the acceptable range for that value.
+            System.out.println();
+
+            System.out.print("Evaluation: ");
+            System.out.println(BurnPlanEvaluationAlgorithm.evaluate(new BurnPlan(latitude, longitude, burnDate, landFuelType, fireType, todaysDate, blacklineWidth, false, supplies, acres), weather));
+
+            System.out.println("--------------------------------------");
 
             keepGoing = Validator.validateYesOrNo("\nWould you like to generate another burn plan? (Y/N): ", scanner);
         }
