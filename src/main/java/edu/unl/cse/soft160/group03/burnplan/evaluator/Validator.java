@@ -15,7 +15,7 @@ public class Validator {
         return input.equalsIgnoreCase("y") || input.equalsIgnoreCase("yes");
     }
 
-    public static double validatePositiveNumber(String prompt, String inputName, Scanner scanner) {
+    public static double validateNumberPositive(String prompt, String inputName, Scanner scanner) {
         double number = 0.0;
         boolean isValidInput = false;
         while (!isValidInput) {
@@ -37,6 +37,28 @@ public class Validator {
         return number;
     }
 
+    public static double validateNumberGreaterThanOrEqualToValue(String prompt, String inputName, Scanner scanner, double value) {
+        double number = 0.0;
+        boolean isValidInput = false;
+        while (!isValidInput) {
+            System.out.print(prompt);
+            String input = scanner.next();
+
+            try {
+                number = Double.parseDouble(input);
+                if (number >= value) {
+                    isValidInput = true;
+                } else {
+                    System.out.println("Invalid input: " + inputName + " must be greater than 0.");
+                }
+            } catch (NumberFormatException numberFormatException) {
+                System.out.println("Invalid input: Please enter a valid number.");
+            }
+        }
+
+        return number;
+    }
+
     public static double validateInBetweenRange(String prompt, String inputName, Scanner scanner, double minimumValue, double maximumValue) {
         double number = 0.0;
         boolean isValidInput = false;
@@ -46,7 +68,7 @@ public class Validator {
 
             try {
                 number = Double.parseDouble(input);
-                if (number > minimumValue && number < maximumValue) {
+                if (number >= minimumValue && number <= maximumValue) {
                     isValidInput = true;
                 } else {
                     System.out.println("Invalid input: " + inputName + " must be between " + minimumValue + " and " + maximumValue);
