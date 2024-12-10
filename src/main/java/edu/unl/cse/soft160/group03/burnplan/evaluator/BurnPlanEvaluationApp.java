@@ -159,33 +159,55 @@ public class BurnPlanEvaluationApp {
         return burnDate;
     }
 
-    private static void getUserTimeFrame() {
+    private static TimeWindow getUserTimeFrame() {
         Scanner scanner = new Scanner(System.in);
         DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("h:mm a");
         LocalTime burnStartTime = null;
         LocalTime burnEndTime = null;
 
-        try {
-            System.out.println("Input the start time of your burn: ");
-            burnStartTime = LocalTime.parse(scanner.nextLine(), timeFormatter);
+        boolean isValidInput = false;
+        TimeWindow timeWindow = null;
 
-            System.out.println("Input the end time of your burn: ");
-            burnEndTime = LocalTime.parse(scanner.nextLine(), timeFormatter);
+        while (!isValidInput) {
+            try {
+                System.out.println("Input the start time of your burn (hh:mm AM/PM): ");
+                burnStartTime = LocalTime.parse(scanner.nextLine(), timeFormatter);
 
-            if (burnStartTime.isBefore(LocalTime.of(10, 0))) { // Before 10:00 AM
-                System.out.println("Invalid: Burn start time cannot be before 10:00 AM.");
-            } else if (burnEndTime.isAfter(LocalTime.of(16, 0))) { // After 4:00 PM
-                System.out.println("Invalid: Burn end time cannot be after 4:00 PM.");
-            } else if (burnEndTime.isBefore(burnStartTime)) {
-                System.out.println("Invalid: Burn end time cannot be before burn start time.");
-            } else {
-                System.out.println("Burn start time: " + burnStartTime.format(timeFormatter));
-                System.out.println("Burn end time: " + burnEndTime.format(timeFormatter));
-                System.out.println("Burn time is valid.");
+                System.out.println("Input the end time of your burn (hh:mm AM/PM): ");
+                burnEndTime = LocalTime.parse(scanner.nextLine(), timeFormatter);
+
+                if (burnStartTime.isBefore(LocalTime.of(10, 0))) { // Before 10:00 AM
+                    System.out.println("Invalid: Burn start time cannot be before 10:00 AM.");
+                } else if (burnEndTime.isAfter(LocalTime.of(16, 0))) { // After 4:00 PM
+                    System.out.println("Invalid: Burn end time cannot be after 4:00 PM.");
+                } else if (burnEndTime.isBefore(burnStartTime)) {
+                    System.out.println("Invalid: Burn end time cannot be before burn start time.");
+                } else {
+                    System.out.println("Burn start time: " + burnStartTime.format(timeFormatter));
+                    System.out.println("Burn end time: " + burnEndTime.format(timeFormatter));
+                    timeWindow = determineTimeWindow(burnStartTime, burnEndTime);
+                    isValidInput = true;
+                }
+            } catch (DateTimeParseException e) {
+                System.out.println("Invalid time format. Please use the format 'Hour:Minutes AM/PM'.");
             }
-        } catch (DateTimeParseException e) {
-            System.out.println("Invalid time format. Please use the format 'Hour:Minutes AM/PM'.");
         }
+        return timeWindow;
+    }
+
+    private static TimeWindow determineTimeWindow(LocalTime burnStartTime, LocalTime burnEndTime) {
+        LocalTime midMorningStart = LocalTime.of(10, 0); // 10:00 AM
+        LocalTime lateAfternoonEnd = LocalTime.of(16, 0); // 4:00 PM
+        LocalTime middayStart = LocalTime.of(12, 0); // 12:00 PM
+
+        if (!burnStartTime.isBefore(midMorningStart) && !burnEndTime.isAfter(lateAfternoonEnd)) {
+            if (!burnStartTime.isBefore(middayStart)) {
+                return TimeWindow.MIDDAY_TO_LATE_AFTERNOON;
+            } else {
+                return TimeWindow.MIDMORNING_TO_LATE_AFTERNOON;
+            }
+        }
+        return null;
     }
 
     private static double getLocation(String measurement, Scanner scanner) {
@@ -383,7 +405,13 @@ public class BurnPlanEvaluationApp {
             double latitude = getLocation("Latitude", scanner);
             double longitude = getLocation("Longitude", scanner);
 
-            getUserTimeFrame();
+            TimeWindow timeWindow = getUserTimeFrame();
+
+            if (timeWindow != null) {
+                System.out.println("The burn time falls in: " + timeWindow);
+            } else {
+                System.out.println("The burn time is invalid.");
+            }
 
             LandType fuelType = getLandFuelType(scanner);
 
