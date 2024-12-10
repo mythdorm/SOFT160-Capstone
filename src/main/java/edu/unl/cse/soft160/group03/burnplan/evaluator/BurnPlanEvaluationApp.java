@@ -157,10 +157,10 @@ public class BurnPlanEvaluationApp {
 
     private static double getLocation(String measurement, Scanner scanner) {
         double result;
-        if (measurement.equals("Latitude")) {
-            result = Validator.validateInBetweenRange("Enter the " + measurement + " of the location: ", measurement, scanner, -90, 90);
+        if (measurement.equals("latitude")) {
+            result = Validator.validateInBetweenRange("Enter the " + measurement + " of the location: ", measurement, scanner, -90.01, 90.01);
         } else {
-            result = Validator.validateInBetweenRange("Enter the " + measurement + " of the location: ", measurement, scanner, -180, 180);
+            result = Validator.validateInBetweenRange("Enter the " + measurement + " of the location: ", measurement, scanner, -180.01, 180.01);
         }
         return result;
     }
@@ -341,8 +341,8 @@ public class BurnPlanEvaluationApp {
 
             Date burnDate = getUserDate(scanner);
             Date[] timeFrame = getTimeFrame(getTImeWindow(selectedFireType), burnDate);
-            double latitude = getLocation("Latitude", scanner);
-            double longitude = getLocation("Longitude", scanner);
+            double latitude = getLocation("latitude", scanner);
+            double longitude = getLocation("longitude", scanner);
 
 
             LandType fuelType = getLandFuelType(scanner);
