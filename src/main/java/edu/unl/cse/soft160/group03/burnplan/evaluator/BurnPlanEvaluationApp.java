@@ -472,14 +472,14 @@ public class BurnPlanEvaluationApp {
                     }
                     // TODO: For each item, also include the acceptable range for that value.
                     System.out.println("\nWeather");
-                    System.out.println("Probability of rain: " + weather.getProbabilityOfRain() + "%");
-                    System.out.println("Total total rainfall: " + weather.getTotalRainfall() + " millimeters");
+                    System.out.println("Probability of Rain: " + weather.getProbabilityOfRain() + "%");
+                    System.out.println("Total Rainfall: " + weather.getTotalRainfall() + " millimeters");
                     System.out.println("Humidity: " + weather.getHumidity() + "%");
                     System.out.println("Temperature: " + weather.getTemperature() + "°F");
                     System.out.println("Wind Speed: " + weather.getWindSpeed() + " mph");
                     System.out.println("Wind Direction: " + weather.getWindDirection());
-                    System.out.println("Cold front expected: " + weather.isIsColdFrontPassing());
-                    System.out.println("Probability of rain on day before: " + weather.getProbabilityOfRainDayBefore() + "%");
+                    System.out.println("Cold Front Expected: " + weather.isIsColdFrontPassing());
+                    System.out.println("Probability of Rain on Day Before: " + weather.getProbabilityOfRainDayBefore() + "%");
 
                     System.out.print("\nEvaluation: ");
                     System.out.println(BurnPlanEvaluationAlgorithm.evaluate(new BurnPlan(latitude, longitude, burnDate, landFuelType, fireType, todaysDate, blacklineWidth, isBanningBurned, supplies, acres), weather));
