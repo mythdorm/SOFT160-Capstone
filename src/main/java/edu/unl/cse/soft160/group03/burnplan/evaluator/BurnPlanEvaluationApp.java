@@ -169,7 +169,7 @@ public class BurnPlanEvaluationApp {
     }
 
     public static boolean getIsColdFrontExpected(Scanner scanner) {
-        return Validator.validateYesOrNo("Is there a cold front expected to pass in the next 12 hours? (Y/N): ", scanner);
+        return Validator.validateYesOrNo("Is there a cold front expected to pass within 12 hours of the end of the burn window? (Y/N): ", scanner);
     }
 
     public static boolean getIsBanningBurned(Scanner scanner) {
@@ -236,42 +236,62 @@ public class BurnPlanEvaluationApp {
         return supplies;
     }
 
-    public static Weather getWeather(Scanner scanner, String apiKey, Date date) {
+    public static Weather getWeather(String apiKey, Date date, double latitude, double longitude, boolean isColdFrontExpected) {
         Weather weather;
 
         OpenWeatherConnector connector = new OpenWeatherConnector("forecast", apiKey);
 
         try {
-            connector.retrieveData("lat=" + getLocation("Latitude", scanner)
-                    + "&lon=" + getLocation("Longitude", scanner)
-                    + "&appid=" + apiKey
-                    + "&units=imperial");
+            connector.retrieveData("lat=" + latitude + "&lon=" + longitude + "&appid=" + apiKey + "&units=imperial");
         } catch (IOException ioException) {
             System.out.println("Unable to retrieve data");
             System.exit(1);
         }
 
-        // another thing to test here: if one of these is null/the API doesn't return something then it should just be "unknown"
+        // TODO: another thing to test here: if one of these is null/the API doesn't return something then it should just be "unknown"...
         Double probabilityOfRain = connector.getProbabilityOfPrecipitation(date);
-        Double totalRainfall = connector.getDailyRainfall(date); // this should cause a problem due to the data set
-        Double humidity = (double) connector.getHumidity(date);
-        Double temperature = connector.getTemperature(date);
-        Double windSpeed = connector.getWindSpeed(date);
+
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(date);
+
+        calendar.set(Calendar.HOUR_OF_DAY, 0);
+        calendar.set(Calendar.MINUTE, 0);
+        calendar.set(Calendar.SECOND, 0);
+        calendar.set(Calendar.MILLISECOND, 0);
+        Date startOfBurnDay = calendar.getTime();
+
+        calendar.set(Calendar.HOUR_OF_DAY, 23);
+        calendar.set(Calendar.MINUTE, 59);
+        calendar.set(Calendar.SECOND, 59);
+        calendar.set(Calendar.MILLISECOND, 999);
+        Date endOfBurnDay = calendar.getTime();
+
+        List<Date> timestamps = connector.getTimestamps();
+        double totalRainfall = 0.0;
+        for (Date timestamp : timestamps) {
+            if (timestamp.after(startOfBurnDay) && timestamp.before(endOfBurnDay)) {
+                totalRainfall += connector.getThreeHourSnowfall(timestamp);
+            }
+        }
+
+        double humidity = (double) connector.getHumidity(date);
+
+        double temperature = connector.getTemperature(date);
+
+        double windSpeed = connector.getWindSpeed(date);
+
         long windDirectionDegrees = connector.getWindDirection(date);
         WindDirection windDirection = getWindCardinalDirection(windDirectionDegrees);
-        Calendar calendar = Calendar.getInstance();
+
         calendar.setTime(date);
         calendar.add(Calendar.DAY_OF_YEAR, -1);
         Date dayBeforeDate = calendar.getTime();
-        Double probabilityOfRainDayBefore = connector.getProbabilityOfPrecipitation(dayBeforeDate);
-        weather = new Weather(probabilityOfRain, totalRainfall, humidity, temperature, windSpeed, windDirection, getIsColdFrontExpected(scanner), probabilityOfRainDayBefore);
+        double probabilityOfRainDayBefore = connector.getProbabilityOfPrecipitation(dayBeforeDate);
 
-        System.out.println(probabilityOfRain);
+        weather = new Weather(probabilityOfRain, totalRainfall, humidity, temperature, windSpeed, windDirection, isColdFrontExpected, probabilityOfRainDayBefore);
 
         return weather;
     }
-
-    // TODO: Get red flag conditions
 
     private static WindDirection getWindCardinalDirection(long windDirectionDegrees) {
         WindDirection windDirection;
@@ -316,12 +336,12 @@ public class BurnPlanEvaluationApp {
 
         Date burnDate = getUserDate(scanner);
         Date[] timeFrame = getTimeFrame(getTImeWindow(selectedFireType), burnDate);
-//        double latitude = getLocation("Latitude", scanner);
-//        double longitude = getLocation("Longitude", scanner);
+        double latitude = getLocation("Latitude", scanner);
+        double longitude = getLocation("Longitude", scanner);
 
 
         LandType fuelType = getLandFuelType(scanner);
-        Double blacklineWidth = null;
+        double blacklineWidth;
         if (selectedFireType == BurnType.BLACKLINE) {
             blacklineWidth = getBlacklineWidth(scanner);
         }
@@ -350,8 +370,8 @@ public class BurnPlanEvaluationApp {
         double acres = getAcres(scanner);
         List<Supply> supplies = getUserSupplies(scanner);
 
-        // boolean isColdFrontExpected = getIsColdFrontExpected(scanner);
-        Weather weather = getWeather(scanner, apiKey, burnDate);
+        boolean isColdFrontExpected = getIsColdFrontExpected(scanner);
+        Weather weather = getWeather(apiKey, burnDate, latitude, longitude, isColdFrontExpected);
 
         scanner.close();
 
