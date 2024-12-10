@@ -58,7 +58,7 @@ public class BurnPlanEvaluationApp {
         calendar.set(Calendar.SECOND, second);
     }
 
-    private static TimeWindow getTImeWindow(BurnType burnType) {
+    private static TimeWindow getTimeWindow(BurnType burnType) {
         TimeWindow timeWindow;
         if (burnType == BurnType.HEADFIRE) {
             timeWindow = TimeWindow.MIDDAY_TO_LATE_AFTERNOON;
@@ -212,16 +212,16 @@ public class BurnPlanEvaluationApp {
         System.out.println("For the following, input the number of the supply available on the day of the burn");
 
         // Watch this type casting for potential errors, especially at boundaries
-        int pumpers = (int) Validator.validatePositiveNumber("How many pumpers do you have?: ", "Pumpers", scanner);
+        int pumpers = (int) Validator.validateNumberGreaterThanOrEqualToValue("How many pumpers do you have?: ", "Pumpers", scanner, 0);
         supplies.add(new Supply(EquipmentName.PUMPER, pumpers, null, "units"));
 
-        int gallonsOfFuel = (int) Validator.validatePositiveNumber("How many gallons of fire starting fuel do you have?: ", "Gallons of fuel", scanner);
+        int gallonsOfFuel = (int) Validator.validateNumberGreaterThanOrEqualToValue("How many gallons of fire starting fuel do you have?: ", "Gallons of fuel", scanner, 0);
         supplies.add(new Supply(EquipmentName.FUEL, gallonsOfFuel, null, "gallons"));
 
-        int dripTorches = (int) Validator.validatePositiveNumber("How many drip torches do you have?: ", "Drip torches", scanner);
+        int dripTorches = (int) Validator.validateNumberGreaterThanOrEqualToValue("How many drip torches do you have?: ", "Drip torches", scanner, 0);
         supplies.add(new Supply(EquipmentName.DRIP_TORCH, dripTorches, null, "units"));
 
-        int rakesOrSwatters = (int) Validator.validatePositiveNumber("How many rakes/fire swatters do you have?: ", "Rakes/fire swatters", scanner);
+        int rakesOrSwatters = (int) Validator.validateNumberGreaterThanOrEqualToValue("How many rakes/fire swatters do you have?: ", "Rakes/fire swatters", scanner, 0);
         supplies.add(new Supply(EquipmentName.RAKE, rakesOrSwatters, null, "units"));
 
         boolean hasBackpackPump = Validator.validateYesOrNo("Do you have at least one backpack pump? (Y/N): ", scanner);
@@ -323,6 +323,7 @@ public class BurnPlanEvaluationApp {
 
         boolean keepGoing = true;
         while (keepGoing) {
+            // Get the API key
             String apiKey = null;
             try {
                 apiKey = RestConnection.getApiKey("openweathermap");
@@ -340,26 +341,26 @@ public class BurnPlanEvaluationApp {
 
 
             Date burnDate = getUserDate(scanner);
-            Date[] timeFrame = getTimeFrame(getTImeWindow(fireType), burnDate);
+            Date[] timeFrame = getTimeFrame(getTimeWindow(fireType), burnDate);
             double latitude = getLocation("Latitude", scanner);
             double longitude = getLocation("Longitude", scanner);
 
-            LandType landFuelType = getLandFuelType(scanner);
-            double blacklineWidth;
+            LandType fuelType = getLandFuelType(scanner);
+            Double blacklineWidth = null;
             if (fireType == BurnType.BLACKLINE) {
                 blacklineWidth = getBlacklineWidth(scanner);
             }
             double required = 0.0;
-            if (landFuelType == LandType.LIGHT) {
+            if (fuelType == LandType.LIGHT) {
                 required = 100.0;
-            } else if (landFuelType == LandType.HEAVY) {
+            } else if (fuelType == LandType.HEAVY) {
                 required = 500.0;
             }
 
             if (fireType == BurnType.BLACKLINE && blacklineWidth < required) {
                 do {
                     System.out.print("Blackline width must be at least ");
-                    if (landFuelType == LandType.LIGHT) {
+                    if (fuelType == LandType.LIGHT) {
                         System.out.println("100 meters in width.");
                     } else {
                         System.out.println("500 meters in width.");
@@ -367,7 +368,6 @@ public class BurnPlanEvaluationApp {
                     blacklineWidth = getBlacklineWidth(scanner);
                 } while (blacklineWidth < required);
             }
-
 
             boolean isBanningBurned = getIsBanningBurned(scanner);
 
@@ -378,8 +378,16 @@ public class BurnPlanEvaluationApp {
             Weather weather = getWeather(apiKey, burnDate, latitude, longitude, isColdFrontExpected);
 
             // TODO: here here we will call evaluate(), and also output everything else according to the requirements
+            System.out.println("\nBurn plan generated on: " + Calendar.getInstance().getTime());
+            System.out.println("Proposed burn date: " + burnDate);
+            System.out.println("\nBurn Location");
+            System.out.println("Latitude: " + latitude);
+            System.out.println("Longitude: " + longitude);
+            System.out.println("Size of area: " + acres + " acres");
+            System.out.println("\nLand fuel type: " + fuelType);
+            System.out.println("Type of fire: " + fireType);
 
-            keepGoing = Validator.validateYesOrNo("Would you like to generate another burn plan? (Y/N): ", scanner);
+            keepGoing = Validator.validateYesOrNo("\nWould you like to generate another burn plan? (Y/N): ", scanner);
         }
         scanner.close();
     }
