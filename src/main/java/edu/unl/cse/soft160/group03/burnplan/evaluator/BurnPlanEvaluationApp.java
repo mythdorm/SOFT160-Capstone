@@ -118,40 +118,41 @@ public class BurnPlanEvaluationApp {
         String input = scanner.next();
         if (input.contains("-")) {
             inputArray = input.split("-");
+            try {
+                year = Integer.parseInt(inputArray[0]);
+                month = Integer.parseInt(inputArray[1]);
+                day = Integer.parseInt(inputArray[2]);
+                burnDate = new Calendar.Builder().setDate(year, month - 1, day).setTimeOfDay(0, 0, 0).build().getTime();
+                Date today = Calendar.getInstance().getTime();
+                Calendar calendar = Calendar.getInstance();
+                calendar.add(Calendar.DATE, 1);
+                setTimes(calendar, 0, 0, 0);
+                Date startWindow = calendar.getTime();
+
+                calendar = Calendar.getInstance();
+                calendar.add(Calendar.DATE, 4);
+                setTimes(calendar, 23, 59, 59);
+                Date endWindow = calendar.getTime();
+
+                if (burnDate.before(today)) {
+                    System.out.println("Burn date must be after today.");
+                    burnDate = getUserDate(scanner);
+                } else if (burnDate.before(startWindow) || burnDate.after(endWindow)) {
+                    System.out.println("Burn date must be between 2 and 5 days in the future.");
+                    burnDate = getUserDate(scanner);
+                }
+            } catch (NumberFormatException numberFormatException) {
+                System.out.println("The date must be in integer format.");
+                burnDate = getUserDate(scanner);
+            } catch (ArrayIndexOutOfBoundsException arrayIndexOutOfBoundsException) {
+                System.out.println("The date must be in a proper format");
+                burnDate = getUserDate(scanner);
+            }
         } else {
             System.out.println("Burn date is the wrong format.");
             burnDate = getUserDate(scanner);
         }
-        try {
-            year = Integer.parseInt(inputArray[0]);
-            month = Integer.parseInt(inputArray[1]);
-            day = Integer.parseInt(inputArray[2]);
-            burnDate = new Calendar.Builder().setDate(year, month - 1, day).setTimeOfDay(0, 0, 0).build().getTime();
-            Date today = Calendar.getInstance().getTime();
-            Calendar calendar = Calendar.getInstance();
-            calendar.add(Calendar.DATE, 1);
-            setTimes(calendar, 0, 0, 0);
-            Date startWindow = calendar.getTime();
 
-            calendar = Calendar.getInstance();
-            calendar.add(Calendar.DATE, 4);
-            setTimes(calendar, 23, 59, 59);
-            Date endWindow = calendar.getTime();
-
-            if (burnDate.before(today)) {
-                System.out.println("Burn date must be after today.");
-                burnDate = getUserDate(scanner);
-            } else if (burnDate.before(startWindow) || burnDate.after(endWindow)) {
-                System.out.println("Burn date must be between 2 and 5 days in the future.");
-                burnDate = getUserDate(scanner);
-            }
-        } catch (NumberFormatException numberFormatException) {
-            System.out.println("The date must be in integer format.");
-            burnDate = getUserDate(scanner);
-        } catch (ArrayIndexOutOfBoundsException arrayIndexOutOfBoundsException) {
-            System.out.println("The date must be in a proper format");
-            burnDate = getUserDate(scanner);
-        }
         return burnDate;
     }
 
