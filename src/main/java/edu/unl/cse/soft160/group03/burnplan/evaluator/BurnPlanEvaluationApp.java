@@ -12,6 +12,7 @@ public class BurnPlanEvaluationApp {
         System.out.println("LIGHT - Grasses and shrubs");
         System.out.println("HEAVY - Limbs and tree trunks");
 
+        // refactor this to use Validator.validateIsOneOf -> which is the same as validYesorNo but with different params
         try {
             String landChoice = scanner.next();
             switch (landChoice.toUpperCase()) {
@@ -316,66 +317,71 @@ public class BurnPlanEvaluationApp {
     }
 
     public static void main(String[] args) {
-        String apiKey = null;
-        try {
-            apiKey = RestConnection.getApiKey("openweathermap");
-        } catch (IOException ioException) {
-            System.out.println("Unable to get API key. Program will now exit.");
-            System.exit(1);
-        }
+        System.out.println("Welcome to the Burn Plan Evaluation app\n");
 
         Scanner scanner = new Scanner(System.in);
-        BurnType selectedFireType = getUserFireType(scanner);
 
-        if (selectedFireType != null) {
-            System.out.println("You selected: " + selectedFireType);
-        } else {
-            System.out.println("Number is invalid.");
-        }
+        boolean keepGoing = true;
+        while (keepGoing) {
+            String apiKey = null;
+            try {
+                apiKey = RestConnection.getApiKey("openweathermap");
+            } catch (IOException ioException) {
+                System.out.println("Unable to get API key. Program will now exit.");
+                System.exit(1);
+            }
+            BurnType selectedFireType = getUserFireType(scanner);
+
+            if (selectedFireType != null) {
+                System.out.println("You selected: " + selectedFireType);
+            } else {
+                System.out.println("Number is invalid.");
+            }
 
 
-        Date burnDate = getUserDate(scanner);
-        Date[] timeFrame = getTimeFrame(getTImeWindow(selectedFireType), burnDate);
-        double latitude = getLocation("Latitude", scanner);
-        double longitude = getLocation("Longitude", scanner);
+            Date burnDate = getUserDate(scanner);
+            Date[] timeFrame = getTimeFrame(getTImeWindow(selectedFireType), burnDate);
+            double latitude = getLocation("Latitude", scanner);
+            double longitude = getLocation("Longitude", scanner);
 
 
-        LandType fuelType = getLandFuelType(scanner);
-        double blacklineWidth;
-        if (selectedFireType == BurnType.BLACKLINE) {
-            blacklineWidth = getBlacklineWidth(scanner);
-        }
-        double required = 0.0;
-        if (fuelType == LandType.LIGHT) {
-            required = 100.0;
-        } else if (fuelType == LandType.HEAVY) {
-            required = 500.0;
-        }
-
-        if (selectedFireType == BurnType.BLACKLINE) {
-            do {
-                System.out.print("Blackline width must be at least ");
-                if (fuelType == LandType.LIGHT) {
-                    System.out.println("100 meters in width.");
-                } else {
-                    System.out.println("500 meters in width.");
-                }
+            LandType fuelType = getLandFuelType(scanner);
+            double blacklineWidth;
+            if (selectedFireType == BurnType.BLACKLINE) {
                 blacklineWidth = getBlacklineWidth(scanner);
-            } while (blacklineWidth < required);
+            }
+            double required = 0.0;
+            if (fuelType == LandType.LIGHT) {
+                required = 100.0;
+            } else if (fuelType == LandType.HEAVY) {
+                required = 500.0;
+            }
+
+            if (selectedFireType == BurnType.BLACKLINE) {
+                do {
+                    System.out.print("Blackline width must be at least ");
+                    if (fuelType == LandType.LIGHT) {
+                        System.out.println("100 meters in width.");
+                    } else {
+                        System.out.println("500 meters in width.");
+                    }
+                    blacklineWidth = getBlacklineWidth(scanner);
+                } while (blacklineWidth < required);
+            }
+
+
+            boolean isBanningBurned = getIsBanningBurned(scanner);
+
+            double acres = getAcres(scanner);
+            List<Supply> supplies = getUserSupplies(scanner);
+
+            boolean isColdFrontExpected = getIsColdFrontExpected(scanner);
+            Weather weather = getWeather(apiKey, burnDate, latitude, longitude, isColdFrontExpected);
+
+            // TODO: here here we will call evaluate(), and also output everything else according to the requirements
+
+            keepGoing = Validator.validateYesOrNo("Would you like to generate another burn plan? (Y/N): ", scanner);
         }
-
-
-        boolean isBanningBurned = getIsBanningBurned(scanner);
-
-        double acres = getAcres(scanner);
-        List<Supply> supplies = getUserSupplies(scanner);
-
-        boolean isColdFrontExpected = getIsColdFrontExpected(scanner);
-        Weather weather = getWeather(apiKey, burnDate, latitude, longitude, isColdFrontExpected);
-
         scanner.close();
-
-        // down here we will call evaluate(), and also output everything else according to the requirements
-
     }
 }
