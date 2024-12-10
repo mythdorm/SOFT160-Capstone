@@ -356,7 +356,7 @@ public class BurnPlanEvaluationApp {
                 required = 500.0;
             }
 
-            if (fireType == BurnType.BLACKLINE && blacklineWidth < required) {
+            if (selectedFireType == BurnType.BLACKLINE) {
                 do {
                     System.out.print("Blackline width must be at least ");
                     if (fuelType == LandType.LIGHT) {

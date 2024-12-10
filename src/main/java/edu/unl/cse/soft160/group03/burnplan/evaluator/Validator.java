@@ -15,7 +15,7 @@ public class Validator {
         return input.equalsIgnoreCase("y") || input.equalsIgnoreCase("yes");
     }
 
-    public static double validateNumberPositive(String prompt, String inputName, Scanner scanner) {
+    public static double validatePositiveNumber(String prompt, String inputName, Scanner scanner) {
         double number = 0.0;
         boolean isValidInput = false;
         while (!isValidInput) {
