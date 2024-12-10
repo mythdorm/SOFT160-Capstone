@@ -121,40 +121,41 @@ public class BurnPlanEvaluationApp {
         String input = scanner.next();
         if (input.contains("-")) {
             inputArray = input.split("-");
+            try {
+                year = Integer.parseInt(inputArray[0]);
+                month = Integer.parseInt(inputArray[1]);
+                day = Integer.parseInt(inputArray[2]);
+                burnDate = new Calendar.Builder().setDate(year, month - 1, day).setTimeOfDay(0, 0, 0).build().getTime();
+                Date today = Calendar.getInstance().getTime();
+                Calendar calendar = Calendar.getInstance();
+                calendar.add(Calendar.DATE, 1);
+                setTimes(calendar, 0, 0, 0);
+                Date startWindow = calendar.getTime();
+
+                calendar = Calendar.getInstance();
+                calendar.add(Calendar.DATE, 4);
+                setTimes(calendar, 23, 59, 59);
+                Date endWindow = calendar.getTime();
+
+                if (burnDate.before(today)) {
+                    System.out.println("Burn date must be after today.");
+                    burnDate = getUserDate(scanner);
+                } else if (burnDate.before(startWindow) || burnDate.after(endWindow)) {
+                    System.out.println("Burn date must be between 2 and 5 days in the future.");
+                    burnDate = getUserDate(scanner);
+                }
+            } catch (NumberFormatException numberFormatException) {
+                System.out.println("The date must be in integer format.");
+                burnDate = getUserDate(scanner);
+            } catch (ArrayIndexOutOfBoundsException arrayIndexOutOfBoundsException) {
+                System.out.println("The date must be in a proper format");
+                burnDate = getUserDate(scanner);
+            }
         } else {
             System.out.println("Burn date is the wrong format.");
             burnDate = getUserDate(scanner);
         }
-        try {
-            year = Integer.parseInt(inputArray[0]);
-            month = Integer.parseInt(inputArray[1]);
-            day = Integer.parseInt(inputArray[2]);
-            burnDate = new Calendar.Builder().setDate(year, month - 1, day).setTimeOfDay(0, 0, 0).build().getTime();
-            Date today = Calendar.getInstance().getTime();
-            Calendar calendar = Calendar.getInstance();
-            calendar.add(Calendar.DATE, 1);
-            setTimes(calendar, 0, 0, 0);
-            Date startWindow = calendar.getTime();
 
-            calendar = Calendar.getInstance();
-            calendar.add(Calendar.DATE, 6);
-            setTimes(calendar, 23, 59, 59);
-            Date endWindow = calendar.getTime();
-
-            if (burnDate.before(today)) {
-                System.out.println("Burn date must be after today.");
-                burnDate = getUserDate(scanner);
-            } else if (burnDate.before(startWindow) || burnDate.after(endWindow)) {
-                System.out.println("Burn date must be between 2 and 5 days in the future.");
-                burnDate = getUserDate(scanner);
-            }
-        } catch (NumberFormatException numberFormatException) {
-            System.out.println("The date must be in integer format.");
-            burnDate = getUserDate(scanner);
-        } catch (ArrayIndexOutOfBoundsException arrayIndexOutOfBoundsException) {
-            System.out.println("The date must be in a proper format");
-            burnDate = getUserDate(scanner);
-        }
         return burnDate;
     }
 
@@ -264,6 +265,11 @@ public class BurnPlanEvaluationApp {
         boolean hasDozer = Validator.validateYesOrNo("Do you have a dozer? (Y/N): ", scanner);
         if (hasDozer) {
             supplies.add(new Supply(EquipmentName.DOZER, 1, null, "units"));
+        }
+
+        boolean hasOtherSupplies = Validator.validateYesOrNo("Do you have any other supplies available? (Y/N): ", scanner);
+        if (hasOtherSupplies) {
+            supplies.add(new Supply(EquipmentName.OTHER, 1, null, "units"));
         }
 
         return supplies;
@@ -380,21 +386,24 @@ public class BurnPlanEvaluationApp {
             getUserTimeFrame();
 
             LandType fuelType = getLandFuelType(scanner);
+
+            LandType landFuelType = getLandFuelType(scanner);
+
             Double blacklineWidth = null;
             if (fireType == BurnType.BLACKLINE) {
                 blacklineWidth = getBlacklineWidth(scanner);
             }
             double required = 0.0;
-            if (fuelType == LandType.LIGHT) {
+            if (landFuelType == LandType.LIGHT) {
                 required = 100.0;
-            } else if (fuelType == LandType.HEAVY) {
+            } else if (landFuelType == LandType.HEAVY) {
                 required = 500.0;
             }
 
             if (fireType == BurnType.BLACKLINE && blacklineWidth < required) {
                 do {
                     System.out.print("Blackline width must be at least ");
-                    if (fuelType == LandType.LIGHT) {
+                    if (landFuelType == LandType.LIGHT) {
                         System.out.println("100 meters in width.");
                     } else {
                         System.out.println("500 meters in width.");
@@ -411,15 +420,29 @@ public class BurnPlanEvaluationApp {
             boolean isColdFrontExpected = getIsColdFrontExpected(scanner);
             Weather weather = getWeather(apiKey, burnDate, latitude, longitude, isColdFrontExpected);
 
-            // TODO: here here we will call evaluate(), and also output everything else according to the requirements
-            System.out.println("\nBurn plan generated on: " + Calendar.getInstance().getTime());
+            Date todaysDate = Calendar.getInstance().getTime();
+            System.out.println("\n--------------------------------------");
+            System.out.println("Burn plan generated on: " + todaysDate);
             System.out.println("Proposed burn date: " + burnDate);
             System.out.println("\nBurn Location");
             System.out.println("Latitude: " + latitude);
             System.out.println("Longitude: " + longitude);
             System.out.println("Size of area: " + acres + " acres");
-            System.out.println("\nLand fuel type: " + fuelType);
+            System.out.println("\nLand fuel type: " + landFuelType);
             System.out.println("Type of fire: " + fireType);
+            System.out.println("\nSupplies");
+            // TODO: For each required supply, indicate whether or not the supply item meets the minimum requirements for the burn.
+            for (Supply supply : supplies) {
+                System.out.print(supply.getItemName());
+                System.out.println(": " + supply.getQuantityOfItem());
+            }
+            // TODO: The weather forecast for the date of the burn, showing each value used by the algorithm. For each item, also include the acceptable range for that value.
+            System.out.println();
+
+            System.out.print("Evaluation: ");
+            System.out.println(BurnPlanEvaluationAlgorithm.evaluate(new BurnPlan(latitude, longitude, burnDate, landFuelType, fireType, todaysDate, blacklineWidth, isBanningBurned, supplies, acres), weather));
+
+            System.out.println("--------------------------------------");
 
             keepGoing = Validator.validateYesOrNo("\nWould you like to generate another burn plan? (Y/N): ", scanner);
         }
