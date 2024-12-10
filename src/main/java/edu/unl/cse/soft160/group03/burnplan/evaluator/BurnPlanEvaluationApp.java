@@ -330,10 +330,10 @@ public class BurnPlanEvaluationApp {
                 System.out.println("Unable to get API key. Program will now exit.");
                 System.exit(1);
             }
-            BurnType selectedFireType = getUserFireType(scanner);
+            BurnType fireType = getUserFireType(scanner);
 
-            if (selectedFireType != null) {
-                System.out.println("You selected: " + selectedFireType);
+            if (fireType != null) {
+                System.out.println("You selected: " + fireType);
             } else {
                 System.out.println("Number is invalid.");
             }
@@ -356,10 +356,10 @@ public class BurnPlanEvaluationApp {
                 required = 500.0;
             }
 
-            if (selectedFireType == BurnType.BLACKLINE) {
+            if (fireType == BurnType.BLACKLINE && blacklineWidth < required) {
                 do {
                     System.out.print("Blackline width must be at least ");
-                    if (fuelType == LandType.LIGHT) {
+                    if (landFuelType == LandType.LIGHT) {
                         System.out.println("100 meters in width.");
                     } else {
                         System.out.println("500 meters in width.");
