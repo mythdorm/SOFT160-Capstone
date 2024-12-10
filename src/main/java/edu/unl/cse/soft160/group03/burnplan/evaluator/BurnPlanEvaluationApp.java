@@ -15,7 +15,7 @@ public class BurnPlanEvaluationApp {
         System.out.println("LIGHT - Grasses and shrubs");
         System.out.println("HEAVY - Limbs and tree trunks");
 
-        // refactor this to use Validator.validateIsOneOf -> which is the same as valid Yes or No but with different params
+        // refactor this to use Validator.validateIsOneOf -> which is the same as validYesorNo but with different params
         try {
             String landChoice = scanner.next();
             switch (landChoice.toUpperCase()) {
@@ -162,8 +162,8 @@ public class BurnPlanEvaluationApp {
     private static TimeWindow getUserTimeFrame() {
         Scanner scanner = new Scanner(System.in);
         DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("h:mm a");
-        LocalTime burnStartTime;
-        LocalTime burnEndTime;
+        LocalTime burnStartTime = null;
+        LocalTime burnEndTime = null;
 
         boolean isValidInput = false;
         TimeWindow timeWindow = null;
@@ -297,20 +297,10 @@ public class BurnPlanEvaluationApp {
         return supplies;
     }
 
-    private static Weather getWeather(String apiKey, Date date, double latitude, double longitude, boolean isColdFrontExpected) {
+    private static Weather getWeather(Date date, boolean isColdFrontExpected, OpenWeatherConnector connector) {
         Weather weather;
 
-        OpenWeatherConnector connector = new OpenWeatherConnector("forecast", apiKey);
-
-        try {
-            connector.retrieveData("lat=" + latitude + "&lon=" + longitude + "&appid=" + apiKey + "&units=imperial");
-        } catch (IOException ioException) {
-            System.out.println("Unable to retrieve data");
-            System.exit(1);
-        }
-
-        // TODO: another thing to test here: if one of these is null/the API doesn't return something then it should just be "unknown"...
-        Double probabilityOfRain = connector.getProbabilityOfPrecipitation(date);
+        double probabilityOfRain = connector.getProbabilityOfPrecipitation(date);
 
         Calendar calendar = Calendar.getInstance();
         calendar.setTime(date);
@@ -377,108 +367,140 @@ public class BurnPlanEvaluationApp {
     }
 
     public static void main(String[] args) {
-        System.out.println("Welcome to the Burn Plan Evaluation app\n");
+        System.out.println("Welcome to the Burn Plan Evaluation app");
+
+        String apiKey = null;
+        try {
+            apiKey = RestConnection.getApiKey("openweathermap");
+        } catch (IOException ioException) {
+            // If apikeys.json exists, with field "openweathermap" but no API key, then the
+            // program will still attempt to run with a warning, but not be able to get any data
+            // Not sure if there is a fix for this or not.
+            System.out.println("Unable to get API key. Please make sure you have set it up correctly. Program will now exit.");
+            System.exit(1);
+        }
+
+        OpenWeatherConnector connector = null;
 
         Scanner scanner = new Scanner(System.in);
 
-        boolean keepGoing = true;
-        while (keepGoing) {
-            // Get the API key
-            String apiKey = null;
-            try {
-                apiKey = RestConnection.getApiKey("openweathermap");
-            } catch (IOException ioException) {
-                System.out.println("Unable to get API key. Program will now exit.");
-                System.exit(1);
-            }
-            BurnType fireType = getUserFireType(scanner);
+        System.out.print("\nEnter \"New\" to generate a new Burn Plan evaluation, or enter the name of the JSON file (extension included) you would like to test: ");
+        String userBurnPlanEvaluationInput = scanner.nextLine();
+        boolean isValidInput = false;
 
-            if (fireType != null) {
-                System.out.println("You selected: " + fireType);
-            } else {
-                System.out.println("Number is invalid.");
-            }
+        while (!isValidInput) {
+            if (userBurnPlanEvaluationInput.equalsIgnoreCase("New")) {
+                connector = new OpenWeatherConnector("forecast", apiKey);
+                boolean continueGeneratingReports = true;
+                while (continueGeneratingReports) {
+                    BurnType fireType = getUserFireType(scanner);
+
+                    if (fireType != null) {
+                        System.out.println("You selected: " + fireType);
+                    } else {
+                        System.out.println("Number is invalid.");
+                    }
 
 
-            Date burnDate = getUserDate(scanner);
-            Date[] timeFrame = getTimeFrame(getTimeWindow(fireType), burnDate);
-            double latitude = getLocation("Latitude", scanner);
-            double longitude = getLocation("Longitude", scanner);
+                    Date burnDate = getUserDate(scanner);
+                    Date[] timeFrame = getTimeFrame(getTimeWindow(fireType), burnDate);
+                    double latitude = getLocation("Latitude", scanner);
+                    double longitude = getLocation("Longitude", scanner);
 
-            TimeWindow timeWindow = getUserTimeFrame();
-            if (timeWindow != null) {
-                System.out.println("The burn time falls in: " + timeWindow);
-            } else {
-                System.out.println("The burn time is invalid.");
-            }
+                    TimeWindow timeWindow = getUserTimeFrame();
+
+                    if (timeWindow != null) {
+                        System.out.println("The burn time falls in: " + timeWindow);
+                    } else {
+                        System.out.println("The burn time is invalid.");
+                    }
 
             LandType landFuelType = getLandFuelType(scanner);
 
-            Double blacklineWidth = null;
-            if (fireType == BurnType.BLACKLINE) {
-                blacklineWidth = getBlacklineWidth(scanner);
-            }
-            double required = 0.0;
-            if (landFuelType == LandType.LIGHT) {
-                required = 100.0;
-            } else if (landFuelType == LandType.HEAVY) {
-                required = 500.0;
-            }
-
-            if (fireType == BurnType.BLACKLINE && blacklineWidth < required) {
-                do {
-                    System.out.print("Blackline width must be at least ");
-                    if (landFuelType == LandType.LIGHT) {
-                        System.out.println("100 meters in width.");
-                    } else {
-                        System.out.println("500 meters in width.");
+                    Double blacklineWidth = null;
+                    if (fireType == BurnType.BLACKLINE) {
+                        blacklineWidth = getBlacklineWidth(scanner);
                     }
-                    blacklineWidth = getBlacklineWidth(scanner);
-                } while (blacklineWidth < required);
+                    double required = 0.0;
+                    if (landFuelType == LandType.LIGHT) {
+                        required = 100.0;
+                    } else if (landFuelType == LandType.HEAVY) {
+                        required = 500.0;
+                    }
+
+                    if (fireType == BurnType.BLACKLINE && blacklineWidth < required) {
+                        do {
+                            System.out.print("Blackline width must be at least ");
+                            if (landFuelType == LandType.LIGHT) {
+                                System.out.println("100 meters in width.");
+                            } else {
+                                System.out.println("500 meters in width.");
+                            }
+                            blacklineWidth = getBlacklineWidth(scanner);
+                        } while (blacklineWidth < required);
+                    }
+
+                    boolean isBanningBurned = getIsBanningBurned(scanner);
+
+                    double acres = getAcres(scanner);
+                    List<Supply> supplies = getUserSupplies(scanner);
+
+                    boolean isColdFrontExpected = getIsColdFrontExpected(scanner);
+                    try {
+                        connector.retrieveData("lat=" + latitude + "&lon=" + longitude + "&appid=" + apiKey + "&units=imperial");
+                    } catch (IOException ioException) {
+                        System.out.println("Unable to retrieve data");
+                        System.exit(1);
+                    }
+                    Weather weather = getWeather(burnDate, isColdFrontExpected, connector);
+
+                    Date todaysDate = Calendar.getInstance().getTime();
+                    System.out.println("\n--------------------------------------");
+                    System.out.println("Burn plan generated on: " + todaysDate);
+                    System.out.println("Proposed burn date: " + burnDate);
+                    System.out.println("\nBurn Location");
+                    System.out.println("Latitude: " + latitude);
+                    System.out.println("Longitude: " + longitude);
+                    System.out.println("Size of area: " + acres + " acres");
+                    System.out.println("\nLand fuel type: " + landFuelType);
+                    System.out.println("Type of fire: " + fireType);
+                    System.out.println("\nSupplies");
+                    // TODO: For each required supply, indicate whether or not the supply item meets the minimum requirements for the burn.
+                    for (Supply supply : supplies) {
+                        System.out.print(supply.getItemName());
+                        System.out.println(": " + supply.getQuantityOfItem());
+                    }
+                    // TODO: For each item, also include the acceptable range for that value.
+                    System.out.println("\nWeather");
+                    System.out.println("Probability of Rain: " + weather.getProbabilityOfRain() + "%");
+                    System.out.println("Total Rainfall: " + weather.getTotalRainfall() + " millimeters");
+                    System.out.println("Humidity: " + weather.getHumidity() + "%");
+                    System.out.println("Temperature: " + weather.getTemperature() + "°F");
+                    System.out.println("Wind Speed: " + weather.getWindSpeed() + " mph");
+                    System.out.println("Wind Direction: " + weather.getWindDirection());
+                    System.out.println("Cold Front Expected: " + weather.isIsColdFrontPassing());
+                    System.out.println("Probability of Rain on Day Before: " + weather.getProbabilityOfRainDayBefore() + "%");
+
+                    System.out.print("\nEvaluation: ");
+                    System.out.println(BurnPlanEvaluationAlgorithm.evaluate(new BurnPlan(latitude, longitude, burnDate, landFuelType, fireType, todaysDate, blacklineWidth, isBanningBurned, supplies, acres), weather));
+
+                    System.out.println("--------------------------------------");
+
+                    continueGeneratingReports = Validator.validateYesOrNo("\nWould you like to generate another burn plan? (Y/N): ", scanner);
+                }
+                isValidInput = true;
+            } else {
+                try {
+                    connector = new OpenWeatherConnector("forecast");
+                    connector.retrieveData(userBurnPlanEvaluationInput);
+                    // if the line before doesn't throw an error, then
+                    isValidInput = true;
+                } catch (IOException ioException) {
+                    System.out.println("Unable to retrieve data: Did you enter a valid JSON file? (i.e. \"______.json\")");
+                    System.out.print("Please enter \"New\" or a valid JSON filename: ");
+                    userBurnPlanEvaluationInput = scanner.nextLine();
+                }
             }
-
-            boolean isBanningBurned = getIsBanningBurned(scanner);
-
-            double acres = getAcres(scanner);
-            List<Supply> supplies = getUserSupplies(scanner);
-
-            boolean isColdFrontExpected = getIsColdFrontExpected(scanner);
-            Weather weather = getWeather(apiKey, burnDate, latitude, longitude, isColdFrontExpected);
-
-            Date todaysDate = Calendar.getInstance().getTime();
-
-            System.out.println("\n--------------------------------------");
-            System.out.println("Burn plan generated on: " + todaysDate);
-            System.out.println("Proposed burn date: " + burnDate);
-            System.out.println("\nBurn Location");
-            System.out.println("Latitude: " + latitude);
-            System.out.println("Longitude: " + longitude);
-            System.out.println("Size of area: " + acres + " acres");
-            System.out.println("\nLand fuel type: " + landFuelType);
-            System.out.println("Type of fire: " + fireType);
-            System.out.println("\nSupplies");
-            // TODO: For each required supply, indicate whether or not the supply item meets the minimum requirements for the burn.
-            for (Supply supply : supplies) {
-                System.out.print(supply.getItemName());
-                System.out.println(": " + supply.getQuantityOfItem());
-            }
-            // TODO: The weather forecast for the date of the burn, showing each value used by the algorithm. For each item, also include the acceptable range for that value.
-            System.out.println("\nWeather");
-            System.out.println("Probability of rain: " + weather.getProbabilityOfRain() + "%");
-            System.out.println("Total total rainfall: " + weather.getTotalRainfall() + " millimeters");
-            System.out.println("Humidity: " + weather.getHumidity() + "%");
-            System.out.println("Temperature: " + weather.getTemperature() + "°F");
-            System.out.println("Wind Speed: " + weather.getWindSpeed() + " mph");
-            System.out.println("Wind Direction: " + weather.getWindDirection());
-            System.out.println("Cold front expected: " + weather.isIsColdFrontPassing());
-            System.out.println("Probability of rain on day before: " + weather.getProbabilityOfRainDayBefore() + "%");
-
-            System.out.print("\nEvaluation: ");
-            System.out.println(BurnPlanEvaluationAlgorithm.evaluate(new BurnPlan(latitude, longitude, burnDate, landFuelType, fireType, todaysDate, blacklineWidth, isBanningBurned, supplies, acres), weather));
-
-            System.out.println("--------------------------------------");
-
-            keepGoing = Validator.validateYesOrNo("\nWould you like to generate another burn plan? (Y/N): ", scanner);
         }
         scanner.close();
     }
