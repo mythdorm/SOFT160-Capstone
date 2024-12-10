@@ -470,7 +470,7 @@ public class BurnPlanEvaluationApp {
             System.out.println("Total total rainfall: " + weather.getTotalRainfall() + " millimeters");
             System.out.println("Humidity: " + weather.getHumidity() + "%");
             System.out.println("Temperature: " + weather.getTemperature() + "°F");
-            System.out.println("Wind Speed: " + weather.getWindSpeed() + " m/s"); // TODO: The API gives m/s but we need mph?
+            System.out.println("Wind Speed: " + weather.getWindSpeed() + " mph");
             System.out.println("Wind Direction: " + weather.getWindDirection());
             System.out.println("Cold front expected: " + weather.isIsColdFrontPassing());
             System.out.println("Probability of rain on day before: " + weather.getProbabilityOfRainDayBefore() + "%");
