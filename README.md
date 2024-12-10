@@ -14,4 +14,6 @@ Authors:
 * Jayden Nunes
 * Noah Croghan
 
+Assumptions: Our algorithm assumes for all purposes rakes and swatters are the same thing
+
 # TODO
