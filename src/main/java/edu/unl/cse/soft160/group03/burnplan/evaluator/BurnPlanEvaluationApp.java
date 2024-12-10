@@ -415,7 +415,7 @@ public class BurnPlanEvaluationApp {
                         System.out.println("The burn time is invalid.");
                     }
 
-            LandType landFuelType = getLandFuelType(scanner);
+                LandType landFuelType = getLandFuelType(scanner);
 
                     Double blacklineWidth = null;
                     if (fireType == BurnType.BLACKLINE) {
