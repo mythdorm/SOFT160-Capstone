@@ -366,6 +366,14 @@ public class BurnPlanEvaluationApp {
         return windDirection;
     }
 
+    private static String checkSupplyMeetsRequirements(Supply supply) {
+        String result = "Meets requirements"; // changed to "Does not meet requirement" if applicable
+
+
+        return result;
+    }
+
+
     public static void main(String[] args) {
         System.out.println("Welcome to the Burn Plan Evaluation app");
 
@@ -415,7 +423,7 @@ public class BurnPlanEvaluationApp {
                         System.out.println("The burn time is invalid.");
                     }
 
-            LandType landFuelType = getLandFuelType(scanner);
+                    LandType landFuelType = getLandFuelType(scanner);
 
                     Double blacklineWidth = null;
                     if (fireType == BurnType.BLACKLINE) {
@@ -453,8 +461,10 @@ public class BurnPlanEvaluationApp {
                         System.exit(1);
                     }
                     Weather weather = getWeather(burnDate, isColdFrontExpected, connector);
-
                     Date todaysDate = Calendar.getInstance().getTime();
+                    BurnPlan burnPlan = new BurnPlan(latitude, longitude, burnDate, landFuelType, fireType, todaysDate, blacklineWidth, isBanningBurned, supplies, acres);
+                    BurnDetermination determination = BurnPlanEvaluationAlgorithm.evaluate(burnPlan, weather);
+
                     System.out.println("\n--------------------------------------");
                     System.out.println("Burn plan generated on: " + todaysDate);
                     System.out.println("Proposed burn date: " + burnDate);
@@ -467,8 +477,31 @@ public class BurnPlanEvaluationApp {
                     System.out.println("\nSupplies");
                     // TODO: For each required supply, indicate whether or not the supply item meets the minimum requirements for the burn.
                     for (Supply supply : supplies) {
-                        System.out.print(supply.getItemName());
-                        System.out.println(": " + supply.getQuantityOfItem());
+                        EquipmentName supplyName = supply.getItemName();
+                        switch (supplyName) {
+                            case PUMPER:
+                                System.out.print("Pumper");
+                                break;
+                            case FUEL:
+                                System.out.print("Fire-starting fuel");
+                                break;
+                            case DRIP_TORCH:
+                                System.out.print("Drip torches");
+                                break;
+                            case RAKE:
+                                System.out.print("Rakes/swatters");
+                                break;
+                            case BACKPACK_PUMP:
+                                System.out.print("Backpack pumps");
+                                break;
+                            case DOZER:
+                                System.out.print("Dozers");
+                                break;
+                            case OTHER:
+                                System.out.print("Other supplies");
+                                break;
+                        }
+                        System.out.println(": " + supply.getQuantityOfItem() + " (" + checkSupplyMeetsRequirements(supply) + ")");
                     }
                     // TODO: For each item, also include the acceptable range for that value.
                     System.out.println("\nWeather");
@@ -482,7 +515,29 @@ public class BurnPlanEvaluationApp {
                     System.out.println("Probability of Rain on Day Before: " + weather.getProbabilityOfRainDayBefore() + "%");
 
                     System.out.print("\nEvaluation: ");
-                    System.out.println(BurnPlanEvaluationAlgorithm.evaluate(new BurnPlan(latitude, longitude, burnDate, landFuelType, fireType, todaysDate, blacklineWidth, isBanningBurned, supplies, acres), weather));
+                    switch (determination) {
+                        case ACCEPTABLE:
+                            System.out.println("Acceptable\nConditions meet minimum requirements");
+                            break;
+                        case DESIRED:
+                            System.out.println("Desired\nConditions are highly favorable");
+                            break;
+                        case BURNING_PROHIBITED:
+                            System.out.println("Burning is prohibited\nOutdoor banning is burned or there are red flag conditions");
+                            break;
+                        case NOT_RECOMMENDED_TEMPERATURE:
+                            System.out.println("Not Recommended due to temperature\nUnfavorable temperature conditions");
+                            break;
+                        case NOT_RECOMMENDED_WIND:
+                            System.out.println("Not Recommended due to temperature\nUnfavorable wind conditions");
+                            break;
+                        case NOT_RECOMMENDED_OTHER:
+                            System.out.println("Not Recommended for other reason\nConditions or supplies do not meet minimum requirements");
+                            break;
+                        case INDETERMINATE:
+                            System.out.println("Indeterminate\nToo little data to make a determination");
+                            break;
+                    }
 
                     System.out.println("--------------------------------------");
 
