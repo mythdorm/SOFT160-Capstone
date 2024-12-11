@@ -1,0 +1,212 @@
+{
+  "cod": "200",
+  "message": 0,
+  "cnt": 7,
+  "list": [
+    {
+      "dt": 1714550400,
+      "main": {
+        "temp": 295.15,
+        "feels_like": 294.85,
+        "temp_min": 294.15,
+        "temp_max": 296.15,
+        "pressure": 1015,
+        "humidity": 55
+      },
+      "weather": [
+        {
+          "id": 800,
+          "main": "Clear",
+          "description": "clear sky",
+          "icon": "01d"
+        }
+      ],
+      "wind": {
+        "speed": 5.0,
+        "deg": 180
+      },
+      "clouds": {
+        "all": 5
+      },
+      "visibility": 10000,
+      "dt_txt": "2024-04-01 12:00:00"
+    },
+    {
+      "dt": 1714636800,
+      "main": {
+        "temp": 296.15,
+        "feels_like": 295.85,
+        "temp_min": 295.15,
+        "temp_max": 297.15,
+        "pressure": 1015,
+        "humidity": 50
+      },
+      "weather": [
+        {
+          "id": 800,
+          "main": "Clear",
+          "description": "clear sky",
+          "icon": "01d"
+        }
+      ],
+      "wind": {
+        "speed": 6.0,
+        "deg": 190
+      },
+      "clouds": {
+        "all": 5
+      },
+      "visibility": 10000,
+      "pop": 0.0
+    },
+    {
+      "dt": 1714723200,
+      "main": {
+        "temp": 297.15,
+        "feels_like": 296.85,
+        "temp_min": 296.15,
+        "temp_max": 298.15,
+        "pressure": 1014,
+        "humidity": 45
+      },
+      "weather": [
+        {
+          "id": 800,
+          "main": "Clear",
+          "description": "clear sky",
+          "icon": "01d"
+        }
+      ],
+      "wind": {
+        "speed": 7.0,
+        "deg": 200
+      },
+      "clouds": {
+        "all": 10
+      },
+      "visibility": 10000,
+      "pop": 0.0
+    },
+    {
+      "dt": 1714819200,
+      "main": {
+        "temp": 298.15,
+        "feels_like": 297.65,
+        "temp_min": 297.15,
+        "temp_max": 299.15,
+        "pressure": 1013,
+        "humidity": 40
+      },
+      "weather": [
+        {
+          "id": 800,
+          "main": "Clear",
+          "description": "clear sky",
+          "icon": "01d"
+        }
+      ],
+      "wind": {
+        "speed": 8.0,
+        "deg": 210
+      },
+      "clouds": {
+        "all": 10
+      },
+      "visibility": 10000,
+      "pop": 0.0
+    },
+    {
+      "dt": 1714905600,
+      "main": {
+        "temp": 299.15,
+        "feels_like": 298.85,
+        "temp_min": 298.15,
+        "temp_max": 300.15,
+        "pressure": 1012,
+        "humidity": 35
+      },
+      "weather": [
+        {
+          "id": 800,
+          "main": "Clear",
+          "description": "clear sky",
+          "icon": "01d"
+        }
+      ],
+      "wind": {
+        "speed": 9.0,
+        "deg": 220
+      },
+      "clouds": {
+        "all": 15
+      },
+      "visibility": 10000,
+      "pop": 0.0
+    },
+    {
+      "dt": 1714992000,
+      "main": {
+        "temp": 300.15,
+        "feels_like": 299.85,
+        "temp_min": 299.15,
+        "temp_max": 301.15,
+        "pressure": 1011,
+        "humidity": 30
+      },
+      "weather": [
+        {
+          "id": 800,
+          "main": "Clear",
+          "description": "clear sky",
+          "icon": "01d"
+        }
+      ],
+      "wind": {
+        "speed": 10.0,
+        "deg": 230
+      },
+      "clouds": {
+        "all": 20
+      },
+      "visibility": 10000,
+      "pop": 0.0
+    },
+    {
+      "dt": 1715078400,
+      "main": {
+        "temp": 301.15,
+        "feels_like": 300.85,
+        "temp_min": 300.15,
+        "temp_max": 302.15,
+        "pressure": 1010,
+        "humidity": 25
+      },
+      "weather": [
+        {
+          "id": 800,
+          "main": "Clear",
+          "description": "clear sky",
+          "icon": "01d"
+        }
+      ],
+      "wind": {
+        "speed": 11.0,
+        "deg": 240
+      },
+      "clouds": {
+        "all": 25
+      },
+      "visibility": 10000,
+      "pop": 0.0
+    }
+  ],
+  "city": {
+    "name": "Lincoln",
+    "country": "US",
+    "coord": {
+      "lon": -96.6928,
+      "lat": 40.8206
+    },
+    "timezone": -21600
+  }
+}

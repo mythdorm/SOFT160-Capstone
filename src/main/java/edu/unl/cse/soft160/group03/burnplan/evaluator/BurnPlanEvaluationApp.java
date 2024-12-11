@@ -158,10 +158,10 @@ public class BurnPlanEvaluationApp {
         while (!isValidInput) {
             try {
                 System.out.print("Input the start time of your burn (hh:mm AM/PM): ");
-                burnStartTime = LocalTime.parse(scanner.nextLine(), timeFormatter);
+                burnStartTime = LocalTime.parse(scanner.nextLine().toUpperCase(), timeFormatter);
 
                 System.out.print("Input the end time of your burn (hh:mm AM/PM): ");
-                burnEndTime = LocalTime.parse(scanner.nextLine(), timeFormatter);
+                burnEndTime = LocalTime.parse(scanner.nextLine().toUpperCase(), timeFormatter);
 
                 if (burnStartTime.isBefore(LocalTime.of(10, 0))) { // Before 10:00 AM
                     System.out.println("Invalid: Burn start time cannot be before 10:00 AM.");
@@ -347,38 +347,43 @@ public class BurnPlanEvaluationApp {
         return windDirection;
     }
 
-    private static String checkSupplyMeetsRequirements(Supply supply) {
+    private static String checkSupplyMeetsRequirements(Supply checkedSupply, Supply fuel, double landArea) {
         String result = "Meets Requirements";
+        double required;
 
-        switch (supply.getItemName()) {
+        switch (checkedSupply.getItemName()) {
             case FUEL:
-                if (supply.getQuantityOfItem() < 10) {
+                required = landArea / 10;
+                if (checkedSupply.getQuantityOfItem() < required) {
                     result = "Does Not Meet Requirements";
                 }
                 break;
             case DRIP_TORCH:
-                if (supply.getQuantityOfItem() < 5) {
+                required = fuel.getQuantityOfItem() / 10;
+                if (checkedSupply.getQuantityOfItem() < required) {
                     result = "Does Not Meet Requirements";
                 }
                 break;
             case PUMPER:
-                if (supply.getQuantityOfItem() < 2) {
+                required = landArea / 80;
+                if (checkedSupply.getQuantityOfItem() < required) {
                     result = "Does Not Meet Requirements";
                 }
                 break;
             case RAKE:
             case SWATTER:
-                if (supply.getQuantityOfItem() < 4) {
+                required = landArea / 10;
+                if (checkedSupply.getQuantityOfItem() < required) {
                     result = "Does Not Meet Requirements";
                 }
                 break;
             case BACKPACK_PUMP:
-                if (supply.getQuantityOfItem() < 1) {
+                if (checkedSupply.getQuantityOfItem() < 1) {
                     result = "Does Not Meet Requirements";
                 }
                 break;
             case DOZER:
-                if (supply.getQuantityOfItem() != 1) {
+                if (checkedSupply.getQuantityOfItem() != 1) {
                     result = "Does Not Meet Requirements";
                 }
                 break;
@@ -487,7 +492,7 @@ public class BurnPlanEvaluationApp {
                     System.out.print("Other supplies");
                     break;
             }
-            System.out.println(": " + supply.getQuantityOfItem() + " (" + checkSupplyMeetsRequirements(supply) + ")");
+            System.out.println(": " + supply.getQuantityOfItem() + " (" + checkSupplyMeetsRequirements(supply, supplies.get(1), acres) + ")");
         }
         System.out.println("\nWeather");
         System.out.println("Probability of Rain: " + weather.getProbabilityOfRain() + "%");
