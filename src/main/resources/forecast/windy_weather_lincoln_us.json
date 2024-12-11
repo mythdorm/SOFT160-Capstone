@@ -1,0 +1,100 @@
+{
+  "cod": "200",
+  "message": 0,
+  "cnt": 7,
+  "list": [
+    {
+      "dt": 1714560000,
+      "main": {
+        "temp": 295.15,
+        "feels_like": 294.85,
+        "temp_min": 294.15,
+        "temp_max": 296.15,
+        "pressure": 1010,
+        "humidity": 40
+      },
+      "weather": [
+        {
+          "id": 800,
+          "main": "Clear",
+          "description": "clear sky",
+          "icon": "01d"
+        }
+      ],
+      "wind": {
+        "speed": 20.0,
+        "deg": 270
+      },
+      "clouds": {
+        "all": 5
+      },
+      "visibility": 10000,
+      "dt_txt": "2024-05-01 12:00:00"
+    },
+    {
+      "dt": 1714646400,
+      "main": {
+        "temp": 296.15,
+        "feels_like": 295.85,
+        "temp_min": 295.15,
+        "temp_max": 297.15,
+        "pressure": 1010,
+        "humidity": 45
+      },
+      "weather": [
+        {
+          "id": 800,
+          "main": "Clear",
+          "description": "clear sky",
+          "icon": "01d"
+        }
+      ],
+      "wind": {
+        "speed": 22.0,
+        "deg": 250
+      },
+      "clouds": {
+        "all": 10
+      },
+      "visibility": 10000,
+      "pop": 0.0
+    },
+    {
+      "dt": 1714732800,
+      "main": {
+        "temp": 297.15,
+        "feels_like": 296.85,
+        "temp_min": 296.15,
+        "temp_max": 298.15,
+        "pressure": 1009,
+        "humidity": 40
+      },
+      "weather": [
+        {
+          "id": 800,
+          "main": "Clear",
+          "description": "clear sky",
+          "icon": "01d"
+        }
+      ],
+      "wind": {
+        "speed": 23.0,
+        "deg": 260
+      },
+      "clouds": {
+        "all": 15
+      },
+      "visibility": 10000,
+      "pop": 0.0
+    }
+  ],
+  "city": {
+    "name": "Lincoln",
+    "country": "US",
+    "coord": {
+      "lon": -96.6928,
+      "lat": 40.8206
+    },
+    "timezone": -21600
+  }
+}

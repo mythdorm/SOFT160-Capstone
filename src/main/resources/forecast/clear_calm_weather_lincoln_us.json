@@ -1,0 +1,30 @@
+{
+  "cod": "200",
+  "message": 0,
+  "cnt": 7,
+  "list": [
+    {
+      "dt": 1638468000,
+      "main": {
+        "temp": 295.15,
+        "feels_like": 294.85,
+        "temp_min": 294.15,
+        "temp_max": 296.15,
+        "pressure": 1015,
+        "humidity": 55
+      },
+      "weather": [
+        {
+          "id": 800,
+          "main": "Clear",
+          "description": "clear sky",
+          "icon": "01d"
+        }
+      ],
+      "wind": {
+        "speed": 5.0,
+        "deg": 180
+      },
+      "clouds": {
+        "all": 5
+
