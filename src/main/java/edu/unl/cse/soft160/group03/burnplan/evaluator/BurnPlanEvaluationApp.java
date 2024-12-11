@@ -27,6 +27,7 @@ public class BurnPlanEvaluationApp {
                     System.out.println("Invalid input. Please enter LIGHT or HEAVY.");
                     return null;
             }
+            // TODO: Get rid of this catch-all
         } catch (Exception e) {
             System.out.println("Invalid input. Please enter a valid input.");
             return null;
@@ -255,6 +256,7 @@ public class BurnPlanEvaluationApp {
                     System.out.println("Invalid input. Please enter 1, 2, or 3.");
                     return getUserFireType(scanner);
             }
+            // TODO: Get rid of this catch-all
         } catch (Exception e) {
             System.out.println("Invalid input. Please enter a valid number.");
             return getUserFireType(scanner);
@@ -408,6 +410,63 @@ public class BurnPlanEvaluationApp {
         return result;
     }
 
+    private static String getAcceptableWeatherRange(BurnType burnType, WeatherParameter weatherParameter) {
+        String result = "";
+
+        switch (burnType) {
+            case BACKFIRE:
+                switch (weatherParameter) {
+                    case TEMPERATURE:
+                        result = "maximum recommended 80°F";
+                        break;
+                    case WIND_SPEED:
+                        result = "maximum recommended 20 mph";
+                        break;
+                    case HUMIDITY:
+                        result = "minimum recommended 20%";
+                        break;
+                    case WIND_DIRECTION:
+                        result = "Any wind direction";
+                        break;
+                }
+                break;
+            case BLACKLINE:
+                switch (weatherParameter) {
+                    case TEMPERATURE:
+                        result = "40-60°F desired, 35-65°F accepted";
+                        break;
+                    case WIND_SPEED:
+                        result = "0-8 mph desired, 0-10 mph accepted";
+                        break;
+                    case HUMIDITY:
+                        result = "40-60% desired, 30-65% accepted";
+                        break;
+                    case WIND_DIRECTION:
+                        result = "Any wind direction";
+                        break;
+                }
+                break;
+            case HEADFIRE:
+                switch (weatherParameter) {
+                    case TEMPERATURE:
+                        result = "70-80°F desired, 60-85°F accepted";
+                        break;
+                    case WIND_SPEED:
+                        result = "8-15 mph desired, 5-20 mph accepted";
+                        break;
+                    case HUMIDITY:
+                        result = "25-40% desired, 20-45% accepted";
+                        break;
+                    case WIND_DIRECTION:
+                        result = "Southwest desired, from South to West accepted";
+                        break;
+                }
+                break;
+        }
+
+        return result;
+    }
+
 
     public static void main(String[] args) {
         System.out.println("Welcome to the Burn Plan Evaluation app");
@@ -510,7 +569,6 @@ public class BurnPlanEvaluationApp {
                     System.out.println("\nLand fuel type: " + landFuelType);
                     System.out.println("Type of fire: " + fireType);
                     System.out.println("\nSupplies");
-                    // TODO: For each required supply, indicate whether or not the supply item meets the minimum requirements for the burn.
                     for (Supply supply : supplies) {
                         EquipmentName supplyName = supply.getItemName();
                         switch (supplyName) {
@@ -538,14 +596,13 @@ public class BurnPlanEvaluationApp {
                         }
                         System.out.println(": " + supply.getQuantityOfItem() + " (" + checkSupplyMeetsRequirements(supply) + ")");
                     }
-                    // TODO: For each item, also include the acceptable range for that value.
                     System.out.println("\nWeather");
                     System.out.println("Probability of Rain: " + weather.getProbabilityOfRain() + "%");
                     System.out.println("Total Rainfall: " + weather.getTotalRainfall() + " millimeters");
-                    System.out.println("Humidity: " + weather.getHumidity() + "%");
-                    System.out.println("Temperature: " + weather.getTemperature() + "°F");
-                    System.out.println("Wind Speed: " + weather.getWindSpeed() + " mph");
-                    System.out.println("Wind Direction: " + weather.getWindDirection());
+                    System.out.println("Humidity: " + weather.getHumidity() + "% (" + getAcceptableWeatherRange(fireType, WeatherParameter.HUMIDITY) + ")");
+                    System.out.println("Temperature: " + weather.getTemperature() + "°F (" + getAcceptableWeatherRange(fireType, WeatherParameter.TEMPERATURE) + ")");
+                    System.out.println("Wind Speed: " + weather.getWindSpeed() + " mph (" + getAcceptableWeatherRange(fireType, WeatherParameter.WIND_SPEED) + ")");
+                    System.out.println("Wind Direction: " + weather.getWindDirection() + " (" + getAcceptableWeatherRange(fireType, WeatherParameter.WIND_DIRECTION) + ")");
                     System.out.println("Cold Front Expected: " + weather.isIsColdFrontPassing());
                     System.out.println("Probability of Rain on Day Before: " + weather.getProbabilityOfRainDayBefore() + "%");
 
@@ -585,6 +642,7 @@ public class BurnPlanEvaluationApp {
                     connector.retrieveData(userBurnPlanEvaluationInput);
                     // if the line before doesn't throw an error, then
                     isValidInput = true;
+                    // TODO: Output the the data gathered from the JSON file
                 } catch (IOException ioException) {
                     System.out.println("Unable to retrieve data: Did you enter a valid JSON file? (i.e. \"______.json\")");
                     System.out.print("Please enter \"New\" or a valid JSON filename: ");
