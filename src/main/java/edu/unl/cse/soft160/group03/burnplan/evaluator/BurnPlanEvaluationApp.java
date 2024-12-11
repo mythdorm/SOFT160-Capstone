@@ -11,9 +11,9 @@ import java.util.*;
 
 public class BurnPlanEvaluationApp {
     private static LandType getLandFuelType(Scanner scanner) {
-        System.out.println("Select the land fuel type: ");
         System.out.println("LIGHT - Grasses and shrubs");
         System.out.println("HEAVY - Limbs and tree trunks");
+        System.out.print("Select the land fuel type: ");
 
         // refactor this to use Validator.validateIsOneOf -> which is the same as validYesorNo but with different params
         try {
@@ -170,10 +170,10 @@ public class BurnPlanEvaluationApp {
 
         while (!isValidInput) {
             try {
-                System.out.println("Input the start time of your burn (hh:mm AM/PM): ");
+                System.out.print("Input the start time of your burn (hh:mm AM/PM): ");
                 burnStartTime = LocalTime.parse(scanner.nextLine(), timeFormatter);
 
-                System.out.println("Input the end time of your burn (hh:mm AM/PM): ");
+                System.out.print("Input the end time of your burn (hh:mm AM/PM): ");
                 burnEndTime = LocalTime.parse(scanner.nextLine(), timeFormatter);
 
                 if (burnStartTime.isBefore(LocalTime.of(10, 0))) { // Before 10:00 AM
@@ -237,10 +237,10 @@ public class BurnPlanEvaluationApp {
     }
 
     private static BurnType getUserFireType(Scanner scanner) {
-        System.out.println("Select the type of fire by entering a number: ");
         System.out.println("1 - HEADFIRE");
         System.out.println("2 - BACKFIRE");
         System.out.println("3 - BLACKLINE");
+        System.out.print("Select the type of fire by entering a number: ");
         String input = scanner.next();
         try {
             int choice = Integer.parseInt(input);
@@ -552,25 +552,25 @@ public class BurnPlanEvaluationApp {
                     System.out.print("\nEvaluation: ");
                     switch (determination) {
                         case ACCEPTABLE:
-                            System.out.println("Acceptable\nConditions meet minimum requirements");
+                            System.out.println("Acceptable\n(Conditions meet minimum requirements)");
                             break;
                         case DESIRED:
-                            System.out.println("Desired\nConditions are highly favorable");
+                            System.out.println("Desired\n(Conditions are highly favorable)");
                             break;
                         case BURNING_PROHIBITED:
-                            System.out.println("Burning is prohibited\nOutdoor banning is burned or there are red flag conditions");
+                            System.out.println("Burning is prohibited\n(Outdoor banning is burned or there are red flag conditions)");
                             break;
                         case NOT_RECOMMENDED_TEMPERATURE:
-                            System.out.println("Not Recommended due to temperature\nUnfavorable temperature conditions");
+                            System.out.println("Not Recommended due to temperature\n(Unfavorable temperature conditions)");
                             break;
                         case NOT_RECOMMENDED_WIND:
-                            System.out.println("Not Recommended due to temperature\nUnfavorable wind conditions");
+                            System.out.println("Not Recommended due to temperature\n(Unfavorable wind conditions)");
                             break;
                         case NOT_RECOMMENDED_OTHER:
-                            System.out.println("Not Recommended for other reason\nConditions or supplies do not meet minimum requirements");
+                            System.out.println("Not Recommended for other reason\n(Conditions or supplies do not meet minimum requirements)");
                             break;
                         case INDETERMINATE:
-                            System.out.println("Indeterminate\nToo little data to make a determination");
+                            System.out.println("Indeterminate\n(Too little data to make a determination)");
                             break;
                     }
 
