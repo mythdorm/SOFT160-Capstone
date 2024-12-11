@@ -71,7 +71,29 @@ public class Validator {
                 if (number >= minimumValue && number <= maximumValue) {
                     isValidInput = true;
                 } else {
-                    System.out.println("Invalid input: " + inputName + " must be between " + minimumValue + " and " + maximumValue);
+                    System.out.println("Invalid input: " + inputName + " must be between " + minimumValue + " and " + maximumValue + " (inclusive)");
+                }
+            } catch (NumberFormatException numberFormatException) {
+                System.out.println("Invalid input: Please enter a valid number.");
+            }
+        }
+
+        return number;
+    }
+
+    public static int validateIntegerInBetweenRange(String prompt, String inputName, Scanner scanner, int minimumValue, int maximumValue) {
+        int number = 0;
+        boolean isValidInput = false;
+        while (!isValidInput) {
+            System.out.print(prompt);
+            String input = scanner.next();
+
+            try {
+                number = Integer.parseInt(input);
+                if (number >= minimumValue && number <= maximumValue) {
+                    isValidInput = true;
+                } else {
+                    System.out.println("Invalid input: " + inputName + " must be between " + minimumValue + " and " + maximumValue + " (inclusive)");
                 }
             } catch (NumberFormatException numberFormatException) {
                 System.out.println("Invalid input: Please enter a valid number.");

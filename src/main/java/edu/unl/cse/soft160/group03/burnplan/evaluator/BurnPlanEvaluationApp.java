@@ -11,26 +11,13 @@ import java.util.*;
 
 public class BurnPlanEvaluationApp {
     private static LandType getLandFuelType(Scanner scanner) {
-        System.out.println("Select the land fuel type: ");
-        System.out.println("LIGHT - Grasses and shrubs");
-        System.out.println("HEAVY - Limbs and tree trunks");
-
-        // refactor this to use Validator.validateIsOneOf -> which is the same as validYesorNo but with different params
-        try {
-            String landChoice = scanner.next();
-            switch (landChoice.toUpperCase()) {
-                case "LIGHT":
-                    return LandType.LIGHT;
-                case "HEAVY":
-                    return LandType.HEAVY;
-                default:
-                    System.out.println("Invalid input. Please enter LIGHT or HEAVY.");
-                    return null;
-            }
-        } catch (Exception e) {
-            System.out.println("Invalid input. Please enter a valid input.");
-            return null;
+        System.out.println("1 - LIGHT (Grasses and shrubs)");
+        System.out.println("2 - HEAVY (Limbs and tree trunks)");
+        int choice = Validator.validateIntegerInBetweenRange("Select the land fuel type by entering a number: ", "Land fuel type", scanner, 1, 2);
+        if (choice == 1) {
+            return LandType.LIGHT;
         }
+        return LandType.HEAVY;
     }
 
     /*
@@ -170,10 +157,10 @@ public class BurnPlanEvaluationApp {
 
         while (!isValidInput) {
             try {
-                System.out.println("Input the start time of your burn (hh:mm AM/PM): ");
+                System.out.print("Input the start time of your burn (hh:mm AM/PM): ");
                 burnStartTime = LocalTime.parse(scanner.nextLine(), timeFormatter);
 
-                System.out.println("Input the end time of your burn (hh:mm AM/PM): ");
+                System.out.print("Input the end time of your burn (hh:mm AM/PM): ");
                 burnEndTime = LocalTime.parse(scanner.nextLine(), timeFormatter);
 
                 if (burnStartTime.isBefore(LocalTime.of(10, 0))) { // Before 10:00 AM
@@ -236,28 +223,22 @@ public class BurnPlanEvaluationApp {
         return Validator.validatePositiveNumber("Enter the number of acres to be burned: ", "Acres", scanner);
     }
 
-    private static BurnType getUserFireType(Scanner scanner) {
-        System.out.println("Select the type of fire by entering a number: ");
+    private static BurnType getBurnType(Scanner scanner) {
         System.out.println("1 - HEADFIRE");
         System.out.println("2 - BACKFIRE");
         System.out.println("3 - BLACKLINE");
-        String input = scanner.next();
-        try {
-            int choice = Integer.parseInt(input);
-            switch (choice) {
-                case 1:
-                    return BurnType.HEADFIRE;
-                case 2:
-                    return BurnType.BACKFIRE;
-                case 3:
-                    return BurnType.BLACKLINE;
-                default:
-                    System.out.println("Invalid input. Please enter 1, 2, or 3.");
-                    return getUserFireType(scanner);
-            }
-        } catch (Exception e) {
-            System.out.println("Invalid input. Please enter a valid number.");
-            return getUserFireType(scanner);
+        int choice = Validator.validateIntegerInBetweenRange("Select the type of prescribed burn by entering a number: ", "Burn type", scanner, 1, 3);
+        System.out.print("You selected: ");
+        switch (choice) {
+            case 1:
+                System.out.println("HEADFIRE");
+                return BurnType.HEADFIRE;
+            case 2:
+                System.out.println("BACKFIRE");
+                return BurnType.BACKFIRE;
+            default:
+                System.out.println("BLACKLINE");
+                return BurnType.BLACKLINE;
         }
     }
 
@@ -321,11 +302,11 @@ public class BurnPlanEvaluationApp {
         double totalRainfall = 0.0;
         for (Date timestamp : timestamps) {
             if (timestamp.after(startOfBurnDay) && timestamp.before(endOfBurnDay)) {
-                totalRainfall += connector.getThreeHourSnowfall(timestamp);
+                totalRainfall += connector.getThreeHourRainfall(timestamp);
             }
         }
 
-        double humidity = (double) connector.getHumidity(date);
+        double humidity = connector.getHumidity(date);
 
         double temperature = connector.getTemperature(date);
 
@@ -339,7 +320,7 @@ public class BurnPlanEvaluationApp {
         Date dayBeforeDate = calendar.getTime();
         double probabilityOfRainDayBefore = connector.getProbabilityOfPrecipitation(dayBeforeDate);
 
-        weather = new Weather(probabilityOfRain, totalRainfall, humidity, temperature, windSpeed, windDirection, isColdFrontExpected, probabilityOfRainDayBefore);
+        weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity, windSpeed, windDirection, isColdFrontExpected, probabilityOfRainDayBefore);
 
         return weather;
     }
@@ -367,10 +348,183 @@ public class BurnPlanEvaluationApp {
     }
 
     private static String checkSupplyMeetsRequirements(Supply supply) {
-        String result = "Meets requirements"; // changed to "Does not meet requirement" if applicable
+        String result = "Meets Requirements";
 
+        switch (supply.getItemName()) {
+            case FUEL:
+                if (supply.getQuantityOfItem() < 10) {
+                    result = "Does Not Meet Requirements";
+                }
+                break;
+            case DRIP_TORCH:
+                if (supply.getQuantityOfItem() < 5) {
+                    result = "Does Not Meet Requirements";
+                }
+                break;
+            case PUMPER:
+                if (supply.getQuantityOfItem() < 2) {
+                    result = "Does Not Meet Requirements";
+                }
+                break;
+            case RAKE:
+            case SWATTER:
+                if (supply.getQuantityOfItem() < 4) {
+                    result = "Does Not Meet Requirements";
+                }
+                break;
+            case BACKPACK_PUMP:
+                if (supply.getQuantityOfItem() < 1) {
+                    result = "Does Not Meet Requirements";
+                }
+                break;
+            case DOZER:
+                if (supply.getQuantityOfItem() != 1) {
+                    result = "Does Not Meet Requirements";
+                }
+                break;
+            case OTHER:
+                result = "Has no effect on requirements";
+                break;
+            default:
+                result = "Does Not Meet Requirements";
+        }
 
         return result;
+    }
+
+    private static String getAcceptableWeatherRange(BurnType burnType, WeatherParameter weatherParameter) {
+        String result = "";
+
+        switch (burnType) {
+            case BACKFIRE:
+                switch (weatherParameter) {
+                    case TEMPERATURE:
+                        result = "maximum recommended 80°F";
+                        break;
+                    case WIND_SPEED:
+                        result = "maximum recommended 20 mph";
+                        break;
+                    case HUMIDITY:
+                        result = "minimum recommended 20%";
+                        break;
+                    case WIND_DIRECTION:
+                        result = "Any wind direction";
+                        break;
+                }
+                break;
+            case BLACKLINE:
+                switch (weatherParameter) {
+                    case TEMPERATURE:
+                        result = "40-60°F desired, 35-65°F accepted";
+                        break;
+                    case WIND_SPEED:
+                        result = "0-8 mph desired, 0-10 mph accepted";
+                        break;
+                    case HUMIDITY:
+                        result = "40-60% desired, 30-65% accepted";
+                        break;
+                    case WIND_DIRECTION:
+                        result = "Any wind direction";
+                        break;
+                }
+                break;
+            case HEADFIRE:
+                switch (weatherParameter) {
+                    case TEMPERATURE:
+                        result = "70-80°F desired, 60-85°F accepted";
+                        break;
+                    case WIND_SPEED:
+                        result = "8-15 mph desired, 5-20 mph accepted";
+                        break;
+                    case HUMIDITY:
+                        result = "25-40% desired, 20-45% accepted";
+                        break;
+                    case WIND_DIRECTION:
+                        result = "Southwest desired, from South to West accepted";
+                        break;
+                }
+                break;
+        }
+
+        return result;
+    }
+
+
+    private static void outputResults(String userBurnPlanEvaluationInput, Date todaysDate, Date burnDate, BurnPlan burnPlan, double acres, LandType landFuelType, BurnType burnType, List<Supply> supplies, Weather weather, BurnDetermination determination) {
+        System.out.println("\n--------------------------------------");
+        System.out.println("BURN PLAN REPORT FOR \"" + userBurnPlanEvaluationInput + "\"");
+        System.out.println("Burn plan generated on: " + todaysDate);
+        System.out.println("Proposed burn date: " + burnDate);
+        System.out.println("\nBurn Location");
+        System.out.println("Latitude: " + burnPlan.getLatitude());
+        System.out.println("Longitude: " + burnPlan.getLongitude());
+        System.out.println("Size of area: " + acres + " acres");
+        System.out.println("\nLand fuel type: " + landFuelType);
+        System.out.println("Type of burn: " + burnType);
+        System.out.println("\nSupplies");
+        for (Supply supply : supplies) {
+            EquipmentName supplyName = supply.getItemName();
+            switch (supplyName) {
+                case PUMPER:
+                    System.out.print("Pumper");
+                    break;
+                case FUEL:
+                    System.out.print("Fire-starting fuel");
+                    break;
+                case DRIP_TORCH:
+                    System.out.print("Drip torches");
+                    break;
+                case RAKE:
+                    System.out.print("Rakes/swatters");
+                    break;
+                case BACKPACK_PUMP:
+                    System.out.print("Backpack pumps");
+                    break;
+                case DOZER:
+                    System.out.print("Dozers");
+                    break;
+                case OTHER:
+                    System.out.print("Other supplies");
+                    break;
+            }
+            System.out.println(": " + supply.getQuantityOfItem() + " (" + checkSupplyMeetsRequirements(supply) + ")");
+        }
+        System.out.println("\nWeather");
+        System.out.println("Probability of Rain: " + weather.getProbabilityOfRain() + "%");
+        System.out.println("Total Rainfall: " + weather.getTotalRainfall() + " millimeters");
+        System.out.println("Humidity: " + weather.getHumidity() + "% (" + getAcceptableWeatherRange(burnType, WeatherParameter.HUMIDITY) + ")");
+        System.out.println("Temperature: " + weather.getTemperature() + "°F (" + getAcceptableWeatherRange(burnType, WeatherParameter.TEMPERATURE) + ")");
+        System.out.println("Wind Speed: " + weather.getWindSpeed() + " mph (" + getAcceptableWeatherRange(burnType, WeatherParameter.WIND_SPEED) + ")");
+        System.out.println("Wind Direction: " + weather.getWindDirection() + " (" + getAcceptableWeatherRange(burnType, WeatherParameter.WIND_DIRECTION) + ")");
+        System.out.println("Cold Front Expected: " + weather.isIsColdFrontPassing());
+        System.out.println("Probability of Rain on Day Before: " + weather.getProbabilityOfRainDayBefore() + "%");
+
+        System.out.print("\nEvaluation: ");
+        switch (determination) {
+            case ACCEPTABLE:
+                System.out.println("Acceptable\n(Conditions meet minimum requirements)");
+                break;
+            case DESIRED:
+                System.out.println("Desired\n(Conditions are highly favorable)");
+                break;
+            case BURNING_PROHIBITED:
+                System.out.println("Burning is prohibited\n(Outdoor banning is burned or there are red flag conditions)");
+                break;
+            case NOT_RECOMMENDED_TEMPERATURE:
+                System.out.println("Not Recommended due to temperature\n(Unfavorable temperature conditions)");
+                break;
+            case NOT_RECOMMENDED_WIND:
+                System.out.println("Not Recommended due to temperature\n(Unfavorable wind conditions)");
+                break;
+            case NOT_RECOMMENDED_OTHER:
+                System.out.println("Not Recommended for other reason\n(Conditions or supplies do not meet minimum requirements)");
+                break;
+            case INDETERMINATE:
+                System.out.println("Indeterminate\n(Too little data to make a determination)");
+                break;
+        }
+
+        System.out.println("--------------------------------------");
     }
 
 
@@ -392,7 +546,7 @@ public class BurnPlanEvaluationApp {
 
         Scanner scanner = new Scanner(System.in);
 
-        System.out.print("\nEnter \"New\" to generate a new Burn Plan evaluation, or enter the name of the JSON file (extension included) you would like to test: ");
+        System.out.print("\nEnter \"New\" to generate a new Burn Plan evaluation using real weather forecast data, or enter the name of the JSON file (extension included) you would like to test: ");
         String userBurnPlanEvaluationInput = scanner.nextLine();
         boolean isValidInput = false;
 
@@ -400,18 +554,12 @@ public class BurnPlanEvaluationApp {
             if (userBurnPlanEvaluationInput.equalsIgnoreCase("New")) {
                 connector = new OpenWeatherConnector("forecast", apiKey);
                 boolean continueGeneratingReports = true;
+                int reportCount = 1;
                 while (continueGeneratingReports) {
-                    BurnType fireType = getUserFireType(scanner);
-
-                    if (fireType != null) {
-                        System.out.println("You selected: " + fireType);
-                    } else {
-                        System.out.println("Number is invalid.");
-                    }
-
+                    BurnType burnType = getBurnType(scanner);
 
                     Date burnDate = getUserDate(scanner);
-                    Date[] timeFrame = getTimeFrame(getTimeWindow(fireType), burnDate);
+                    Date[] timeFrame = getTimeFrame(getTimeWindow(burnType), burnDate);
                     double latitude = getLocation("Latitude", scanner);
                     double longitude = getLocation("Longitude", scanner);
 
@@ -426,7 +574,7 @@ public class BurnPlanEvaluationApp {
                     LandType landFuelType = getLandFuelType(scanner);
 
                     Double blacklineWidth = null;
-                    if (fireType == BurnType.BLACKLINE) {
+                    if (burnType == BurnType.BLACKLINE) {
                         blacklineWidth = getBlacklineWidth(scanner);
                     }
                     double required = 0.0;
@@ -436,7 +584,7 @@ public class BurnPlanEvaluationApp {
                         required = 500.0;
                     }
 
-                    if (fireType == BurnType.BLACKLINE && blacklineWidth < required) {
+                    if (burnType == BurnType.BLACKLINE && blacklineWidth < required) {
                         do {
                             System.out.print("Blackline width must be at least ");
                             if (landFuelType == LandType.LIGHT) {
@@ -462,86 +610,13 @@ public class BurnPlanEvaluationApp {
                     }
                     Weather weather = getWeather(burnDate, isColdFrontExpected, connector);
                     Date todaysDate = Calendar.getInstance().getTime();
-                    BurnPlan burnPlan = new BurnPlan(latitude, longitude, burnDate, landFuelType, fireType, todaysDate, blacklineWidth, isBanningBurned, supplies, acres);
+                    BurnPlan burnPlan = new BurnPlan(latitude, longitude, burnDate, landFuelType, burnType, todaysDate, blacklineWidth, isBanningBurned, supplies, acres);
                     BurnDetermination determination = BurnPlanEvaluationAlgorithm.evaluate(burnPlan, weather);
 
-                    System.out.println("\n--------------------------------------");
-                    System.out.println("Burn plan generated on: " + todaysDate);
-                    System.out.println("Proposed burn date: " + burnDate);
-                    System.out.println("\nBurn Location");
-                    System.out.println("Latitude: " + latitude);
-                    System.out.println("Longitude: " + longitude);
-                    System.out.println("Size of area: " + acres + " acres");
-                    System.out.println("\nLand fuel type: " + landFuelType);
-                    System.out.println("Type of fire: " + fireType);
-                    System.out.println("\nSupplies");
-                    // TODO: For each required supply, indicate whether or not the supply item meets the minimum requirements for the burn.
-                    for (Supply supply : supplies) {
-                        EquipmentName supplyName = supply.getItemName();
-                        switch (supplyName) {
-                            case PUMPER:
-                                System.out.print("Pumper");
-                                break;
-                            case FUEL:
-                                System.out.print("Fire-starting fuel");
-                                break;
-                            case DRIP_TORCH:
-                                System.out.print("Drip torches");
-                                break;
-                            case RAKE:
-                                System.out.print("Rakes/swatters");
-                                break;
-                            case BACKPACK_PUMP:
-                                System.out.print("Backpack pumps");
-                                break;
-                            case DOZER:
-                                System.out.print("Dozers");
-                                break;
-                            case OTHER:
-                                System.out.print("Other supplies");
-                                break;
-                        }
-                        System.out.println(": " + supply.getQuantityOfItem() + " (" + checkSupplyMeetsRequirements(supply) + ")");
-                    }
-                    // TODO: For each item, also include the acceptable range for that value.
-                    System.out.println("\nWeather");
-                    System.out.println("Probability of Rain: " + weather.getProbabilityOfRain() + "%");
-                    System.out.println("Total Rainfall: " + weather.getTotalRainfall() + " millimeters");
-                    System.out.println("Humidity: " + weather.getHumidity() + "%");
-                    System.out.println("Temperature: " + weather.getTemperature() + "°F");
-                    System.out.println("Wind Speed: " + weather.getWindSpeed() + " mph");
-                    System.out.println("Wind Direction: " + weather.getWindDirection());
-                    System.out.println("Cold Front Expected: " + weather.isIsColdFrontPassing());
-                    System.out.println("Probability of Rain on Day Before: " + weather.getProbabilityOfRainDayBefore() + "%");
-
-                    System.out.print("\nEvaluation: ");
-                    switch (determination) {
-                        case ACCEPTABLE:
-                            System.out.println("Acceptable\nConditions meet minimum requirements");
-                            break;
-                        case DESIRED:
-                            System.out.println("Desired\nConditions are highly favorable");
-                            break;
-                        case BURNING_PROHIBITED:
-                            System.out.println("Burning is prohibited\nOutdoor banning is burned or there are red flag conditions");
-                            break;
-                        case NOT_RECOMMENDED_TEMPERATURE:
-                            System.out.println("Not Recommended due to temperature\nUnfavorable temperature conditions");
-                            break;
-                        case NOT_RECOMMENDED_WIND:
-                            System.out.println("Not Recommended due to temperature\nUnfavorable wind conditions");
-                            break;
-                        case NOT_RECOMMENDED_OTHER:
-                            System.out.println("Not Recommended for other reason\nConditions or supplies do not meet minimum requirements");
-                            break;
-                        case INDETERMINATE:
-                            System.out.println("Indeterminate\nToo little data to make a determination");
-                            break;
-                    }
-
-                    System.out.println("--------------------------------------");
+                    outputResults(userBurnPlanEvaluationInput, todaysDate, burnDate, burnPlan, acres, landFuelType, burnType, supplies, weather, determination);
 
                     continueGeneratingReports = Validator.validateYesOrNo("\nWould you like to generate another burn plan? (Y/N): ", scanner);
+                    reportCount++;
                 }
                 isValidInput = true;
             } else {
@@ -550,8 +625,53 @@ public class BurnPlanEvaluationApp {
                     connector.retrieveData(userBurnPlanEvaluationInput);
                     // if the line before doesn't throw an error, then
                     isValidInput = true;
+
+                    // Still get data from the user that isn't provided by the API
+                    BurnType burnType = getBurnType(scanner);
+                    LandType landFuelType = getLandFuelType(scanner);
+
+                    Double blacklineWidth = null;
+                    if (burnType == BurnType.BLACKLINE) {
+                        blacklineWidth = getBlacklineWidth(scanner);
+                    }
+                    double required = 0.0;
+                    if (landFuelType == LandType.LIGHT) {
+                        required = 100.0;
+                    } else if (landFuelType == LandType.HEAVY) {
+                        required = 500.0;
+                    }
+
+                    if (burnType == BurnType.BLACKLINE && blacklineWidth < required) {
+                        do {
+                            System.out.print("Blackline width must be at least ");
+                            if (landFuelType == LandType.LIGHT) {
+                                System.out.println("100 meters in width.");
+                            } else {
+                                System.out.println("500 meters in width.");
+                            }
+                            blacklineWidth = getBlacklineWidth(scanner);
+                        } while (blacklineWidth < required);
+                    }
+
+                    boolean isBanningBurned = getIsBanningBurned(scanner);
+
+                    double acres = getAcres(scanner);
+                    List<Supply> supplies = getUserSupplies(scanner);
+
+                    boolean isColdFrontExpected = getIsColdFrontExpected(scanner);
+
+                    double latitude = connector.getLatitude();
+                    double longitude = connector.getLongitude();
+                    Date burnDate = connector.getTimestamp();
+                    Weather weather = getWeather(burnDate, isColdFrontExpected, connector);
+                    Date todaysDate = Calendar.getInstance().getTime();
+                    BurnPlan burnPlan = new BurnPlan(latitude, longitude, burnDate, landFuelType, burnType, todaysDate, blacklineWidth, isBanningBurned, supplies, acres);
+                    BurnDetermination determination = BurnPlanEvaluationAlgorithm.evaluate(burnPlan, weather);
+
+                    outputResults(userBurnPlanEvaluationInput, todaysDate, burnDate, burnPlan, acres, landFuelType, burnType, supplies, weather, determination);
+
                 } catch (IOException ioException) {
-                    System.out.println("Unable to retrieve data: Did you enter a valid JSON file? (i.e. \"______.json\")");
+                    System.out.println("Unable to retrieve data. Did you enter a valid JSON file? (i.e. \"______.json\")");
                     System.out.print("Please enter \"New\" or a valid JSON filename: ");
                     userBurnPlanEvaluationInput = scanner.nextLine();
                 }
