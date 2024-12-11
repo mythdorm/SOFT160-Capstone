@@ -16,4 +16,3 @@
 1. Run the program in the IDE or from terminal.
 
 - **Expected Output**: `Unable to get API key. Please make sure you have set it up correctly. Program will now exit.`
-- 
