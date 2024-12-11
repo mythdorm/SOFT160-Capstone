@@ -323,7 +323,7 @@ public class BurnPlanEvaluationApp {
         double totalRainfall = 0.0;
         for (Date timestamp : timestamps) {
             if (timestamp.after(startOfBurnDay) && timestamp.before(endOfBurnDay)) {
-                totalRainfall += connector.getThreeHourSnowfall(timestamp);
+                totalRainfall += connector.getThreeHourRainfall(timestamp);
             }
         }
 
