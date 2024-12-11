@@ -158,10 +158,10 @@ public class BurnPlanEvaluationApp {
         while (!isValidInput) {
             try {
                 System.out.print("Input the start time of your burn (hh:mm AM/PM): ");
-                burnStartTime = LocalTime.parse(scanner.nextLine(), timeFormatter);
+                burnStartTime = LocalTime.parse(scanner.nextLine().toUpperCase(), timeFormatter);
 
                 System.out.print("Input the end time of your burn (hh:mm AM/PM): ");
-                burnEndTime = LocalTime.parse(scanner.nextLine(), timeFormatter);
+                burnEndTime = LocalTime.parse(scanner.nextLine().toUpperCase(), timeFormatter);
 
                 if (burnStartTime.isBefore(LocalTime.of(10, 0))) { // Before 10:00 AM
                     System.out.println("Invalid: Burn start time cannot be before 10:00 AM.");
