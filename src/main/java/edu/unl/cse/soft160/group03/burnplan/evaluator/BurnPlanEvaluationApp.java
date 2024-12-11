@@ -327,7 +327,7 @@ public class BurnPlanEvaluationApp {
             }
         }
 
-        double humidity = (double) connector.getHumidity(date);
+        double humidity = Math.abs(connector.getHumidity(date));
 
         double temperature = connector.getTemperature(date);
 
@@ -402,6 +402,9 @@ public class BurnPlanEvaluationApp {
                 if (supply.getQuantityOfItem() != 1) {
                     result = "Does Not Meet Requirements";
                 }
+                break;
+            case OTHER:
+                result = "Has no effect on requirements";
                 break;
             default:
                 result = "Does Not Meet Requirements";
