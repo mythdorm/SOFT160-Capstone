@@ -367,8 +367,43 @@ public class BurnPlanEvaluationApp {
     }
 
     private static String checkSupplyMeetsRequirements(Supply supply) {
-        String result = "Meets requirements"; // changed to "Does not meet requirement" if applicable
+        String result = "Meets Requirements";
 
+        switch (supply.getItemName()) {
+            case FUEL:
+                if (supply.getQuantityOfItem() < 10) {
+                    result = "Does Not Meet Requirements";
+                }
+                break;
+            case DRIP_TORCH:
+                if (supply.getQuantityOfItem() < 5) {
+                    result = "Does Not Meet Requirements";
+                }
+                break;
+            case PUMPER:
+                if (supply.getQuantityOfItem() < 2) {
+                    result = "Does Not Meet Requirements";
+                }
+                break;
+            case RAKE:
+            case SWATTER:
+                if (supply.getQuantityOfItem() < 4) {
+                    result = "Does Not Meet Requirements";
+                }
+                break;
+            case BACKPACK_PUMP:
+                if (supply.getQuantityOfItem() < 1) {
+                    result = "Does Not Meet Requirements";
+                }
+                break;
+            case DOZER:
+                if (supply.getQuantityOfItem() != 1) {
+                    result = "Does Not Meet Requirements";
+                }
+                break;
+            default:
+                result = "Does Not Meet Requirements";
+        }
 
         return result;
     }
@@ -560,3 +595,5 @@ public class BurnPlanEvaluationApp {
         scanner.close();
     }
 }
+
+
