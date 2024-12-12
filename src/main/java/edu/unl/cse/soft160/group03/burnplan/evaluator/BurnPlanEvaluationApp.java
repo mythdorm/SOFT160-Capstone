@@ -667,7 +667,16 @@ public class BurnPlanEvaluationApp {
 
                     double latitude = connector.getLatitude();
                     double longitude = connector.getLongitude();
-                    Date burnDate = connector.getTimestamp();
+
+                    Date firstTimestamp = connector.getTimestamps().get(0);
+                    Calendar calendar = Calendar.getInstance();
+                    calendar.setTime(firstTimestamp);
+                    calendar.set(Calendar.HOUR, 0);
+                    calendar.set(Calendar.MINUTE, 0);
+                    calendar.set(Calendar.SECOND, 0);
+                    calendar.add(Calendar.DATE, 1);
+
+                    Date burnDate = calendar.getTime();
                     Weather weather = getWeather(burnDate, isColdFrontExpected, connector);
                     Date todaysDate = Calendar.getInstance().getTime();
                     BurnPlan burnPlan = new BurnPlan(latitude, longitude, burnDate, landFuelType, burnType, todaysDate, blacklineWidth, isBanningBurned, supplies, acres);
