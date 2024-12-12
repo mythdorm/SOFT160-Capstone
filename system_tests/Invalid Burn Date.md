@@ -1,4 +1,4 @@
-``## System Test: The user's burn time is not within 2-5 window
+## System Test: The user's burn time is not within 2-5 window
 
 ### Preconditions
 
@@ -18,4 +18,3 @@
 - **Expected Output**: 
   - If burn date is before today: `Burn date must be after today.`
   - If burn date is outside of window: `Burn date must be between 2 and 5 days in the future.`
-``
