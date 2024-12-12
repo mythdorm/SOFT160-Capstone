@@ -34,7 +34,8 @@ The Burn Plan Evaluation App depends on the following software:
 ## Building & Running
 
 1. Import the project into IntelliJ IDEA
-2. Run the main method in `BurnPlanEvaluationApp` which is under
+2. Import `openweather-rest-and-file-connector` as a Maven module in your project structure settings
+3. Run the main method in `BurnPlanEvaluationApp` which is under
    `src/main/java/edu.unl.cse.soft160.group03.burnplan.evaluator`
 
 ## Project Organization
