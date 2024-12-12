@@ -279,48 +279,59 @@ public class BurnPlanEvaluationApp {
     }
 
     private static Weather getWeather(Date date, boolean isColdFrontExpected, OpenWeatherConnector connector) {
-        Weather weather;
+        Weather weather = null;
 
-        double probabilityOfRain = connector.getProbabilityOfPrecipitation(date);
+        try {
+            double probabilityOfRain = connector.getProbabilityOfPrecipitation(date);
 
-        Calendar calendar = Calendar.getInstance();
-        calendar.setTime(date);
+            Calendar calendar = Calendar.getInstance();
+            calendar.setTime(date);
 
-        calendar.set(Calendar.HOUR_OF_DAY, 0);
-        calendar.set(Calendar.MINUTE, 0);
-        calendar.set(Calendar.SECOND, 0);
-        calendar.set(Calendar.MILLISECOND, 0);
-        Date startOfBurnDay = calendar.getTime();
+            calendar.set(Calendar.HOUR_OF_DAY, 0);
+            calendar.set(Calendar.MINUTE, 0);
+            calendar.set(Calendar.SECOND, 0);
+            calendar.set(Calendar.MILLISECOND, 0);
+            Date startOfBurnDay = calendar.getTime();
 
-        calendar.set(Calendar.HOUR_OF_DAY, 23);
-        calendar.set(Calendar.MINUTE, 59);
-        calendar.set(Calendar.SECOND, 59);
-        calendar.set(Calendar.MILLISECOND, 999);
-        Date endOfBurnDay = calendar.getTime();
+            calendar.set(Calendar.HOUR_OF_DAY, 23);
+            calendar.set(Calendar.MINUTE, 59);
+            calendar.set(Calendar.SECOND, 59);
+            calendar.set(Calendar.MILLISECOND, 999);
+            Date endOfBurnDay = calendar.getTime();
 
-        List<Date> timestamps = connector.getTimestamps();
-        double totalRainfall = 0.0;
-        for (Date timestamp : timestamps) {
-            if (timestamp.after(startOfBurnDay) && timestamp.before(endOfBurnDay)) {
-                totalRainfall += connector.getThreeHourRainfall(timestamp);
+            List<Date> timestamps = connector.getTimestamps();
+            double totalRainfall = 0.0;
+            for (Date timestamp : timestamps) {
+                if (timestamp.after(startOfBurnDay) && timestamp.before(endOfBurnDay)) {
+                    totalRainfall += connector.getThreeHourRainfall(timestamp);
+                }
             }
+
+            double humidity = connector.getHumidity(date);
+
+            double temperature = connector.getTemperature(date);
+
+            double windSpeed = connector.getWindSpeed(date);
+
+            long windDirectionDegrees = connector.getWindDirection(date);
+            WindDirection windDirection = getWindCardinalDirection(windDirectionDegrees);
+
+            calendar.setTime(date);
+            calendar.add(Calendar.DAY_OF_YEAR, -1);
+            Date dayBeforeDate = calendar.getTime();
+            double probabilityOfRainDayBefore = connector.getProbabilityOfPrecipitation(dayBeforeDate);
+
+            weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity, windSpeed, windDirection, isColdFrontExpected, probabilityOfRainDayBefore);
+
+        } catch (NoSuchElementException noSuchElementException) {
+            // Print the error message if data is not available
+            System.out.println("The requested data is not available for " + date + ". Please ensure the date is valid and matches the data in the JSON file.");
+            System.exit(2); // Exit early by returning null
+        } catch (NullPointerException nullPointerException) {
+            // Print the error message if data is not available
+            System.out.println("The requested data is not available for " + date + ". Please ensure the date is valid and matches the data in the JSON file.");
+            System.exit(2); // Exit early by returning null
         }
-
-        double humidity = connector.getHumidity(date);
-
-        double temperature = connector.getTemperature(date);
-
-        double windSpeed = connector.getWindSpeed(date);
-
-        long windDirectionDegrees = connector.getWindDirection(date);
-        WindDirection windDirection = getWindCardinalDirection(windDirectionDegrees);
-
-        calendar.setTime(date);
-        calendar.add(Calendar.DAY_OF_YEAR, -1);
-        Date dayBeforeDate = calendar.getTime();
-        double probabilityOfRainDayBefore = connector.getProbabilityOfPrecipitation(dayBeforeDate);
-
-        weather = new Weather(probabilityOfRain, totalRainfall, temperature, humidity, windSpeed, windDirection, isColdFrontExpected, probabilityOfRainDayBefore);
 
         return weather;
     }
