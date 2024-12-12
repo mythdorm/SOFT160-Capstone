@@ -671,7 +671,7 @@ public class BurnPlanEvaluationApp {
                     Date firstTimestamp = connector.getTimestamps().get(0);
                     Calendar calendar = Calendar.getInstance();
                     calendar.setTime(firstTimestamp);
-                    calendar.set(Calendar.HOUR, 0);
+                    calendar.set(Calendar.HOUR, 12);
                     calendar.set(Calendar.MINUTE, 0);
                     calendar.set(Calendar.SECOND, 0);
                     calendar.add(Calendar.DATE, 1);

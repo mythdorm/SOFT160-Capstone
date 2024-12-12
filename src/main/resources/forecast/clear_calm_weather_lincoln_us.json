@@ -1,10 +1,13 @@
 {
   "cod": "200",
   "message": 0,
-  "cnt": 7,
+  "cnt": 11,
   "list": [
     {
-      "dt": 1714550400,
+      "dt": 1714604400,
+      "visibility": 10000,
+      "pop": 0,
+      "dt_txt": "2024-05-01 18:00:00",
       "main": {
         "temp": 295.15,
         "feels_like": 294.85,
@@ -27,12 +30,13 @@
       },
       "clouds": {
         "all": 5
-      },
-      "visibility": 10000,
-      "dt_txt": "2024-04-01 12:00:00"
+      }
     },
     {
-      "dt": 1714636800,
+      "dt": 1714615200,
+      "visibility": 10000,
+      "pop": 0,
+      "dt_txt": "2024-05-01 21:00:00",
       "main": {
         "temp": 296.15,
         "feels_like": 295.85,
@@ -55,12 +59,13 @@
       },
       "clouds": {
         "all": 5
-      },
-      "visibility": 10000,
-      "pop": 0.0
+      }
     },
     {
-      "dt": 1714723200,
+      "dt": 1714626000,
+      "visibility": 10000,
+      "pop": 0,
+      "dt_txt": "2024-05-02 0:00:00",
       "main": {
         "temp": 297.15,
         "feels_like": 296.85,
@@ -83,12 +88,13 @@
       },
       "clouds": {
         "all": 10
-      },
-      "visibility": 10000,
-      "pop": 0.0
+      }
     },
     {
-      "dt": 1714819200,
+      "dt": 1714636800,
+      "visibility": 10000,
+      "pop": 0,
+      "dt_txt": "2024-05-02 3:00:00",
       "main": {
         "temp": 298.15,
         "feels_like": 297.65,
@@ -111,12 +117,13 @@
       },
       "clouds": {
         "all": 10
-      },
-      "visibility": 10000,
-      "pop": 0.0
+      }
     },
     {
-      "dt": 1714905600,
+      "dt": 1714647600,
+      "visibility": 10000,
+      "pop": 0,
+      "dt_txt": "2024-05-02 6:00:00",
       "main": {
         "temp": 299.15,
         "feels_like": 298.85,
@@ -139,12 +146,13 @@
       },
       "clouds": {
         "all": 15
-      },
-      "visibility": 10000,
-      "pop": 0.0
+      }
     },
     {
-      "dt": 1714992000,
+      "dt": 1714658400,
+      "visibility": 10000,
+      "pop": 0,
+      "dt_txt": "2024-05-02 9:00:00",
       "main": {
         "temp": 300.15,
         "feels_like": 299.85,
@@ -167,12 +175,13 @@
       },
       "clouds": {
         "all": 20
-      },
-      "visibility": 10000,
-      "pop": 0.0
+      }
     },
     {
-      "dt": 1715078400,
+      "dt": 1714669200,
+      "visibility": 10000,
+      "pop": 1,
+      "dt_txt": "2024-05-02 12:00:00",
       "main": {
         "temp": 301.15,
         "feels_like": 300.85,
@@ -195,9 +204,123 @@
       },
       "clouds": {
         "all": 25
-      },
+      }
+    },
+    {
+      "dt": 1714680000,
       "visibility": 10000,
-      "pop": 0.0
+      "pop": 0,
+      "dt_txt": "2024-05-02 15:00:00",
+      "main": {
+        "temp": 301.15,
+        "feels_like": 300.85,
+        "temp_min": 300.15,
+        "temp_max": 302.15,
+        "pressure": 1010,
+        "humidity": 25
+      },
+      "weather": [
+        {
+          "id": 800,
+          "main": "Clear",
+          "description": "clear sky",
+          "icon": "01d"
+        }
+      ],
+      "wind": {
+        "speed": 11.0,
+        "deg": 240
+      },
+      "clouds": {
+        "all": 25
+      }
+    },
+    {
+      "dt": 1714690800,
+      "visibility": 10000,
+      "pop": 0,
+      "dt_txt": "2024-05-02 18:00:00",
+      "main": {
+        "temp": 301.15,
+        "feels_like": 300.85,
+        "temp_min": 300.15,
+        "temp_max": 302.15,
+        "pressure": 1010,
+        "humidity": 25
+      },
+      "weather": [
+        {
+          "id": 800,
+          "main": "Clear",
+          "description": "clear sky",
+          "icon": "01d"
+        }
+      ],
+      "wind": {
+        "speed": 11.0,
+        "deg": 240
+      },
+      "clouds": {
+        "all": 25
+      }
+    },
+    {
+      "dt": 1714701600,
+      "visibility": 10000,
+      "pop": 0,
+      "dt_txt": "2024-05-02 21:00:00",
+      "main": {
+        "temp": 301.15,
+        "feels_like": 300.85,
+        "temp_min": 300.15,
+        "temp_max": 302.15,
+        "pressure": 1010,
+        "humidity": 25
+      },
+      "weather": [
+        {
+          "id": 800,
+          "main": "Clear",
+          "description": "clear sky",
+          "icon": "01d"
+        }
+      ],
+      "wind": {
+        "speed": 11.0,
+        "deg": 240
+      },
+      "clouds": {
+        "all": 25
+      }
+    },
+    {
+      "dt": 1714712400,
+      "visibility": 10000,
+      "pop": 0,
+      "dt_txt": "2024-05-03 0:00:00",
+      "main": {
+        "temp": 301.15,
+        "feels_like": 300.85,
+        "temp_min": 300.15,
+        "temp_max": 302.15,
+        "pressure": 1010,
+        "humidity": 25
+      },
+      "weather": [
+        {
+          "id": 800,
+          "main": "Clear",
+          "description": "clear sky",
+          "icon": "01d"
+        }
+      ],
+      "wind": {
+        "speed": 11.0,
+        "deg": 240
+      },
+      "clouds": {
+        "all": 25
+      }
     }
   ],
   "city": {
